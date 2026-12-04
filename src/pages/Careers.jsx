@@ -66,7 +66,7 @@ function TextField({ label, name, value, onChange, maxLength = 10000, rows = 5 }
 
 export function Careers() {
   const { slug } = useParams();
-  const { user } = useAuth();
+  const { user, status: authStatus } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
@@ -77,6 +77,8 @@ export function Careers() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [loginWarning, setLoginWarning] = useState(false);
+  const [loginWarningDismissed, setLoginWarningDismissed] = useState(false);
+  const showLoginWarning = loginWarning || (!user?.id && authStatus === "guest" && !loginWarningDismissed);
   const draftKey = useMemo(() => `deadsmile:career-application:${slug || "list"}`, [slug]);
   const [form, setForm] = useState(() => readDraft(draftKey));
 
@@ -141,6 +143,7 @@ export function Careers() {
     }
     if (!user?.id) {
       setLoginWarning(true);
+      setLoginWarningDismissed(false);
       return;
     }
     setSubmitting(true);
@@ -239,10 +242,10 @@ export function Careers() {
                   <span>{t("I acknowledge the recruitment privacy notice and understand how my application data will be used.")} <Link to="/privacy#careers">{t("Privacy notice")}</Link></span>
                 </label>
                 {error && <p className="auth-page__error" role="alert">{error}</p>}
-                {loginWarning && (
+                {showLoginWarning && (
                   <div className="auth-page__error" role="alert">
                     <p>{t("Please complete sign in before submitting your application. Your form details will be kept while you sign in or create an account.")}</p>
-                    <Button type="button" variant="secondary" onClick={() => setLoginWarning(false)}>{t("Cancel")}</Button>
+                    <Button type="button" variant="secondary" onClick={() => { setLoginWarning(false); setLoginWarningDismissed(true); }}>{t("Cancel")}</Button>
                     <Button type="button" onClick={continueToLogin}>{t("Log in / Create account")}</Button>
                   </div>
                 )}
