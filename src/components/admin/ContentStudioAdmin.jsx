@@ -275,7 +275,7 @@ export function ContentStudioAdmin({ section }) {
                 <TextField label={t("Requirements")} value={form.requirements} onChange={(e) => setField("requirements", e.target.value)} maxLength={10000} />
                 <TextField label={t("Benefits")} value={form.benefits} onChange={(e) => setField("benefits", e.target.value)} maxLength={10000} />
                 <SelectField label={t("Publication status")} value={form.status} onChange={(e) => setField("status", e.target.value)} options={[
-                  { value: "draft", label: "Draft" }, { value: "published", label: "Published" }, { value: "closed", label: t("Closed") },
+                  { value: "draft", label: t("Draft") }, { value: "published", label: t("Published") }, { value: "closed", label: t("Closed") },
                 ]} />
               </>
             )}
