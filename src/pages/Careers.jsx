@@ -124,7 +124,7 @@ export function Careers() {
       setError(t("Please acknowledge the recruitment privacy notice before submitting."));
       return;
     }
-    if (!user?.email) {
+    if (!user?.id) {
       setLoginWarning(true);
       return;
     }
