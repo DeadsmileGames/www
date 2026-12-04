@@ -33,6 +33,8 @@ const PUBLIC_PAGE_ROUTES = [
 function resolveSitePageKey(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path.startsWith("/profile/")) return "publicProfile";
+  if (path.startsWith("/whatsnew/")) return "whatsnew";
+  if (path.startsWith("/careers/")) return "careers";
   if (path === "/admin" || path.startsWith("/admin/")) return null;
   if (["/login", "/register", "/verify-email", "/forgot-password", "/reset-password", "/itch-callback"].some((prefix) => path === prefix || path.startsWith(prefix + "/"))) return null;
   if (path.startsWith("/newsletter/")) return null;
