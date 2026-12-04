@@ -3,6 +3,14 @@ import { Link } from "react-router-dom";
 import { api, friendlyErrorMessage } from "../services/api";
 import { useLanguage } from "../context/LanguageContext";
 
+const UPDATE_CATEGORY_LABELS = {
+  added: "Added",
+  changed: "Changed",
+  fixed: "Fixed",
+  security: "Security",
+  announcement: "Announcement",
+};
+
 function formatDate(value) {
   if (!value) return "";
   const date = new Date(value);
@@ -28,7 +36,7 @@ export function SiteUpdates() {
     <div className="news-page container">
       <Link to="/" className="back-link">{t("Back")}</Link>
       <header className="news-page__heading">
-        <p className="news-detail__eyebrow">{t("Deadsmile Games")}</p>
+        <p className="news-detail__eyebrow">Deadsmile Games</p>
         <h1>{t("What’s new")}</h1>
         <p>{t("The latest updates, improvements and announcements from the studio.")}</p>
       </header>
@@ -40,7 +48,7 @@ export function SiteUpdates() {
         <div className="news-page__grid">
           {updates.map((item) => (
             <article className="news-tile" key={item.id}>
-              <p className="news-detail__eyebrow">{item.version ? `v${item.version} · ` : ""}{formatDate(item.published_at)} · {t(item.category)}</p>
+              <p className="news-detail__eyebrow">{item.version ? `v${item.version} · ` : ""}{formatDate(item.published_at)} · {t(UPDATE_CATEGORY_LABELS[item.category] || item.category)}</p>
               <h2>{item.title}</h2>
               {item.summary && <p>{item.summary}</p>}
               <div className="news-detail__body">
