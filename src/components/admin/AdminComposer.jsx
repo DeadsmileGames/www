@@ -6,6 +6,7 @@ import { LoadingSpinner } from "../ui/LoadingSpinner";
 import { api, friendlyErrorMessage } from "../../services/api";
 import { useAuth } from "../../hooks/useAuth";
 import { ContentStudioAdmin } from "./ContentStudioAdmin";
+import { SitePagesAdmin } from "./SitePagesAdmin";
 import {
   X,
   ArrowClockwise,
@@ -18,6 +19,7 @@ import {
   WarningCircle,
   PencilSimple,
   UsersThree,
+  ShieldCheck,
 } from "@phosphor-icons/react";
 
 const initial = {
@@ -686,6 +688,15 @@ export function AdminComposer() {
           <div className="account-nav-title">{t("Site pages")}</div>
           <button
             type="button"
+            className={activeSection === "pageAccess" ? "account-nav-item is-active" : "account-nav-item"}
+            onClick={() => selectSection("pageAccess")}
+            aria-current={activeSection === "pageAccess" ? "page" : undefined}
+          >
+            <ShieldCheck weight="bold" />
+            {t("Page access")}
+          </button>
+          <button
+            type="button"
             className={activeSection === "specialThanks" ? "account-nav-item is-active" : "account-nav-item"}
             onClick={() => selectSection("specialThanks")}
             aria-current={activeSection === "specialThanks" ? "page" : undefined}
@@ -697,6 +708,7 @@ export function AdminComposer() {
 
         <div className="account-page__content">
           {!type && ["careers", "applications", "siteUpdates"].includes(activeSection) && <ContentStudioAdmin section={activeSection} />}
+          {!type && activeSection === "pageAccess" && <SitePagesAdmin />}
           {type && (
             <section
               className="support-card support-contact-panel account-block"
