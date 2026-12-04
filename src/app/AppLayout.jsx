@@ -129,6 +129,7 @@ export function AppLayout() {
 
   const location = useLocation();
   const isSpecialThanksPage = location.pathname === "/specialthanks";
+  const isNewPage = location.pathname === "/new";
   const outlet = useOutlet();
   const reducedMotion = useReducedMotion();
 
