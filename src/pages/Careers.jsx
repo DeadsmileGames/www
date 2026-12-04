@@ -7,6 +7,21 @@ import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 
 const PRIVACY_NOTICE_VERSION = "2026-12-04";
+const EMPLOYMENT_LABELS = {
+  full_time: "Full-time",
+  part_time: "Part-time",
+  contract: "Contract",
+  internship: "Internship",
+};
+const WORK_MODE_LABELS = {
+  remote: "Remote",
+  hybrid: "Hybrid",
+  on_site: "On-site",
+};
+function roleLabel(value, labels, t) {
+  return t(labels[value] || value || "");
+}
+
 const EMPTY_FORM = {
   fullName: "", phone: "", location: "", linkedinUrl: "", portfolioUrl: "",
   githubUrl: "", resumeUrl: "", experience: "", coverLetter: "", privacyAcknowledged: false,
@@ -157,7 +172,7 @@ export function Careers() {
     return (
       <div className="news-page container">
         <header className="news-page__heading">
-          <p className="news-detail__eyebrow">{t("Deadsmile Games")}</p>
+          <p className="news-detail__eyebrow">Deadsmile Games</p>
           <h1>{t("Careers")}</h1>
           <p>{t("Build games and experiences with a small independent studio.")}</p>
         </header>
@@ -169,7 +184,7 @@ export function Careers() {
           <div className="news-page__grid">
             {jobs.map((item) => (
               <article className="news-tile" key={item.id}>
-                <p className="news-detail__eyebrow">{t(item.department)} · {t(item.employment_type)} · {t(item.work_mode)}</p>
+                <p className="news-detail__eyebrow">{item.department} · {roleLabel(item.employment_type, EMPLOYMENT_LABELS, t)} · {roleLabel(item.work_mode, WORK_MODE_LABELS, t)}</p>
                 <h2><Link to={`/careers/${encodeURIComponent(item.slug)}`}>{item.title}</Link></h2>
                 <p>{item.summary}</p>
                 <p>{item.location} · {item.seniority}</p>
@@ -190,7 +205,7 @@ export function Careers() {
       ) : (
         <>
           <header className="news-page__heading">
-            <p className="news-detail__eyebrow">{job.department} · {t(job.employment_type)} · {t(job.work_mode)}</p>
+            <p className="news-detail__eyebrow">{job.department} · {roleLabel(job.employment_type, EMPLOYMENT_LABELS, t)} · {roleLabel(job.work_mode, WORK_MODE_LABELS, t)}</p>
             <h1>{job.title}</h1>
             <p>{job.location} · {job.seniority}</p>
             <p>{job.summary}</p>
