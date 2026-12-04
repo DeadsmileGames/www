@@ -32,6 +32,11 @@ export function SiteUpdateVersion() {
     setStatus("loading");
     setError("");
     api.get(`/site-updates/release/${encodeURIComponent(version)}`)
+      .then((result) => Array.isArray(result) && result.length ? result : api.get(`/site-updates/${encodeURIComponent(version)}`).then((item) => item ? [item] : []))
+      .catch((err) => {
+        if (err?.status !== 404) throw err;
+        return api.get(`/site-updates/${encodeURIComponent(version)}`).then((item) => item ? [item] : []);
+      })
       .then((result) => {
         if (!active) return;
         setItems(Array.isArray(result) ? result : []);
@@ -62,7 +67,7 @@ export function SiteUpdateVersion() {
       <Reveal>
         <header className="news-detail__header whats-new-version__header">
           <p className="news-detail__eyebrow">{t("Release notes")}</p>
-          <h1 id="release-title">v{items[0].version || version}</h1>
+          <h1 id="release-title">{items[0].version ? `v${items[0].version}` : items[0].title}</h1>
           {latestDate && <time dateTime={latestDate}>{formatDate(latestDate, language)}</time>}
           {items[0].summary && <p className="news-detail__lead">{items[0].summary}</p>}
         </header>
