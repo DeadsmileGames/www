@@ -19,7 +19,7 @@ export function Privacy() {
           <h2>{t("Controller and contact")}</h2>
           <p>
             {t("The controller is Lucas Eduardo Duarte Pereira, operating as Deadsmile Games in São Paulo, Brazil. For privacy requests, contact")}{" "}
-            <a href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>.
+            <a href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function Privacy() {
           </p>
           <p>
             {t("When an application is rejected, the decision email is sent first. After successful delivery by our email provider, the application’s identifying and contact details, links, resume URL and written materials are erased; a non-identifying record of the decision may remain. Approved applications are retained only while needed for recruitment and any resulting relationship or legal obligations. You may request access, correction or deletion by contacting")}{" "}
-            <a href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>.
+            <a href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export function Privacy() {
           <p>
             {t("Subject to applicable law, you can request confirmation of processing, access, correction, anonymization, blocking or deletion of unnecessary or unlawfully processed data, portability where available, information about sharing and the consequences of refusing consent, and withdrawal of consent.")}{" "}
             {t("To make a request, email")}{" "}
-            <a href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>.{" "}
+            <a href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>.{" "}
             {t("We may ask for information needed to verify it. You may also contact the ANPD or the data-protection authority responsible for your location.")}
           </p>
         </div>
@@ -96,14 +96,14 @@ export function Privacy() {
           <h2>{t("Children and age")}</h2>
           <p>
             {t("Account creation requires a date of birth, and the server rejects dates indicating an age under 13. The date is self-reported and is not independently verified. Children and teenagers may access public pages and games. Parents or guardians with a privacy request can contact")}{" "}
-            <a href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>.
+            <a href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>.
             {" "}{t("This notice does not replace any child-safety measures required by applicable law.")}
           </p>
         </div>
 
         <p className="privacy-page__date">
-          <small>{t("Last updated: October 25, 2026")}</small>
-          <small>{t("Document version: privacy-v2026-10-25")}</small>
+          <small>{t("Last updated: December 4, 2026")}</small>
+          <small>{t("Document version: privacy-v2026-12-04")}</small>
         </p>
       </section>
     </div>
