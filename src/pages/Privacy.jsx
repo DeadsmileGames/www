@@ -77,7 +77,7 @@ export function Privacy() {
             {t("Application information is used to evaluate your fit for the published role, contact you about the selection result and administer recruitment. Access is limited to authorized recruitment administrators. Processing is based on steps requested by you before a potential contract and, only where necessary, legitimate interests with the transparency and safeguards required by law. The privacy notice version and submission time are retained as evidence of the notice shown when you applied.")}
           </p>
           <p>
-            {t("When an application is rejected, the decision email is sent first. After successful delivery by our email provider, the application’s identifying and contact details, links, resume URL and written materials are erased; a non-identifying record of the decision may remain. Approved applications are retained only while needed for recruitment and any resulting relationship or legal obligations. You may request access, correction or deletion by contacting")}{" "}
+            {t("When an application is rejected, the decision email is submitted first. After our email provider confirms acceptance of the message for sending, the application’s identifying and contact details, links, resume URL and written materials are erased; a non-identifying record of the decision may remain. Approved applications are retained only while needed for recruitment and any resulting relationship or legal obligations. You may request access, correction or deletion by contacting")}{" "}
             <a href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>.
           </p>
         </div>
