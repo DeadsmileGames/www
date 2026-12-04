@@ -11,14 +11,14 @@ const UPDATE_CATEGORY_LABELS = {
   announcement: "Announcement",
 };
 
-function formatDate(value) {
+function formatDate(value, language) {
   if (!value) return "";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(date);
+  return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(date);
 }
 
 export function SiteUpdates() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [updates, setUpdates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -48,7 +48,7 @@ export function SiteUpdates() {
         <div className="news-page__grid">
           {updates.map((item) => (
             <article className="news-tile" key={item.id}>
-              <p className="news-detail__eyebrow">{item.version ? `v${item.version} · ` : ""}{formatDate(item.published_at)} · {t(UPDATE_CATEGORY_LABELS[item.category] || item.category)}</p>
+              <p className="news-detail__eyebrow">{item.version ? `v${item.version} · ` : ""}{formatDate(item.published_at, language)} · {t(UPDATE_CATEGORY_LABELS[item.category] || item.category)}</p>
               <h2>{item.title}</h2>
               {item.summary && <p>{item.summary}</p>}
               <div className="news-detail__body">
