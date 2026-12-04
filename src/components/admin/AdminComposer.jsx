@@ -5,6 +5,7 @@ import { Button } from "../ui/Button";
 import { LoadingSpinner } from "../ui/LoadingSpinner";
 import { api, friendlyErrorMessage } from "../../services/api";
 import { useAuth } from "../../hooks/useAuth";
+import { ContentStudioAdmin } from "./ContentStudioAdmin";
 import {
   X,
   ArrowClockwise,
@@ -671,6 +672,17 @@ export function AdminComposer() {
               {label}
             </button>
           ))}
+          <div className="account-nav-title">{t("Studio publishing")}</div>
+          {[
+            { key: "careers", label: t("Careers"), icon: UsersThree },
+            { key: "applications", label: t("Applications"), icon: CheckCircle },
+            { key: "siteUpdates", label: t("Site updates"), icon: Newspaper },
+          ].map(({ key, label, icon: Icon }) => (
+            <button key={key} type="button" className={activeSection === key ? "account-nav-item is-active" : "account-nav-item"} onClick={() => selectSection(key)} aria-current={activeSection === key ? "page" : undefined}>
+              <Icon weight="bold" />
+              {label}
+            </button>
+          ))}
           <div className="account-nav-title">{t("Site pages")}</div>
           <button
             type="button"
@@ -684,6 +696,7 @@ export function AdminComposer() {
         </nav>
 
         <div className="account-page__content">
+          {!type && ["careers", "applications", "siteUpdates"].includes(activeSection) && <ContentStudioAdmin section={activeSection} />}
           {type && (
             <section
               className="support-card support-contact-panel account-block"
@@ -1382,7 +1395,7 @@ export function AdminComposer() {
             </section>
           )}
 
-          {activeSection !== "overview" && activeSection !== "specialThanks" && (
+          {["news", "videos", "games"].includes(activeSection) && (
             <section className="support-card support-faq-panel account-block" aria-labelledby="admin-manage-title">
               <header className="account-row--inline" style={{ alignItems: "flex-start", marginBottom: 20 }}>
                 <div className="account-block__head" style={{ flex: 1, minWidth: 0 }}>
