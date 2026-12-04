@@ -6,7 +6,7 @@ import { api, friendlyErrorMessage } from "../services/api";
 import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 
-const PRIVACY_NOTICE_VERSION = "2026-12-04";
+const PRIVACY_NOTICE_VERSION = "privacy-v2026-12-04";
 const EMPLOYMENT_LABELS = {
   full_time: "Full-time",
   part_time: "Part-time",
