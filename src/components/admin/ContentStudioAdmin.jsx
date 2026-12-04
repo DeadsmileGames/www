@@ -13,6 +13,31 @@ const emptyUpdate = {
   title: "", slug: "", version: "", category: "added", summary: "", body: "", status: "draft",
 };
 
+const ADMIN_LABELS = {
+  full_time: "Full-time",
+  part_time: "Part-time",
+  contract: "Contract",
+  internship: "Internship",
+  remote: "Remote",
+  hybrid: "Hybrid",
+  on_site: "On-site",
+  draft: "Draft",
+  published: "Published",
+  closed: "Closed",
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+  added: "Added",
+  changed: "Changed",
+  fixed: "Fixed",
+  security: "Security",
+  announcement: "Announcement",
+};
+
+function adminLabel(value, t) {
+  return t(ADMIN_LABELS[value] || value || "");
+}
+
 function toSlug(value) {
   return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120);
@@ -217,15 +242,15 @@ export function ContentStudioAdmin({ section }) {
                 <div className="admin-modal__row">
                   <Field label={t("Version")} value={form.version} maxLength={40} onChange={(e) => setField("version", e.target.value)} />
                   <SelectField label={t("Category")} value={form.category} onChange={(e) => setField("category", e.target.value)} options={[
-                    { value: "added", label: "Added" }, { value: "changed", label: "Changed" },
-                    { value: "fixed", label: "Fixed" }, { value: "security", label: "Security" },
-                    { value: "announcement", label: "Announcement" },
+                    { value: "added", label: t("Added") }, { value: "changed", label: t("Changed") },
+                    { value: "fixed", label: t("Fixed") }, { value: "security", label: t("Security") },
+                    { value: "announcement", label: t("Announcement") },
                   ]} />
                 </div>
                 <TextField label={t("Summary")} value={form.summary} onChange={(e) => setField("summary", e.target.value)} maxLength={500} />
                 <TextField label={t("Update details")} value={form.body} onChange={(e) => setField("body", e.target.value)} required maxLength={20000} />
                 <SelectField label={t("Publication status")} value={form.status} onChange={(e) => setField("status", e.target.value)} options={[
-                  { value: "draft", label: "Draft" }, { value: "published", label: "Published" },
+                  { value: "draft", label: t("Draft") }, { value: "published", label: t("Published") },
                 ]} />
               </>
             ) : (
@@ -236,11 +261,11 @@ export function ContentStudioAdmin({ section }) {
                 </div>
                 <div className="admin-modal__row">
                   <SelectField label={t("Employment type")} value={form.employmentType} onChange={(e) => setField("employmentType", e.target.value)} options={[
-                    { value: "full_time", label: "Full-time" }, { value: "part_time", label: "Part-time" },
-                    { value: "contract", label: "Contract" }, { value: "internship", label: "Internship" },
+                    { value: "full_time", label: t("Full-time") }, { value: "part_time", label: t("Part-time") },
+                    { value: "contract", label: t("Contract") }, { value: "internship", label: t("Internship") },
                   ]} />
                   <SelectField label={t("Work mode")} value={form.workMode} onChange={(e) => setField("workMode", e.target.value)} options={[
-                    { value: "remote", label: "Remote" }, { value: "hybrid", label: "Hybrid" }, { value: "on_site", label: "On-site" },
+                    { value: "remote", label: t("Remote") }, { value: "hybrid", label: t("Hybrid") }, { value: "on_site", label: t("On-site") },
                   ]} />
                 </div>
                 <Field label={t("Location")} value={form.location} required onChange={(e) => setField("location", e.target.value)} />
@@ -250,7 +275,7 @@ export function ContentStudioAdmin({ section }) {
                 <TextField label={t("Requirements")} value={form.requirements} onChange={(e) => setField("requirements", e.target.value)} maxLength={10000} />
                 <TextField label={t("Benefits")} value={form.benefits} onChange={(e) => setField("benefits", e.target.value)} maxLength={10000} />
                 <SelectField label={t("Publication status")} value={form.status} onChange={(e) => setField("status", e.target.value)} options={[
-                  { value: "draft", label: "Draft" }, { value: "published", label: "Published" }, { value: "closed", label: "Closed" },
+                  { value: "draft", label: "Draft" }, { value: "published", label: "Published" }, { value: "closed", label: t("Closed") },
                 ]} />
               </>
             )}
@@ -275,7 +300,7 @@ export function ContentStudioAdmin({ section }) {
                   {isApplicationList ? (
                     <>
                       <h3>{item.full_name || item.account_username || t("Applicant")}</h3>
-                      <p>{item.job_title} · {item.status} · {new Date(item.submitted_at).toLocaleString()}</p>
+                      <p>{item.job_title} · {adminLabel(item.status, t)} · {new Date(item.submitted_at).toLocaleString()}</p>
                       <p><strong>{t("Account email")}: </strong>{item.email}</p>
                       <p><strong>{t("Phone")}: </strong>{item.phone || "—"}</p>
                       <p><strong>{t("Location")}: </strong>{item.location || "—"}</p>
@@ -295,7 +320,7 @@ export function ContentStudioAdmin({ section }) {
                   ) : (
                     <>
                       <h3>{item.title}</h3>
-                      <p>{isUpdate ? `${item.version || ""} · ${item.category} · ${item.status}` : `${item.department} · ${item.employment_type} · ${item.work_mode} · ${item.status}`}</p>
+                      <p>{isUpdate ? `${item.version || ""} · ${adminLabel(item.category, t)} · ${adminLabel(item.status, t)}` : `${item.department} · ${adminLabel(item.employment_type, t)} · ${adminLabel(item.work_mode, t)} · ${adminLabel(item.status, t)}`}</p>
                       <p>{item.summary}</p>
                       <div className="admin-manage__item-actions">
                         <Button type="button" variant="secondary" onClick={() => startEdit(item)}>{t("Edit")}</Button>
