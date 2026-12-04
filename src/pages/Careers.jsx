@@ -173,20 +173,19 @@ export function Careers() {
 
   if (!slug) {
     return (
-      <div className="news-page container">
+      <main className="news-page container careers-page" aria-labelledby="careers-heading">
         <header className="news-page__heading">
-          <p className="news-detail__eyebrow">Deadsmile Games</p>
-          <h1>{t("Careers")}</h1>
+          <h1 id="careers-heading">{t("Careers")}</h1>
           <p>{t("Build games and experiences with a small independent studio.")}</p>
         </header>
         {loading ? <p role="status">{t("Loading open positions…")}</p> : error ? (
           <p className="auth-page__error" role="alert">{error}</p>
         ) : jobs.length === 0 ? (
-          <section className="support-card"><h2>{t("No open positions right now")}</h2><p>{t("There are no published roles at the moment. Please check again later.")}</p></section>
+          <section className="support-card support-faq-panel careers-page__empty"><h2>{t("No open positions right now")}</h2><p>{t("There are no published roles at the moment. Please check again later.")}</p></section>
         ) : (
-          <div className="news-page__grid">
+          <div className="news-page__grid careers-page__grid">
             {jobs.map((item) => (
-              <article className="news-tile" key={item.id}>
+              <article className="news-tile careers-page__role" key={item.id}>
                 <p className="news-detail__eyebrow">{item.department} · {roleLabel(item.employment_type, EMPLOYMENT_LABELS, t)} · {roleLabel(item.work_mode, WORK_MODE_LABELS, t)}</p>
                 <h2><Link to={`/careers/${encodeURIComponent(item.slug)}`}>{item.title}</Link></h2>
                 <p>{item.summary}</p>
@@ -196,36 +195,36 @@ export function Careers() {
             ))}
           </div>
         )}
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="news-page container">
+    <main className="news-page container careers-page" aria-labelledby="career-role-heading">
       <Link to="/careers" className="back-link">{t("All open positions")}</Link>
       {loading ? <p role="status">{t("Loading position…")}</p> : !job ? (
-        <section className="support-card"><h1>{t("Position not found")}</h1><p>{error || t("This position may have closed or is no longer available.")}</p></section>
+        <section className="support-card support-faq-panel careers-page__empty"><h1>{t("Position not found")}</h1><p>{error || t("This position may have closed or is no longer available.")}</p></section>
       ) : (
         <>
           <header className="news-page__heading">
             <p className="news-detail__eyebrow">{job.department} · {roleLabel(job.employment_type, EMPLOYMENT_LABELS, t)} · {roleLabel(job.work_mode, WORK_MODE_LABELS, t)}</p>
-            <h1>{job.title}</h1>
+            <h1 id="career-role-heading">{job.title}</h1>
             <p>{job.location} · {job.seniority}</p>
             <p>{job.summary}</p>
           </header>
-          <section className="news-featured">
+          <section className="support-card support-faq-panel careers-page__description">
             <h2>{t("About the role")}</h2>
             <p>{job.description}</p>
             {job.responsibilities && <><h3>{t("Responsibilities")}</h3><p>{job.responsibilities}</p></>}
             {job.requirements && <><h3>{t("What we are looking for")}</h3><p>{job.requirements}</p></>}
             {job.benefits && <><h3>{t("What we offer")}</h3><p>{job.benefits}</p></>}
           </section>
-          <section className="support-card" aria-labelledby="career-application-heading">
+          <section className="support-card support-contact-panel careers-page__application" aria-labelledby="career-application-heading">
             <h2 id="career-application-heading">{t("Apply for this position")}</h2>
             {success ? (
               <p className="auth-page__success" role="status">{t("Your application has been submitted. The team will contact you using the email address on your account.")}</p>
             ) : (
-              <form onSubmit={submit}>
+              <form onSubmit={submit} aria-busy={submitting}>
                 <p>{t("Your application will be linked to your signed-in account. The account email below will be used for contact.")}</p>
                 {user?.email && <div className="account-block"><strong>{t("Account email")}</strong><p>{user.email}</p></div>}
                 <Field label={t("Full name")} name="career-full-name" value={form.fullName} onChange={update("fullName")} required maxLength={180} autoComplete="name" />
@@ -243,7 +242,7 @@ export function Careers() {
                 </label>
                 {error && <p className="auth-page__error" role="alert">{error}</p>}
                 {showLoginWarning && (
-                  <div className="auth-page__error" role="alert">
+                  <div className="careers-page__login-warning" role="alert">
                     <p>{t("Please complete sign in before submitting your application. Your form details will be kept while you sign in or create an account.")}</p>
                     <Button type="button" variant="secondary" onClick={() => { setLoginWarning(false); setLoginWarningDismissed(true); }}>{t("Cancel")}</Button>
                     <Button type="button" onClick={continueToLogin}>{t("Log in / Create account")}</Button>
@@ -258,6 +257,6 @@ export function Careers() {
           </section>
         </>
       )}
-    </div>
+    </main>
   );
 }

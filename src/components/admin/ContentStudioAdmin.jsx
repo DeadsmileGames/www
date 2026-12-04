@@ -212,7 +212,7 @@ export function ContentStudioAdmin({ section }) {
   }
 
   return (
-    <section className="support-card support-faq-panel account-block">
+    <section className="support-card support-contact-panel account-block content-studio-admin">
       <header className="account-row--inline">
         <div className="account-block__head">
           <h2>{t(section === "careers" ? "Careers" : section === "applications" ? "Applications" : "What's new")}</h2>
@@ -232,8 +232,8 @@ export function ContentStudioAdmin({ section }) {
       )}
 
       {!isApplicationList && formOpen && (
-        <form onSubmit={submit}>
-          <section className="account-block">
+        <form className="content-studio-admin__form" onSubmit={submit}>
+          <section className="account-block content-studio-admin__editor">
             <h3>{t(editingId ? "Edit publication" : "Create publication")}</h3>
             <Field label={t("Title")} value={form.title} required onChange={(e) => setField("title", e.target.value)} />
             <Field label={t("Slug")} value={form.slug} onChange={(e) => setField("slug", e.target.value)} />
@@ -293,7 +293,7 @@ export function ContentStudioAdmin({ section }) {
 
       {!loading && !formOpen && items.length > 0 && (
         <div className="admin-manage">
-          <section className="admin-manage__section">
+          <section className="admin-manage__section content-studio-admin__list">
             {items.map((item) => (
               <article className="admin-manage__item" key={item.id}>
                 <div className="account-block">
