@@ -171,13 +171,13 @@ export function AppLayout() {
 
   return (
     <>
-      {!isSpecialThanksPage && (
+      {!isSpecialThanksPage && !isNewPage && (
         <a href="#main-content" className="skip-link">
           {t("Skip to content")}
         </a>
       )}
 
-      {!isSpecialThanksPage && (
+      {!isSpecialThanksPage && !isNewPage && (
         <div className={`premiere-shell ${bannerContent && !isAuthPage ? "premiere-shell--with-banner" : ""}`}>
           {bannerContent && !isAuthPage && (
             <PremiereBanner
