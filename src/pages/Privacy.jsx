@@ -69,6 +69,20 @@ export function Privacy() {
         </div>
 
         <div className="privacy-block">
+          <h2>{t("Careers and recruitment")}</h2>
+          <p>
+            {t("When you submit a job application, we process the professional information you provide: full name, account email, optional phone number, location, professional profile and portfolio links, resume URL, relevant experience and cover letter. We do not ask for age or date of birth for recruitment. The account email is obtained from your signed-in account and is used to contact you about the role.")}
+          </p>
+          <p>
+            {t("Application information is used to evaluate your fit for the published role, contact you about the selection result and administer recruitment. Access is limited to authorized recruitment administrators. Processing is based on steps requested by you before a potential contract and, only where necessary, legitimate interests with the transparency and safeguards required by law. The privacy notice version and submission time are retained as evidence of the notice shown when you applied.")}
+          </p>
+          <p>
+            {t("When an application is rejected, the decision email is sent first. After successful delivery by our email provider, the application’s identifying and contact details, links, resume URL and written materials are erased; a non-identifying record of the decision may remain. Approved applications are retained only while needed for recruitment and any resulting relationship or legal obligations. You may request access, correction or deletion by contacting")}{" "}
+            <a href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>.
+          </p>
+        </div>
+
+        <div className="privacy-block">
           <h2>{t("Your rights")}</h2>
           <p>
             {t("Subject to applicable law, you can request confirmation of processing, access, correction, anonymization, blocking or deletion of unnecessary or unlawfully processed data, portability where available, information about sharing and the consequences of refusing consent, and withdrawal of consent.")}{" "}
