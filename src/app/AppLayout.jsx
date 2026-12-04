@@ -2,7 +2,9 @@ import { useLanguage } from "../context/LanguageContext";
 import { useGames } from "../hooks/useGames";
 import { SkeletonPage } from "../components/ui/Skeleton";
 import { Suspense, useEffect, useState } from "react";
-import { useLocation, useOutlet } from "react-router-dom";
+import { Link, useLocation, useOutlet } from "react-router-dom";
+import { api, friendlyErrorMessage } from "../services/api";
+import { resolveSitePageKey } from "../utils/sitePageAccess";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 
@@ -18,8 +20,13 @@ import { getReleaseTimestamp } from "../utils/releaseDate";
 import { loadMicrosoftStoreCovers } from "../utils/microsoftStoreCover";
 import { useServerClock } from "../hooks/useServerClock";
 
+
 export function AppLayout() {
   const { t } = useLanguage();
+  const location = useLocation();
+  const pageKey = resolveSitePageKey(location.pathname);
+  const [pageAccess, setPageAccess] = useState({ pageKey: null, status: "ready", error: "" });
+  const [pageAccessRetry, setPageAccessRetry] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [premiereOpen, setPremiereOpen] = useState(false);
   const bannerClock = useServerClock();
@@ -127,11 +134,28 @@ export function AppLayout() {
       ? upcomingGameBanner
       : premiere;
 
-  const location = useLocation();
   const isSpecialThanksPage = location.pathname === "/specialthanks";
-  const isNewPage = location.pathname === "/new";
   const outlet = useOutlet();
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!pageKey) {
+      setPageAccess({ pageKey: null, status: "ready", error: "" });
+      return undefined;
+    }
+    let active = true;
+    setPageAccess({ pageKey, status: "loading", error: "" });
+    api.get(`/site-pages/access/${encodeURIComponent(pageKey)}`)
+      .then((result) => {
+        if (!active) return;
+        setPageAccess({ pageKey, status: result?.allowed === false ? "denied" : "ready", error: "" });
+      })
+      .catch((error) => {
+        if (!active) return;
+        setPageAccess({ pageKey, status: "error", error: friendlyErrorMessage(error) });
+      });
+    return () => { active = false; };
+  }, [pageKey, pageAccessRetry]);
 
   useEffect(() => {
     setSearchOpen(false);
@@ -169,15 +193,43 @@ export function AppLayout() {
     "/reset-password",
   ].includes(location.pathname);
 
+  const gateStatus = pageAccess.pageKey === pageKey ? pageAccess.status : pageKey ? "loading" : "ready";
+  if (gateStatus !== "ready") {
+    const denied = gateStatus === "denied";
+    return (
+      <main className="site-access-unavailable" aria-labelledby="site-access-title">
+        <div className="site-access-unavailable__content">
+          <p className="site-access-unavailable__eyebrow">DEADSMILE GAMES</p>
+          <h1 id="site-access-title">
+            {denied ? t("Oops… we’re still working on this area.") : t("Checking this page…")}
+          </h1>
+          <p>
+            {denied
+              ? t("Only administrators can view this page.")
+              : gateStatus === "error"
+                ? t("We couldn’t verify access to this page. Please try again.")
+                : t("Please wait while we verify access.")}
+          </p>
+          {gateStatus === "error" && (
+            <button type="button" className="btn btn--secondary" onClick={() => setPageAccessRetry((value) => value + 1)}>
+              {t("Retry")}
+            </button>
+          )}
+          <Link to="/whatsnew" className="btn btn--primary">{t("Back to What’s new")}</Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <>
-      {!isSpecialThanksPage && !isNewPage && (
+      {!isSpecialThanksPage && (
         <a href="#main-content" className="skip-link">
           {t("Skip to content")}
         </a>
       )}
 
-      {!isSpecialThanksPage && !isNewPage && (
+      {!isSpecialThanksPage && (
         <div className={`premiere-shell ${bannerContent && !isAuthPage ? "premiere-shell--with-banner" : ""}`}>
           {bannerContent && !isAuthPage && (
             <PremiereBanner

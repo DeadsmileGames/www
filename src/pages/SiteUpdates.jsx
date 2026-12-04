@@ -2,13 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, friendlyErrorMessage } from "../services/api";
 import { useLanguage } from "../context/LanguageContext";
+import { safeImageUrl } from "../utils/urls";
+import { EmptyState } from "../components/ui/EmptyState";
+import { ErrorState } from "../components/ui/ErrorState";
+import { SkeletonNews } from "../components/ui/Skeleton";
+import { Reveal } from "../components/ui/Reveal";
+import { ArrowUpRight } from "@phosphor-icons/react";
 
-const UPDATE_CATEGORY_LABELS = {
-  added: "Added",
-  changed: "Changed",
-  fixed: "Fixed",
-  security: "Security",
-  announcement: "Announcement",
+const CATEGORY_LABELS = {
+  added: "Added", changed: "Changed", fixed: "Fixed",
+  security: "Security", announcement: "Announcement",
 };
 
 function formatDate(value, language) {
@@ -16,21 +19,17 @@ function formatDate(value, language) {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? ""
-    : new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(date);
+    : new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(date);
 }
 
 function groupReleases(updates, language) {
   const groups = new Map();
   for (const item of updates) {
-    const date = formatDate(item.published_at, language);
-    const key = item.version ? `version:${item.version}` : `date:${item.published_at || item.id}`;
+    const key = item.version || `date:${item.published_at || item.id}`;
     if (!groups.has(key)) {
       groups.set(key, {
-        key,
-        version: item.version || "",
-        date,
-        dateTime: item.published_at || "",
-        items: [],
+        key, version: item.version || "", date: item.published_at || "",
+        dateLabel: formatDate(item.published_at, language), items: [],
       });
     }
     groups.get(key).items.push(item);
@@ -41,15 +40,22 @@ function groupReleases(updates, language) {
 export function SiteUpdates() {
   const { t, language } = useLanguage();
   const [updates, setUpdates] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
     api.get("/site-updates")
-      .then((result) => { if (active) setUpdates(Array.isArray(result) ? result : []); })
-      .catch((err) => { if (active) setError(friendlyErrorMessage(err)); })
-      .finally(() => { if (active) setLoading(false); });
+      .then((result) => {
+        if (!active) return;
+        setUpdates(Array.isArray(result) ? result : []);
+        setStatus("success");
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(friendlyErrorMessage(err));
+        setStatus("error");
+      });
     return () => { active = false; };
   }, []);
 
@@ -57,47 +63,56 @@ export function SiteUpdates() {
 
   return (
     <main className="news-page container whats-new-page" aria-labelledby="whats-new-heading">
-      <Link to="/" className="back-link" aria-label={t("Back to home")}>{t("Back")}</Link>
       <header className="news-page__heading whats-new-page__heading">
+        <p className="news-detail__eyebrow">{t("Studio updates")}</p>
         <h1 id="whats-new-heading">{t("What’s new")}</h1>
         <p>{t("The latest updates, improvements and announcements from the studio.")}</p>
       </header>
 
-      {loading ? <p role="status" aria-live="polite">{t("Loading updates…")}</p> : error ? (
-        <p className="auth-page__error" role="alert">{error}</p>
-      ) : releases.length === 0 ? (
-        <section className="support-card support-faq-panel whats-new-page__empty">
-          <h2>{t("No updates published yet")}</h2>
-          <p>{t("New website and studio updates will appear here.")}</p>
-        </section>
-      ) : (
-        <div className="whats-new-page__releases">
-          {releases.map((release) => (
-            <section className="whats-new-release" key={release.key} aria-label={release.version ? `Version ${release.version}` : release.date}>
-              <header className="whats-new-release__header">
-                <h2>{release.version ? `v${release.version}` : release.date}</h2>
-                {release.date && (
-                  <time dateTime={release.dateTime || undefined}>{release.date}</time>
-                )}
-              </header>
-              <div className="whats-new-release__entries">
-                {release.items.map((item) => (
-                  <article className="whats-new-entry" key={item.id}>
-                    <p className="whats-new-entry__category">
-                      {t(UPDATE_CATEGORY_LABELS[item.category] || item.category)}
-                    </p>
-                    <div className="whats-new-entry__content">
-                      <h3>{item.title}</h3>
-                      {item.summary && <p className="whats-new-entry__summary">{item.summary}</p>}
-                      {String(item.body || "").split(/\n{2,}/).filter(Boolean).map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                      ))}
+      {status === "loading" && <SkeletonNews />}
+      {status === "error" && <ErrorState message={error} />}
+      {status === "success" && releases.length === 0 && (
+        <EmptyState title={t("No release notes yet")} message={t("New releases and studio updates will appear here.")} />
+      )}
+
+      {status === "success" && releases.length > 0 && (
+        <div className="whats-new-index">
+          {releases.map((release, index) => {
+            const lead = release.items[0];
+            const hero = release.items.flatMap((item) => item.images || [])[0];
+            const versionPath = release.version
+              ? `/whatsnew/${encodeURIComponent(release.version)}`
+              : `/whatsnew/${encodeURIComponent(lead.slug)}`;
+            return (
+              <Reveal key={release.key} className="whats-new-index__item">
+                <article className="news-featured whats-new-release-card">
+                  <Link to={versionPath} className="whats-new-release-card__visual" aria-label={t("Read release")}>
+                    {hero?.url && safeImageUrl(hero.url) ? (
+                      <img src={safeImageUrl(hero.url)} alt={hero.alt || ""} loading={index === 0 ? "eager" : "lazy"} />
+                    ) : (
+                      <div className="whats-new-release-card__placeholder" aria-hidden="true">
+                        <span>{release.version ? `v${release.version}` : "DEADSMILE"}</span>
+                      </div>
+                    )}
+                  </Link>
+                  <div className="news-featured__meta">
+                    <div className="news-page__date">
+                      {release.dateLabel && <time dateTime={release.date}>{release.dateLabel}</time>}
+                      <span>{release.items.length} {t(release.items.length === 1 ? "Update" : "Updates")}</span>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
+                    <h2><Link to={versionPath}>{release.version ? `v${release.version}` : lead.title}</Link></h2>
+                    <p>{lead.summary || lead.title}</p>
+                    <p className="whats-new-release-card__categories">
+                      {[...new Set(release.items.map((item) => t(CATEGORY_LABELS[item.category] || item.category)))].join(" · ")}
+                    </p>
+                    <Link to={versionPath} className="btn btn--primary">
+                      {t("Read release")} <ArrowUpRight weight="bold" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       )}
     </main>

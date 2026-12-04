@@ -109,7 +109,7 @@ export function Footer() {
         <nav className="footer-links" aria-label={t("Footer")}>
           <Link to="/support">{t("Support")}</Link>
           <Link to="/careers">{t("Careers")}</Link>
-          <Link to="/new">{t("What’s new")}</Link>
+          <Link to="/whatsnew">{t("What’s new")}</Link>
           <Link to="/presskit">{t("Press Kit")}</Link>
           <Link to="/specialthanks">{t("Special Thanks")}</Link>
           <Link to="/privacy">{t("Privacy")}</Link>

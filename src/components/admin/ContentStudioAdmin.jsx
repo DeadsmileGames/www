@@ -3,6 +3,7 @@ import { api, friendlyErrorMessage } from "../../services/api";
 import { useLanguage } from "../../context/LanguageContext";
 import { Button } from "../ui/Button";
 import { LoadingSpinner } from "../ui/LoadingSpinner";
+import { safeImageUrl } from "../../utils/urls";
 
 const emptyJob = {
   title: "", slug: "", department: "", employmentType: "full_time", workMode: "remote",
@@ -10,7 +11,7 @@ const emptyJob = {
   responsibilities: "", requirements: "", benefits: "", status: "draft",
 };
 const emptyUpdate = {
-  title: "", slug: "", version: "", category: "added", summary: "", body: "", status: "draft",
+  title: "", slug: "", version: "", category: "added", summary: "", body: "", images: [], status: "draft",
 };
 
 const ADMIN_LABELS = {
@@ -136,6 +137,7 @@ export function ContentStudioAdmin({ section }) {
     setForm(isUpdate ? {
       title: item.title || "", slug: item.slug || "", version: item.version || "",
       category: item.category || "added", summary: item.summary || "", body: item.body || "",
+      images: Array.isArray(item.images) ? item.images.map((image) => ({ url: image.url || "", alt: image.alt || "", caption: image.caption || "" })) : [],
       status: item.status || "draft",
     } : {
       title: item.title || "", slug: item.slug || "", department: item.department || "",
@@ -216,7 +218,7 @@ export function ContentStudioAdmin({ section }) {
       <header className="account-row--inline">
         <div className="account-block__head">
           <h2>{t(section === "careers" ? "Careers" : section === "applications" ? "Applications" : "What's new")}</h2>
-          <p>{t(section === "careers" ? "Create and publish job openings." : section === "applications" ? "Review candidate information and record a decision." : "Publish the release notes shown on /new.")}</p>
+          <p>{t(section === "careers" ? "Create and publish job openings." : section === "applications" ? "Review candidate information and record a decision." : "Publish versioned release notes and their images on /whatsnew.")}</p>
         </div>
         <Button type="button" variant="secondary" onClick={load} disabled={loading}>{t("Refresh")}</Button>
       </header>
@@ -240,7 +242,7 @@ export function ContentStudioAdmin({ section }) {
             {isUpdate ? (
               <>
                 <div className="admin-modal__row">
-                  <Field label={t("Version")} value={form.version} maxLength={40} onChange={(e) => setField("version", e.target.value)} />
+                  <Field label={t("Version")} value={form.version} required maxLength={40} onChange={(e) => setField("version", e.target.value)} />
                   <SelectField label={t("Category")} value={form.category} onChange={(e) => setField("category", e.target.value)} options={[
                     { value: "added", label: t("Added") }, { value: "changed", label: t("Changed") },
                     { value: "fixed", label: t("Fixed") }, { value: "security", label: t("Security") },
@@ -249,6 +251,34 @@ export function ContentStudioAdmin({ section }) {
                 </div>
                 <TextField label={t("Summary")} value={form.summary} onChange={(e) => setField("summary", e.target.value)} maxLength={500} />
                 <TextField label={t("Update details")} value={form.body} onChange={(e) => setField("body", e.target.value)} required maxLength={20000} />
+                <section className="account-block content-studio-admin__editor">
+                  <div className="account-row--inline">
+                    <div className="account-block__head">
+                      <h3>{t("Release images")}</h3>
+                      <p>{t("Add screenshots or artwork to this release. Use HTTPS image links or site assets.")}</p>
+                    </div>
+                    <Button type="button" variant="secondary" disabled={(form.images || []).length >= 8}
+                      onClick={() => setField("images", [...(form.images || []), { url: "", alt: "", caption: "" }])}>
+                      {t("Add image")}
+                    </Button>
+                  </div>
+                  {(form.images || []).map((image, index) => {
+                    const preview = safeImageUrl(image.url);
+                    return (
+                      <div className="release-image-editor" key={index}>
+                        <div className="account-row--inline">
+                          <h4>{t("Image")} {index + 1}</h4>
+                          <Button type="button" variant="danger" onClick={() => setField("images", form.images.filter((_, itemIndex) => itemIndex !== index))}>{t("Remove image")}</Button>
+                        </div>
+                        <Field label={t("Image URL")} value={image.url} onChange={(event) => setField("images", form.images.map((item, itemIndex) => itemIndex === index ? { ...item, url: event.target.value } : item))} maxLength={2000} />
+                        <Field label={t("Alternative text")} value={image.alt} required onChange={(event) => setField("images", form.images.map((item, itemIndex) => itemIndex === index ? { ...item, alt: event.target.value } : item))} maxLength={180} />
+                        <Field label={t("Caption")} value={image.caption} onChange={(event) => setField("images", form.images.map((item, itemIndex) => itemIndex === index ? { ...item, caption: event.target.value } : item))} maxLength={300} />
+                        {preview && <img className="release-image-editor__preview" src={preview} alt={image.alt || ""} loading="lazy" />}
+                      </div>
+                    );
+                  })}
+                  {(form.images || []).length === 0 && <p className="admin-manage__empty">{t("No release images added.")}</p>}
+                </section>
                 <SelectField label={t("Publication status")} value={form.status} onChange={(e) => setField("status", e.target.value)} options={[
                   { value: "draft", label: t("Draft") }, { value: "published", label: t("Published") },
                 ]} />
@@ -322,6 +352,7 @@ export function ContentStudioAdmin({ section }) {
                       <h3>{item.title}</h3>
                       <p>{isUpdate ? `${item.version || ""} · ${adminLabel(item.category, t)} · ${adminLabel(item.status, t)}` : `${item.department} · ${adminLabel(item.employment_type, t)} · ${adminLabel(item.work_mode, t)} · ${adminLabel(item.status, t)}`}</p>
                       <p>{item.summary}</p>
+                      {isUpdate && item.images?.[0]?.url && safeImageUrl(item.images[0].url) && <img className="content-studio-admin__release-thumb" src={safeImageUrl(item.images[0].url)} alt={item.images[0].alt || ""} loading="lazy" />}
                       <div className="admin-manage__item-actions">
                         <Button type="button" variant="secondary" onClick={() => startEdit(item)}>{t("Edit")}</Button>
                         {section === "careers" ? (
