@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { User, GearSix, GameController, ShieldCheck, Gift, Eye, PencilSimple, ArrowCounterClockwise, ArrowClockwise, CheckCircle, WarningCircle, LockKey, CaretRight, X, Desktop, DeviceMobile, SealCheck } from "@phosphor-icons/react";
+import { User, GearSix, GameController, ShieldCheck, Gift, Eye, PencilSimple, ArrowCounterClockwise, ArrowClockwise, CheckCircle, WarningCircle, LockKey, CaretRight, X, Desktop, DeviceMobile } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { AutoLinkText } from "../components/ui/AutoLinkText";
 import { useAuth } from "../hooks/useAuth";
@@ -761,14 +761,7 @@ export function Account() {
         </div>
 
         <div>
-          <h2>
-            {user.username}
-            {user.isVerified && (
-              <span className="profile-page__verified" title={t("Verified account")} aria-label={t("Verified account")}>
-                <SealCheck size={23} weight="fill" aria-hidden="true" />
-              </span>
-            )}
-          </h2>
+          <h2>{user.username}</h2>
 
           {user.bio && (
             <p>
