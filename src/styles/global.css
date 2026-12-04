@@ -7128,3 +7128,222 @@ main:has(.special-thanks-page) {
     flex-shrink: 0;
   }
 }
+
+
+
+/* Focused layouts for Careers and the release log; colours stay within the existing site palette. */
+.whats-new-page {
+  padding-top: 38px;
+  max-width: 1120px;
+}
+.whats-new-page__heading {
+  max-width: 780px;
+  margin: 34px 0 52px;
+}
+.whats-new-page__heading h1 {
+  margin: 0 0 12px;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.06;
+}
+.whats-new-page__heading > p {
+  max-width: 66ch;
+  color: #b8b8b8;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.whats-new-page__releases {
+  max-width: 1040px;
+}
+.whats-new-release {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.38fr) minmax(0, 1fr);
+  gap: 38px;
+  padding: 34px 0 40px;
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.whats-new-release__header {
+  min-width: 0;
+}
+.whats-new-release__header h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  overflow-wrap: anywhere;
+}
+.whats-new-release__header time {
+  color: #aaa;
+  font-size: 14px;
+}
+.whats-new-release__entries {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+.whats-new-entry {
+  display: grid;
+  grid-template-columns: minmax(104px, 0.28fr) minmax(0, 1fr);
+  gap: 22px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.whats-new-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.whats-new-entry__category {
+  margin: 3px 0 0;
+  color: #d1d1d1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.whats-new-entry__content {
+  min-width: 0;
+}
+.whats-new-entry__content h3 {
+  margin: 0 0 9px;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.3;
+}
+.whats-new-entry__content p {
+  margin: 0 0 12px;
+  color: #c2c2c2;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.whats-new-entry__content p:last-child {
+  margin-bottom: 0;
+}
+.whats-new-entry__content .whats-new-entry__summary {
+  color: #eee;
+}
+.whats-new-page__empty {
+  max-width: 760px;
+}
+.careers-page {
+  max-width: 1180px;
+}
+.careers-page__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  align-items: stretch;
+}
+.careers-page__role {
+  min-width: 0;
+  gap: 12px;
+  padding: 28px;
+}
+.careers-page__role h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 29px);
+}
+.careers-page__role > p {
+  line-height: 1.6;
+}
+.careers-page__role .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.careers-page__empty,
+.careers-page__description {
+  max-width: 900px;
+}
+.careers-page__description {
+  display: block;
+  margin-bottom: 30px;
+  padding: clamp(24px, 3vw, 38px);
+}
+.careers-page__description h2 {
+  margin: 0 0 16px;
+}
+.careers-page__description h3 {
+  margin: 28px 0 8px;
+}
+.careers-page__description p {
+  color: #c2c2c2;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.careers-page__application {
+  max-width: 900px;
+  padding: clamp(24px, 3vw, 38px);
+}
+.careers-page__application form {
+  display: grid;
+  gap: 18px;
+}
+.careers-page__application form > p {
+  color: #c2c2c2;
+  line-height: 1.6;
+}
+.careers-page__application .account-block {
+  margin: 0;
+}
+.careers-page__login-warning {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #292929;
+  border: 1px solid rgba(255,255,255,.16);
+}
+.careers-page__login-warning p {
+  margin: 0;
+  line-height: 1.55;
+}
+.careers-page__login-warning > div,
+.careers-page__login-warning .btn {
+  justify-self: start;
+}
+.careers-page__application .auth-page__field {
+  width: 100%;
+}
+.content-studio-admin {
+  min-width: 0;
+}
+.content-studio-admin__form,
+.content-studio-admin__editor {
+  display: grid;
+  gap: 18px;
+}
+.content-studio-admin__editor {
+  padding: clamp(20px, 2.5vw, 30px);
+  border-radius: 12px;
+  background: #202020;
+}
+.content-studio-admin__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.content-studio-admin__list > article {
+  min-width: 0;
+}
+.content-studio-admin__list .account-block {
+  height: 100%;
+  padding: 22px;
+  background: #202020;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .whats-new-page {
+    padding-top: 28px;
+  }
+  .whats-new-release {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .whats-new-entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .careers-page__grid,
+  .content-studio-admin__list {
+    grid-template-columns: 1fr;
+  }
+  .careers-page__role {
+    padding: 22px;
+  }
+}
