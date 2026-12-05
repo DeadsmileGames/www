@@ -1,0 +1,19 @@
+Epic Design System
+
+Copyright (c) 2026 Epic Games, Inc.
+
+This repository contains the source of the Epic Design System npm packages
+@epicgames/eds-react, @epicgames/eds-tokens and @epicgames/eds-icons, developed
+by Epic Games, Inc. and licensed under the MIT License (see LICENSE).
+
+It also contains the npm packages @epicgames/epic-typeface-inter and
+@epicgames/epic-typeface-recursive, which redistribute the unmodified Inter 3.19 and
+Recursive 1.085 typefaces by their authors under the SIL Open Font License 1.1. The
+MIT License does not apply to them; each carries its license in its LICENSE file.
+
+The other packages do not bundle third-party code. The third-party packages they
+depend on are installed from npm by your package manager and are licensed under
+their own terms, which ship with each of those packages.
+
+Epic, Epic Games and Epic Design System are trademarks or registered trademarks
+of Epic Games, Inc. See TRADEMARKS.md.
