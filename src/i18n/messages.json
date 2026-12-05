@@ -1125,7 +1125,19 @@
     "store.search": "Buscar na loja",
     "Studio": "Estúdio",
     "store.section": "Loja",
-    "store.studio": "Estúdio"
+    "store.studio": "Estúdio",
+    "Available now": "Disponíveis agora",
+    "Filters": "Filtros",
+    "Search this page": "Buscar nesta página",
+    "Genre": "Gênero",
+    "Platform": "Plataforma",
+    "Sort by": "Ordenar por",
+    "Featured first": "Destaques primeiro",
+    "Release date (newest)": "Lançamento (mais recentes)",
+    "Name (A–Z)": "Nome (A–Z)",
+    "Games on this page": "Jogos nesta página",
+    "Reset filters": "Limpar filtros",
+    "No games match your filters.": "Nenhum jogo corresponde aos filtros."
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2253,7 +2265,19 @@
     "store.search": "Buscar en la tienda",
     "Studio": "Estudio",
     "store.section": "Tienda",
-    "store.studio": "Estudio"
+    "store.studio": "Estudio",
+    "Available now": "Disponibles ahora",
+    "Filters": "Filtros",
+    "Search this page": "Buscar en esta página",
+    "Genre": "Género",
+    "Platform": "Plataforma",
+    "Sort by": "Ordenar por",
+    "Featured first": "Destacados primero",
+    "Release date (newest)": "Lanzamiento (más recientes)",
+    "Name (A–Z)": "Nombre (A–Z)",
+    "Games on this page": "Juegos en esta página",
+    "Reset filters": "Restablecer filtros",
+    "No games match your filters.": "Ningún juego coincide con los filtros."
   },
   "en": {
     "Retomar": "Resume",
@@ -2636,6 +2660,22 @@
     "Store": "Store",
     "Studio": "Studio",
     "store.section": "Store",
-    "store.studio": "Studio"
+    "store.studio": "Studio",
+    "Available now": "Available now",
+    "Coming soon": "Coming soon",
+    "View all": "View all",
+    "Filters": "Filters",
+    "Search this page": "Search this page",
+    "Genre": "Genre",
+    "Platform": "Platform",
+    "All genres": "All genres",
+    "All platforms": "All platforms",
+    "Sort by": "Sort by",
+    "Featured first": "Featured first",
+    "Release date (newest)": "Release date (newest)",
+    "Name (A–Z)": "Name (A–Z)",
+    "Games on this page": "Games on this page",
+    "Reset filters": "Reset filters",
+    "No games match your filters.": "No games match your filters."
   }
 }
