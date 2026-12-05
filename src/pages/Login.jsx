@@ -23,7 +23,10 @@ export function Login() {
     /^[A-Za-z0-9_-]{43}$/.test(launcherCodeChallenge);
 
   useEffect(() => {
-    if (!launcherRequested) return;
+    if (!launcherRequested) {
+      clearLauncherAuthContext();
+      return;
+    }
     if (launcherRequestValid) saveLauncherAuthContext(launcherState, launcherCodeChallenge);
     else clearLauncherAuthContext();
   }, [launcherRequested, launcherRequestValid, launcherState, launcherCodeChallenge]);
