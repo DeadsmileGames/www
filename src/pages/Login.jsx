@@ -13,9 +13,18 @@ export function Login() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const launcherRequested = searchParams.get("client") === "launcher";
+  const launcherState = searchParams.get("state") || "";
+  const launcherCodeChallenge = searchParams.get("code_challenge") || "";
+  const launcherRequestValid =
+    /^[A-Za-z0-9_-]{43}$/.test(launcherState) &&
+    /^[A-Za-z0-9_-]{43}$/.test(launcherCodeChallenge);
 
   const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(launcherRequested && !launcherRequestValid ? "INVALID_REQUEST" : null);
+  const [launcherAuthenticated, setLauncherAuthenticated] = useState(false);
+  const [handoffSubmitting, setHandoffSubmitting] = useState(false);
   const [needsEmailVerification, setNeedsEmailVerification] = useState(false);
   const [emailResent, setEmailResent] = useState(false);
   const [resending, setResending] = useState(false);
@@ -52,7 +61,52 @@ export function Login() {
       ? candidate
       : "/account";
 
-  function finishLogin() {
+  async function finishLogin() {
+    if (launcherRequested) {
+      if (!launcherRequestValid) {
+        setError("INVALID_REQUEST");
+        return;
+      }
+      setLauncherAuthenticated(true);
+      setHandoffSubmitting(true);
+      setError(null);
+      try {
+        const result = await api.post("/auth/launcher/authorize", {
+          state: launcherState,
+          codeChallenge: launcherCodeChallenge,
+        });
+        const callbackUrl = result?.callbackUrl;
+        const callback = typeof callbackUrl === "string" ? new URL(callbackUrl) : null;
+        const callbackKeys = callback
+          ? Array.from(callback.searchParams.keys()).sort().join(",")
+          : "";
+        const code = callback?.searchParams.get("code") || "";
+        const state = callback?.searchParams.get("state") || "";
+        if (
+          !callback ||
+          callback.protocol !== "deadsmile:" ||
+          callback.hostname !== "auth" ||
+          callback.pathname !== "/callback" ||
+          callback.username ||
+          callback.password ||
+          callback.hash ||
+          callbackKeys !== "code,state" ||
+          callback.searchParams.getAll("code").length !== 1 ||
+          callback.searchParams.getAll("state").length !== 1 ||
+          !/^[A-Za-z0-9_-]{43}$/.test(code) ||
+          state !== launcherState
+        ) {
+          throw { code: "INVALID_RESPONSE" };
+        }
+        window.location.assign(callback.href);
+      } catch (failure) {
+        setError(friendlyErrorMessage(failure));
+      } finally {
+        setHandoffSubmitting(false);
+      }
+      return;
+    }
+
     try {
       window.localStorage.removeItem("deadsmile:auth:returnTo");
     } catch {
@@ -105,7 +159,7 @@ export function Login() {
         return;
       }
 
-      finishLogin();
+      await finishLogin();
     } catch (err) {
       setNeedsEmailVerification(err?.code === "EMAIL_NOT_VERIFIED");
       setError(friendlyErrorMessage(err));
@@ -158,7 +212,7 @@ export function Login() {
 
     try {
       await verifyTwoFactor(token);
-      finishLogin();
+      await finishLogin();
     } catch (err) {
       if (err?.code === "TWO_FACTOR_CHALLENGE_EXPIRED") {
         setTwoFactorRequired(false);
@@ -407,6 +461,19 @@ export function Login() {
               {t("Back to sign in")}
             </Button>
           </form>
+        )}
+
+        {launcherRequested && launcherAuthenticated && (
+          <Button
+            type="button"
+            variant="secondary"
+            className="auth-page__submit"
+            onClick={finishLogin}
+            disabled={handoffSubmitting}
+            style={{ marginTop: 12 }}
+          >
+            {handoffSubmitting ? <><LoadingSpinner />{t("Connecting to launcher...")}</> : t("Return to launcher")}
+          </Button>
         )}
       </div>
     </div>
