@@ -116,7 +116,8 @@ small {
   padding: 0;
 }
 main {
-  min-height: 65vh;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 main > .container,
 .studio-page__hero {
@@ -996,7 +997,7 @@ fieldset {
   display: grid;
   align-items: center;
   padding: clamp(110px, 12vh, 150px) 0 clamp(50px, 8vh, 90px);
-  background: red;
+  background: #090909;
   text-align: center;
 }
 .studio-page__hero .container {
@@ -7127,4 +7128,18 @@ main:has(.special-thanks-page) {
   .site-header__menu-toggle {
     flex-shrink: 0;
   }
+}
+
+.launcher-page__android-download {
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+.launcher-page__unavailable {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
 }
