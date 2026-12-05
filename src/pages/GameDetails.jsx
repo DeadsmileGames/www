@@ -525,7 +525,7 @@ export function GameDetails() {
   });
 
   const screenshots = visibleScreenshots.map((item) => item.url);
-  const icon = safeImageUrl(productIcon(store));
+  const icon = safeImageUrl(game.logoImage || game.logo_image) || safeImageUrl(productIcon(store)) || "/assets/branding/fullLogo.svg";
   const selectedIndex =
     selectedImageIndex === null || !screenshots.length
       ? null
