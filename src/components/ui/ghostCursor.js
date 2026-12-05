@@ -69,7 +69,6 @@ export function ghostCursor(options) {
     loop();
   }
 
-  // Bind events that are needed
   function bindEvents() {
     element.addEventListener("mousemove", onMouseMove);
     element.addEventListener("touchmove", onTouchMove, { passive: true });
@@ -132,12 +131,10 @@ export function ghostCursor(options) {
     
     context.clearRect(0, 0, width, height);
 
-    // Update
     for (let i = 0; i < particles.length; i++) {
       particles[i].update(context);
     }
 
-    // Remove dead particles
     for (let i = particles.length - 1; i >= 0; i--) {
       if (particles[i].lifeSpan < 0) {
         particles.splice(i, 1);
@@ -170,10 +167,6 @@ export function ghostCursor(options) {
     prefersReducedMotion.removeEventListener("change", onMotionPreferenceChange);
   }
 
-  /**
-   * Particles
-   */
-
   function Particle(x, y, image) {
     this.initialLifeSpan = lifeSpan; //ms
     this.lifeSpan = lifeSpan; //ms
@@ -188,8 +181,8 @@ export function ghostCursor(options) {
       context.globalAlpha = opacity;
       context.drawImage(
         this.image,
-        this.position.x, // - (this.canv.width / 2) * scale,
-        this.position.y //- this.canv.height / 2,
+        this.position.x,
+        this.position.y,
       );
     };
   }
