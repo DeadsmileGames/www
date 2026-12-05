@@ -2530,7 +2530,9 @@ fieldset {
   .video-grid,
   .news-grid,
   .media-page__grid,
-  .news-page__grid,
+  .news-page__grid {
+    grid-template-columns: 1fr;
+  }
   .game-card__title {
     font-size: 21px;
   }
