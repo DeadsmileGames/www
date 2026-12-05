@@ -16,7 +16,7 @@ export function MobileMenu({ open, onClose }) {
   }, [open]);
 
   const storeLinks = [
-    ["/", "store.discover", true],
+    ["/", "store.discover"],
     ["/games", "store.browse"],
     ["/newswire", "store.news"],
     ["/videos", "nav.videos"],
@@ -30,11 +30,11 @@ export function MobileMenu({ open, onClose }) {
   ];
 
   const renderLinks = (links) =>
-    links.map(([to, key, exact]) => (
+    links.map(([to, key]) => (
       <NavLink
         key={to}
         to={to}
-        end={Boolean(exact)}
+        end={to === "/"}
         onClick={onClose}
         className={({ isActive }) => `mobile-menu__link${isActive ? " is-active" : ""}`}
       >
