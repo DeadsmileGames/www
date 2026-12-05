@@ -1113,7 +1113,11 @@
     "Developer account": "Conta de desenvolvedor",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — jogos independentes, mundos e histórias criados sem concessões.",
     "Connecting to launcher...": "Conectando ao launcher...",
-    "Return to launcher": "Voltar ao launcher"
+    "Return to launcher": "Voltar ao launcher",
+    "Game logo URL (optional)": "URL da logo do jogo (opcional)",
+    "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Prévia. A logo cadastrada aparece na capa; quando o campo fica vazio, usamos a marca Deadsmile Games.",
+    "Search games, news and videos": "Buscar jogos, notícias e vídeos",
+    "Store navigation": "Navegação da loja"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2229,7 +2233,11 @@
     "Developer account": "Cuenta de desarrollador",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — juegos independientes, mundos e historias creados sin concesiones.",
     "Connecting to launcher...": "Conectando al launcher...",
-    "Return to launcher": "Volver al launcher"
+    "Return to launcher": "Volver al launcher",
+    "Game logo URL (optional)": "URL del logotipo del juego (opcional)",
+    "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Vista previa. El logotipo registrado aparece en la portada; si el campo está vacío, se utiliza la marca Deadsmile Games.",
+    "Search games, news and videos": "Buscar juegos, noticias y vídeos",
+    "Store navigation": "Navegación de la tienda"
   },
   "en": {
     "Retomar": "Resume",
@@ -2598,6 +2606,10 @@
     "Developer account": "Developer account",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — independent games, worlds and stories built without compromise.",
     "Connecting to launcher...": "Connecting to launcher...",
-    "Return to launcher": "Return to launcher"
+    "Return to launcher": "Return to launcher",
+    "Game logo URL (optional)": "Game logo URL (optional)",
+    "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.",
+    "Search games, news and videos": "Search games, news and videos",
+    "Store navigation": "Store navigation"
   }
 }
