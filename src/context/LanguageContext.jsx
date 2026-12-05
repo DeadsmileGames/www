@@ -17,6 +17,13 @@ const strings = {
     account: "Account",
     signIn: "Sign in",
   },
+  store: {
+    discover: "Discover",
+    browse: "Browse",
+    news: "News",
+    wishlist: "Wishlist",
+    search: "Search store",
+  },
   hero: {
     eyebrow: "Independent game studio",
     title: "Create Worlds. Explore beyond.",
