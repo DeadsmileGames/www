@@ -20,7 +20,8 @@ export function ResetPassword() {
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
-  const loginPath = buildLauncherLoginPath("/account", readLauncherAuthContext());
+  const launcherContext = readLauncherAuthContext();
+  const loginPath = launcherContext ? buildLauncherLoginPath("/account", launcherContext) : "/login";
   const redirectTimer = useRef(null);
   const submitLock = useRef(false);
   useEffect(() => () => window.clearTimeout(redirectTimer.current), []);
