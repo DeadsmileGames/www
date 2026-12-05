@@ -5,6 +5,7 @@ import { useMicrosoftStoreCovers } from "../../hooks/useMicrosoftStoreCovers";
 import { getVideoThumbnail } from "../../utils/videoThumbnail";
 import { useOptionalContent } from "../../utils/consent";
 import { safeImageUrl } from "../../utils/urls";
+import { GameLogoArtwork } from "../games/GameLogoArtwork";
 import { AutoLinkText } from "../ui/AutoLinkText";
 
 function resultPath(item) {
@@ -57,12 +58,20 @@ export function SearchResults({ results, variant = "overlay", onResultClick }) {
                 className="search-overlay__result-cover"
                 aria-label={t("View {0}", { 0: item.title })}
               >
-                <img
-                  src={image}
-                  alt=""
-                  className="search-overlay__thumb"
-                  loading="lazy"
-                />
+                {item.type === "game" ? (
+                  <GameLogoArtwork
+                    game={item}
+                    background={storeCovers[String(item.id ?? item.slug)] || item.coverImage || item.cover_image || item.heroImage || item.hero_image}
+                    className="search-overlay__thumb-artwork"
+                  />
+                ) : (
+                  <img
+                    src={image}
+                    alt=""
+                    className="search-overlay__thumb"
+                    loading="lazy"
+                  />
+                )}
               </Link>
 
               <div className="search-overlay__result-copy">
