@@ -99,12 +99,10 @@ export function Header({ onOpenSearch, searchOpen = false }) {
   }, [searchOpen, mobileOpen, location.pathname]);
 
   const links = [
-    ["/about", t("nav.about")],
+    ["/", t("nav.home")],
     ["/games", t("nav.games")],
+    ["/about", t("nav.about")],
     ["/launcher", t("nav.launcher")],
-    ["/newswire", t("nav.news")],
-    ["/videos", t("nav.videos")],
-    ["/soundtracks", t("nav.soundtracks")],
     ["/support", t("nav.support")],
   ];
 
