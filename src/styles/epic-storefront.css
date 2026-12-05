@@ -676,3 +676,265 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .auth-page__card { padding: 18px; }
   .game-case__top-band { padding: 6px 6px; font-size: 5px; }
 }
+
+
+/* Secondary routes that retain their own page components but share the store shell. */
+.game-latest-page,.preorder-page.container {
+  width: min(calc(100% - 64px),var(--content-max));
+  margin: 0 auto;
+  padding: 58px 0 70px;
+}
+.game-latest-page__header { margin-bottom: 24px; }
+.game-latest-page__header h1 { font-size: clamp(32px,4vw,52px); }
+.game-latest-page__card { overflow: hidden; border: 1px solid #343434; border-radius: 3px; background: #202020; }
+.game-latest-page__image { overflow: hidden; border-radius: 2px; }
+.game-latest-page__image img { border-radius: 0; }
+.game-latest-page__copy { padding: 16px; }
+.game-latest-page__copy time { color: #929292; font-size: 11px; }
+.preorder-page.container { padding-top: 58px; }
+.preorder-workspace__header { gap: 24px; margin-bottom: 28px; }
+.preorder-workspace__cover { width: clamp(105px,14vw,160px); aspect-ratio: 2/3; border-radius: 2px; }
+.preorder-workspace__sidebar,.preorder-workspace__main { min-width: 0; }
+.preorder-workspace__quota { padding: 12px; border: 1px solid #343434; border-radius: 2px; background: #191919; }
+.preorder-steps { gap: 10px; }
+.preorder-steps__item { padding: 10px; border: 1px solid #333; border-radius: 2px; background: #1c1c1c; }
+.preorder-steps__item.is-active { border-color: #0074e4; background: #202830; }
+.preorder-steps__item.is-complete .preorder-steps__number { border-radius: 2px; background: #0074e4; color: #fff; }
+.preorder-workspace__main { padding: 24px; border: 1px solid #373737; border-radius: 3px; background: #202020; }
+.preorder-workspace__stage-heading { margin-bottom: 20px; }
+.preorder-workspace__stage-heading h2,.preorder-workspace__state h2 { font-size: clamp(24px,3vw,36px); }
+.preorder-form { gap: 16px; }
+.preorder-form__row { gap: 12px; }
+.preorder-form .admin-field > span { font-size: 12px; font-weight: 600; }
+.preorder-review > div { padding: 12px; border-bottom: 1px solid #383838; }
+.preorder-workspace__state { padding: 24px; border: 1px solid #373737; border-radius: 3px; background: #202020; }
+.launcher-page .rs-hero__content { width: min(calc(100% - 64px),var(--content-max)); padding-top: 72px; padding-bottom: 56px; }
+.launcher-page .rs-hero__title { max-width: 14ch; font-size: clamp(38px,5.5vw,68px); }
+.launcher-page__about { width: min(calc(100% - 64px),var(--content-max)); margin: 0 auto; padding: 48px 0 72px; }
+.launcher-page__section-title { margin-bottom: 20px; font-size: 23px; }
+.launcher-page__badge { border: 1px solid #3a3a3a; border-radius: 2px; background: #202020; color: #ddd; }
+.videos-page__hero .rs-hero__content { width: min(calc(100% - 64px),var(--content-max)); padding-top: 64px; padding-bottom: 52px; }
+.videos-page__hero-preview { border: 1px solid #373737; border-radius: 3px; box-shadow: 0 18px 40px rgba(0,0,0,.36); }
+.videos-page__hero-preview:hover { border-color: #0074e4; }
+.videos-page__preview-play > svg { border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(0,0,0,.65); }
+.premiere-banner { border-bottom: 1px solid #333; }
+.premiere-banner__trigger { font-size: 11px; letter-spacing: .04em; }
+.premiere-banner__label { background: #0074e4; border-radius: 2px; }
+
+/* Drawer and mobile menu mirror the desktop navigation without rounded app-card styling. */
+.mobile-menu__panel {
+  width: min(100%,360px);
+  padding: 18px;
+  border-left: 1px solid #3b3b3b;
+  background: #171717;
+  box-shadow: -22px 0 55px rgba(0,0,0,.5);
+}
+.mobile-menu__top { min-height: 42px; align-items: center; }
+.mobile-menu__close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #444;
+  border-radius: 50%;
+  background: #232323;
+  color: #eee;
+}
+.mobile-menu__nav { gap: 7px; }
+.mobile-menu__link {
+  min-height: 46px;
+  padding: 12px 13px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #202020;
+  color: #e9e9e9;
+  font-size: 14px;
+  font-weight: 500;
+}
+.mobile-menu__link:hover { border-color: #555; background: #292929; }
+.mobile-menu__link[aria-current="page"] {
+  padding: 12px 13px;
+  border: 1px solid #0074e4;
+  border-left: 3px solid #0074e4;
+  border-radius: 2px;
+  background: #1c2935;
+  color: #fff;
+}
+.mobile-menu__account { border-radius: 2px; background: #0074e4; color: #fff; }
+.mobile-menu__footer { border-top: 1px solid #333; padding-top: 15px; }
+
+/* Special profile route used a standalone retro palette. Keep its data and controls,
+   but bring it back into the same storefront visual language. */
+main:has(.profile-page--luxjson) {
+  background: #121212 !important;
+  background-image: none !important;
+  color: #f5f5f5;
+}
+.profile-page--luxjson,.profile-page--luxjson *,
+.profile-page--luxjson *::before,.profile-page--luxjson *::after {
+  font-family: var(--font-body) !important;
+  letter-spacing: normal;
+}
+.profile-page.profile-page--luxjson { color: #f5f5f5 !important; }
+.profile-page--luxjson :is(p,a,span,strong,small,time,dd,li,label,.profile-page__game-meta) {
+  color: #c3c3c3 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.profile-page--luxjson svg { color: #c3c3c3 !important; }
+.profile-page--luxjson a { text-decoration-color: #666; }
+.profile-page--luxjson a:hover { color: #fff !important; }
+.profile-page--luxjson .profile-page__banner {
+  border: 1px solid #353535 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-page__hero {
+  background: #202020 !important;
+  border: 1px solid #363636 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-page__avatar,
+.profile-page--luxjson .profile-page__avatar img {
+  border: 1px solid #4a4a4a !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-page__name > span:first-child,
+.profile-page--luxjson .profile-page__game-title a,
+.profile-page--luxjson .profile-achievements strong {
+  background: none !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  animation: none !important;
+}
+.profile-page--luxjson .profile-page__verified { color: #55aaff !important; -webkit-text-fill-color: #55aaff !important; }
+.profile-page--luxjson .profile-page__dev-tag {
+  border: 1px solid #005db8 !important;
+  border-radius: 2px !important;
+  background: #0074e4 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: none !important;
+  font-size: 11px;
+}
+.profile-page--luxjson .profile-page__bio,
+.profile-page--luxjson .profile-page__facts,
+.profile-page--luxjson .profile-page__game-meta,
+.profile-page--luxjson .profile-page__section-head > span,
+.profile-page--luxjson .profile-section__head > span,
+.profile-page--luxjson .profile-achievements span,
+.profile-page--luxjson .profile-empty { color: #aaa !important; }
+.profile-page--luxjson .profile-page__activity,
+.profile-page--luxjson .profile-section {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-page__section-head h2,
+.profile-page--luxjson .profile-section__head h2 { color: #fff !important; text-shadow: none !important; }
+.profile-page--luxjson .profile-page__game {
+  border: 1px solid #3b3b3b !important;
+  border-radius: 3px !important;
+  background: #202020 !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-page__game .btn,
+.profile-page--luxjson .profile-game-actions .btn {
+  border: 1px solid #0074e4 !important;
+  border-radius: 2px !important;
+  background: #0074e4 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.profile-page--luxjson .profile-achievements article,
+.profile-page--luxjson .profile-empty {
+  border: 1px solid #393939 !important;
+  border-radius: 3px !important;
+  background: #202020 !important;
+  box-shadow: none !important;
+}
+.profile-page--luxjson .profile-achievements article > svg { color: #55aaff !important; }
+
+/* Legal, studio, press kit, and thanks pages use quieter content panels. */
+.privacy-page,.terms-page,.presskit-page,.accessibility-page,.cookies-page {
+  width: min(calc(100% - 64px),960px);
+  margin: 0 auto;
+  padding-top: 58px;
+  padding-bottom: 72px;
+}
+.privacy-page .privacy-block,.terms-page .terms-block {
+  padding: 18px 0;
+  border-bottom: 1px solid #303030;
+}
+.privacy-page .privacy-page__content,.terms-page .terms-page__content { max-width: 880px; }
+.privacy-page h2,.terms-page h2 { margin-top: 23px; color: #fff; font-size: 20px; }
+.privacy-page p,.terms-page p,.privacy-page li,.terms-page li { color: #bcbcbc; font-size: 13px; line-height: 1.8; }
+.presskit-page .presskit-game,.presskit-page .presskit-brand {
+  border: 1px solid #373737;
+  border-radius: 3px;
+  background: #202020;
+}
+.special-thanks-page {
+  width: min(calc(100% - 64px),var(--content-max));
+  margin: 0 auto;
+  padding: 58px 0 74px;
+  background: transparent !important;
+  color: #f5f5f5;
+  font-family: var(--font-body) !important;
+}
+.special-thanks-page,.special-thanks-page * { font-family: var(--font-body) !important; }
+.special-thanks-page__eyebrow { color: #55aaff; }
+.special-thanks-page__title { color: #fff; font-size: clamp(32px,4vw,52px); }
+.special-thanks-page__subtitle,.special-thanks-page__intro { color: #aaa; }
+.special-thanks-page__list li { border-bottom: 1px solid #343434; color: #eee; }
+.special-thanks-page__back,.special-thanks-page__language-trigger {
+  border: 1px solid #454545;
+  border-radius: 2px;
+  background: #202020;
+  color: #eee;
+}
+.special-thanks-page__language-menu { border: 1px solid #3c3c3c; border-radius: 3px; background: #202020; }
+
+/* Consent UI, dialogs and notices */
+.cookie-consent,.cookie-consent__inner {
+  border-color: #3b3b3b;
+  border-radius: 3px;
+  background: #202020;
+  box-shadow: 0 12px 45px rgba(0,0,0,.45);
+}
+.cookie-consent__btn--accept { border: 1px solid #0074e4; border-radius: 2px; background: #0074e4; color: #fff; }
+.cookie-consent__btn--accept:hover { background: #1688f5; color: #fff; }
+.cookie-consent__btn--reject,.cookie-consent__btn--settings { border: 1px solid #454545; border-radius: 2px; background: #292929; color: #eee; }
+.notice,.notice-bar,.account-page__error,.admin-modal__error { border-radius: 2px; }
+.btn--player { border: 1px solid #444; border-radius: 2px; background: rgba(24,24,24,.88); color: #fff; }
+.btn--player:hover { border-color: #666; background: #303030; color: #fff; }
+
+@media (max-width: 760px) {
+  .game-latest-page,.preorder-page.container,.privacy-page,.terms-page,.presskit-page,.accessibility-page,.cookies-page,.special-thanks-page {
+    width: calc(100% - 32px);
+    padding-top: 42px;
+    padding-bottom: 52px;
+  }
+  .launcher-page .rs-hero__content,.videos-page__hero .rs-hero__content {
+    width: calc(100% - 32px);
+    padding-top: 50px;
+    padding-bottom: 38px;
+  }
+  .preorder-workspace { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .preorder-workspace__sidebar { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .preorder-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .preorder-workspace__main { padding: 17px; }
+  .preorder-form__row { grid-template-columns: minmax(0,1fr); }
+  .mobile-menu__panel { width: min(100%,360px); padding: 14px; }
+  .mobile-menu__link { font-size: 13px; min-height: 44px; }
+  .profile-page--luxjson .profile-page__games { grid-template-columns: minmax(0,1fr); }
+  .special-thanks-page__toolbar { gap: 8px; }
+}
+@media (max-width: 440px) {
+  .preorder-steps { grid-template-columns: minmax(0,1fr); }
+  .admin-game-logo-preview { grid-template-columns: 78px minmax(0,1fr); }
+  .admin-game-logo-preview__case { width: 76px; }
+}
