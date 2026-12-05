@@ -379,18 +379,6 @@ export function SkeletonPage({ path }) {
         </div>
       </>
     );
-  } else if (path === "/presskit") {
-    className = "press-kit-page container";
-    content = (
-      <div className="press-kit__game-grid">
-        {[0, 1].map((index) => (
-          <div key={index} className="press-kit__game-card">
-            <Skeleton style={{ height: 32, marginBottom: 24 }} />
-            <SkeletonLines count={5} />
-          </div>
-        ))}
-      </div>
-    );
   } else if (["/games", "/wishlist", "/search"].includes(path))
     content = <SkeletonGameGrid count={6} />;
   else if (["/privacy", "/terms"].includes(path)) {
