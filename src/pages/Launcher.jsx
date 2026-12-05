@@ -8,8 +8,10 @@ import { SkeletonDetail } from "../components/ui/Skeleton";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Lightbox } from "../components/ui/Lightbox";
 import { safeImageUrl } from "../utils/urls";
+import { detectRuntimePlatform } from "../utils/launcherPlatform";
 
 const STORE_URL = "https://apps.microsoft.com/detail/9p6p8284v337?hl=pt-BR&gl=BR";
+const ANDROID_RELEASES_URL = "https://github.com/DeadsmileGames/mobile-app/releases/latest";
 const AVERNA_SCREENSHOTS = [1, 2, 3, 4, 5, 6].map(
   (index) => `/assets/games/screenshots/abbys-restless-heart/${index}.png`,
 );
@@ -25,6 +27,11 @@ export function Launcher() {
   const images = screenshots.map((item) => item.url);
   const icon = safeImageUrl(productIcon(store));
   const badgeLocale = { "pt-BR": "pt-br", en: "en-us", es: "es-es" }[language] || "en-us";
+  const runtimePlatform = detectRuntimePlatform({
+    userAgent: typeof navigator === "undefined" ? "" : navigator.userAgent,
+    platform: typeof navigator === "undefined" ? "" : navigator.platform,
+    userAgentDataPlatform: typeof navigator === "undefined" ? "" : navigator.userAgentData?.platform || "",
+  });
   const selectedIndex =
     selected === null || !images.length ? null : Math.min(selected, images.length - 1);
   if (resource.status === "loading") return <SkeletonDetail launcher />;
@@ -36,14 +43,41 @@ export function Launcher() {
         images={AVERNA_SCREENSHOTS}
         enabled={resource.status === "success"}
       >
-        <a href={STORE_URL} target="_self" aria-label={t("Get it from Microsoft Store")}>
-          <img
-            className="launcher-page__badge"
-            src={`https://get.microsoft.com/images/${badgeLocale}%20dark.svg`}
-            width="200"
-            alt={t("Get it from Microsoft Store")}
-          />
-        </a>
+        {runtimePlatform === "windows" && (
+          <a href={STORE_URL} target="_self" aria-label={t("Get it from Microsoft Store")}>
+            <img
+              className="launcher-page__badge"
+              src={`https://get.microsoft.com/images/${badgeLocale}%20dark.svg`}
+              width="200"
+              alt={t("Get it from Microsoft Store")}
+            />
+          </a>
+        )}
+        {runtimePlatform === "android" && (
+          <a
+            className="btn btn--primary launcher-page__android-download"
+            href={ANDROID_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("Download for Android")}
+          </a>
+        )}
+        {runtimePlatform === "macos" && (
+          <span className="launcher-page__unavailable" role="status">
+            {t("Not available on macOS yet")}
+          </span>
+        )}
+        {runtimePlatform === "linux" && (
+          <span className="launcher-page__unavailable" role="status">
+            {t("Not available on Linux yet")}
+          </span>
+        )}
+        {runtimePlatform === "unknown" && (
+          <span className="launcher-page__unavailable" role="status">
+            {t("Not available for this platform yet")}
+          </span>
+        )}
       </ProductHero>
       {resource.status === "error" && (
         <div className="container game-details__notfound">
