@@ -786,8 +786,7 @@ fieldset {
 .games-page__head,
 .media-page__heading,
 .news-page__heading,
-.support-hero,
-.presskit-hero {
+.support-hero {
   margin-bottom: 50px;
 }
 .game-grid,
@@ -1182,16 +1181,13 @@ fieldset {
   padding-bottom: 90px;
 }
 .privacy-page section,
-.terms-page section,
-.presskit-section {
+.terms-page section {
   margin: 45px 0;
 }
 .privacy-page h2,
 .terms-page h2 {
   font-size: 27px;
 }
-.presskit-grid,
-.presskit-games,
 .profile-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2133,9 +2129,7 @@ fieldset {
   color: #bcbcbc;
   margin-bottom: 15px;
 }
-.store-grid,
-.press-kit__game-grid,
-.press-kit__gallery-grid {
+.store-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 35px;
@@ -2506,8 +2500,7 @@ fieldset {
   }
   .profile-games,
   .profile-achievements,
-  .store-grid,
-  .press-kit__game-grid {
+  .store-grid {
     grid-template-columns: 1fr;
   }
   .account-page__layout > nav {
@@ -2579,7 +2572,6 @@ fieldset {
   .news-grid,
   .media-page__grid,
   .news-page__grid,
-  .presskit-grid,
   .presskit-games {
     grid-template-columns: 1fr;
   }
@@ -2735,7 +2727,7 @@ input[type="file"]::file-selector-button {
   padding: 8px 14px;
   cursor: pointer;
 }
-:where(.game-details__screenshot-item, .press-kit__gallery-item) {
+.game-details__screenshot-item {
   border: 0;
   text-align: left;
   color: inherit;
@@ -2779,14 +2771,11 @@ input[type="file"]::file-selector-button {
   gap: 32px;
 }
 .news-detail__header,
-.press-kit__header,
 .wishlist-page__header {
   margin-bottom: 32px;
 }
 .news-detail__eyebrow,
 .news-page__intro,
-.press-kit__intro,
-.press-kit__subsection-intro,
 .wishlist-page__intro,
 .privacy-page__intro,
 .terms-page__intro,
@@ -2808,8 +2797,6 @@ input[type="file"]::file-selector-button {
   margin-bottom: 16px;
 }
 :where(
-    .press-kit__contact,
-    .press-kit__guidelines,
     .privacy-page__content,
     .terms-page__content
   )
@@ -3121,7 +3108,6 @@ input[type="file"]::file-selector-button {
   .privacy-page,
   .terms-page,
   .wishlist-page,
-  .press-kit-page,
   .profile-page,
   .account-page {
     padding-top: 110px;
