@@ -1123,7 +1123,9 @@
     "Search store": "Buscar na loja",
     "store.wishlist": "Lista de desejos",
     "store.search": "Buscar na loja",
-    "Studio": "Estúdio"
+    "Studio": "Estúdio",
+    "store.section": "Loja",
+    "store.studio": "Estúdio"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2249,7 +2251,9 @@
     "Search store": "Buscar en la tienda",
     "store.wishlist": "Lista de deseos",
     "store.search": "Buscar en la tienda",
-    "Studio": "Estudio"
+    "Studio": "Estudio",
+    "store.section": "Tienda",
+    "store.studio": "Estudio"
   },
   "en": {
     "Retomar": "Resume",
@@ -2630,6 +2634,8 @@
     "store.wishlist": "Wishlist",
     "store.search": "Search store",
     "Store": "Store",
-    "Studio": "Studio"
+    "Studio": "Studio",
+    "store.section": "Store",
+    "store.studio": "Studio"
   }
 }
