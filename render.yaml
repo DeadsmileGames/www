@@ -1,4 +1,4 @@
-mo services:
+services:
   - type: web
     name: DeadsmileGames
     runtime: static
