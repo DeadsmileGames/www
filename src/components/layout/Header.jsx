@@ -100,7 +100,11 @@ export function Header({ onOpenSearch, searchOpen = false }) {
 
   const links = [
     ["/about", t("nav.about")],
+    ["/games", t("nav.games")],
     ["/launcher", t("nav.launcher")],
+    ["/newswire", t("nav.news")],
+    ["/videos", t("nav.videos")],
+    ["/soundtracks", t("nav.soundtracks")],
     ["/support", t("nav.support")],
   ];
 
