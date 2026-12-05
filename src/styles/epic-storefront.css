@@ -956,3 +956,168 @@ main:has(.profile-page--luxjson) {
   border-radius: 3px !important;
 }
 .search-overlay__thumb-artwork { width: 66px; height: 99px; flex: 0 0 66px; }
+
+
+/* Mobile navigation mirrors the two-level desktop storefront hierarchy. */
+.mobile-menu__panel { display:flex; flex-direction:column; }
+.mobile-menu__top { justify-content:space-between; align-items:center; gap:14px; }
+.mobile-menu__wordmark { color:#d8d8d8; font-size:10px; font-weight:700; letter-spacing:.17em; }
+.mobile-menu__nav { display:flex; flex-direction:column; gap:26px; }
+.mobile-menu__group { display:grid; gap:7px; }
+.mobile-menu__section {
+  margin:0 0 5px;
+  color:#818181;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.mobile-menu__link { min-height:43px; }
+.mobile-menu__link.is-active { border-left:3px solid #0074e4; }
+
+/* The video feature uses its own component names; keep it in the same media-led
+   storefront layout as featured games and product pages. */
+.videos-rockstar-hero {
+  width:100%;
+  padding:34px 0 42px;
+  background:linear-gradient(180deg,#191919 0%,#121212 100%);
+}
+.videos-rockstar-hero__layout {
+  display:grid;
+  width:min(calc(100% - 64px),var(--content-max));
+  grid-template-columns:minmax(0,1.5fr) minmax(280px,.82fr);
+  align-items:stretch;
+  gap:18px;
+  margin:0 auto;
+}
+.videos-rockstar-hero__media {
+  position:relative;
+  display:block;
+  width:100%;
+  min-width:0;
+  aspect-ratio:16/9;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #3b3b3b;
+  border-radius:2px;
+  background:#090909;
+  color:#fff;
+  box-shadow:0 18px 42px rgba(0,0,0,.36);
+  cursor:pointer;
+}
+.videos-rockstar-hero__media > img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 220ms ease,filter 220ms ease;
+}
+.videos-rockstar-hero__media:hover > img { transform:scale(1.025); filter:brightness(1.07); }
+.videos-rockstar-hero__media-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 54%);
+  pointer-events:none;
+}
+.videos-rockstar-hero__play {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+}
+.videos-rockstar-hero__play > svg {
+  box-sizing:content-box;
+  padding:17px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;
+  background:rgba(0,0,0,.72);
+  filter:drop-shadow(0 3px 14px #000);
+}
+.videos-rockstar-hero__panel {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(20px,2.4vw,34px);
+  border:1px solid #373737;
+  border-radius:2px;
+  background:#202020;
+}
+.videos-rockstar-hero__panel-content { display:grid; align-content:center; gap:12px; }
+.videos-rockstar-hero__eyebrow {
+  margin:0;
+  color:#68adf5;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.videos-rockstar-hero__panel h1 {
+  margin:0;
+  color:#fff;
+  font-size:clamp(23px,2.5vw,35px);
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+.videos-rockstar-hero__date { color:#929292; font-size:11px; }
+.videos-rockstar-hero__description {
+  display:-webkit-box;
+  max-width:52ch;
+  margin:0;
+  overflow:hidden;
+  color:#bdbdbd;
+  font-size:12px;
+  line-height:1.75;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:5;
+}
+.videos-rockstar-hero__action { justify-self:start; margin-top:6px; }
+.videos-rockstar-hero__dots { display:flex; align-items:center; gap:7px; margin-top:20px; }
+.videos-rockstar-hero__dots button {
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#626262;
+}
+.videos-rockstar-hero__dots button.is-active { width:22px; border-radius:3px; background:#0074e4; }
+.videos-page--rockstar-hero > .studio-section { width:min(calc(100% - 64px),var(--content-max)); margin:0 auto; }
+.videos-page--rockstar-hero .video-grid { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+.videos-page--rockstar-hero .video-tile { padding:0; border:0; background:transparent; color:#eee; text-align:left; }
+.videos-page--rockstar-hero .video-visual { display:block; aspect-ratio:16/9; overflow:hidden; border:1px solid #363636; border-radius:2px; background:#202020; }
+.videos-page--rockstar-hero .video-visual > img { transition:transform 220ms ease; }
+.videos-page--rockstar-hero .video-tile:hover .video-visual > img { transform:scale(1.025); }
+.videos-page--rockstar-hero .video-tile h3 { margin:9px 0 0; font-size:13px; font-weight:600; }
+
+/* Login and registration intentionally hide global navigation; fill the viewport. */
+.auth-page { min-height:100svh; }
+
+/* Public profiles switch to a compact two-column card on small screens. */
+@media (max-width:980px) {
+  .videos-rockstar-hero__layout { grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr); gap:13px; }
+  .videos-rockstar-hero__panel { padding:19px; }
+}
+@media (max-width:760px) {
+  .videos-rockstar-hero { padding:20px 0 30px; }
+  .videos-rockstar-hero__layout { width:calc(100% - 32px); grid-template-columns:minmax(0,1fr); gap:0; }
+  .videos-rockstar-hero__media { aspect-ratio:16/9; }
+  .videos-rockstar-hero__panel { padding:18px; border-top:0; }
+  .videos-rockstar-hero__panel h1 { font-size:clamp(22px,6vw,30px); }
+  .videos-rockstar-hero__description { -webkit-line-clamp:4; }
+  .videos-rockstar-hero__dots { margin-top:14px; }
+  .videos-page--rockstar-hero > .studio-section { width:calc(100% - 32px); }
+  .videos-page--rockstar-hero .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 10px; }
+  .profile-page__game { grid-template-rows:minmax(0,1fr); align-items:stretch; }
+  .profile-page__game-image { min-height:0; }
+  .auth-page { min-height:100svh; }
+}
+@media (max-width:440px) {
+  .videos-page--rockstar-hero .video-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .videos-rockstar-hero__media > img,
+  .videos-page--rockstar-hero .video-visual > img { transition:none; }
+}
