@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { SecurityCaptcha as ReCAPTCHA } from "../components/ui/SecurityCaptcha";
 import { useAuth } from "../hooks/useAuth";
@@ -7,6 +7,7 @@ import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { ArrowLeft, ShieldCheck } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
+import { clearLauncherAuthContext, saveLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 export function Login() {
   const { login, verifyTwoFactor } = useAuth();
@@ -20,6 +21,12 @@ export function Login() {
   const launcherRequestValid =
     /^[A-Za-z0-9_-]{43}$/.test(launcherState) &&
     /^[A-Za-z0-9_-]{43}$/.test(launcherCodeChallenge);
+
+  useEffect(() => {
+    if (!launcherRequested) return;
+    if (launcherRequestValid) saveLauncherAuthContext(launcherState, launcherCodeChallenge);
+    else clearLauncherAuthContext();
+  }, [launcherRequested, launcherRequestValid, launcherState, launcherCodeChallenge]);
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState(launcherRequested && !launcherRequestValid ? "INVALID_REQUEST" : null);
@@ -60,6 +67,14 @@ export function Login() {
     !/[\u0000-\u001f]/.test(candidate)
       ? candidate
       : "/account";
+
+  const registerParams = new URLSearchParams({ returnTo: from });
+  if (launcherRequested && launcherRequestValid) {
+    registerParams.set("client", "launcher");
+    registerParams.set("state", launcherState);
+    registerParams.set("code_challenge", launcherCodeChallenge);
+  }
+  const registerPath = `/register?${registerParams.toString()}`;
 
   async function finishLogin() {
     if (launcherRequested) {
@@ -104,6 +119,7 @@ export function Login() {
           state,
           code_challenge: launcherCodeChallenge,
         }).toString();
+        clearLauncherAuthContext();
         window.location.assign(handoffPage.href);
       } catch (failure) {
         setError(friendlyErrorMessage(failure));
@@ -386,7 +402,7 @@ export function Login() {
             </p>
 
             <p className="auth-page__footer">
-              {t("auth.newTo")} <Link to={`/register?returnTo=${encodeURIComponent(from)}`} state={{ from: { pathname: from } }}>{t("auth.create")}</Link>
+              {t("auth.newTo")} <Link to={registerPath} state={{ from: { pathname: from } }}>{t("auth.create")}</Link>
             </p>
 
             {recaptchaSiteKey && (
