@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { safeImageUrl } from "../../utils/urls";
+import { GameLogoArtwork } from "./GameLogoArtwork";
 import { AutoLinkText } from "../ui/AutoLinkText";
 import { getReleaseTimestamp } from "../../utils/releaseDate";
 import { useServerClock } from "../../hooks/useServerClock";
@@ -19,7 +19,6 @@ export function GameCoverPanel({ game, cover, children }) {
     clockNow !== null && preorderLocked && Number.isFinite(releaseTimestamp) && releaseTimestamp > clockNow;
   const remaining = releaseCountdownAvailable ? Math.max(0, releaseTimestamp - clockNow) : 0;
   const countdown = [Math.floor(remaining / 86400000), Math.floor((remaining % 86400000) / 3600000), Math.floor((remaining % 3600000) / 60000), Math.floor((remaining % 60000) / 1000)];
-  const image = safeImageUrl(cover || game.coverImage || game.cover_image || game.heroImage);
   const slug = game.slug || game.id;
   const description =
     game.shortDescription ||
@@ -34,16 +33,7 @@ export function GameCoverPanel({ game, cover, children }) {
         className="library-cover__link"
         aria-label={t("View game") + ": " + game.title}
       >
-        <img
-          className="library-cover__image"
-          src={image || "/assets/placeholders/game-cover.svg"}
-          alt=""
-          loading="lazy"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = "/assets/placeholders/game-cover.svg";
-          }}
-        />
+        <GameLogoArtwork game={game} background={cover} className="library-cover__image game-cover__artwork" />
         <span className="library-cover__title">{game.title}</span>
       </Link>
       <div className="game-cover-tile__panel">

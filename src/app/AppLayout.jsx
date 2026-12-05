@@ -7,6 +7,7 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 
 import { Header } from "../components/layout/Header";
+import { StoreSubnav } from "../components/navigation/StoreSubnav";
 import { Footer } from "../components/layout/Footer";
 import { SearchOverlay } from "../components/search/SearchOverlay";
 import { CookieConsent } from "../components/ui/CookieConsent";
@@ -186,7 +187,12 @@ export function AppLayout() {
               }}
             />
           )}
-          {!isAuthPage && <Header onOpenSearch={() => setSearchOpen(true)} searchOpen={searchOpen} />}
+          {!isAuthPage && (
+            <>
+              <Header onOpenSearch={() => setSearchOpen(true)} searchOpen={searchOpen} />
+              <StoreSubnav onOpenSearch={() => setSearchOpen(true)} />
+            </>
+          )}
         </div>
       )}
 
