@@ -1192,12 +1192,7 @@ fieldset {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
-.presskit-logo,
-.presskit-brand img {
-  max-width: 250px;
-  max-height: 200px;
-  object-fit: contain;
-}
+
 .newsletter-action,
 .not-found {
   text-align: center;
