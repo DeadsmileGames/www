@@ -203,6 +203,7 @@ export function FeaturedHero({
         "/assets/placeholders/game-hero.svg";
   const move = (delta) =>
     setIndex((selectedIndex + delta + slides.length) % slides.length);
+  const previewSlides = slides.slice(0, 5);
   return (
     <section
       id="home"
@@ -251,7 +252,10 @@ export function FeaturedHero({
             alt="Deadsmile Games"
           />
         )}
+        <div className="store-hero__layout">
+        <div className="store-hero__main">
         <div
+          className="store-hero__slides"
           style={{
             display: "flex",
             gap: 24,
@@ -262,7 +266,7 @@ export function FeaturedHero({
           {slides.map((item, slide) => (
             <article
               key={item.id}
-              className="support-card support-contact-panel"
+              className="support-card support-contact-panel store-hero__slide"
               aria-hidden={slide !== selectedIndex}
               inert={slide !== selectedIndex ? "" : undefined}
               style={{
@@ -296,7 +300,7 @@ export function FeaturedHero({
           ))}
         </div>
         {slides.length > 0 && (
-          <div className="studio-actions" style={{ marginTop: 24 }}>
+          <div className="studio-actions store-hero__controls" style={{ marginTop: 24 }}>
             <button
               className="btn btn--secondary"
               type="button"
@@ -334,6 +338,28 @@ export function FeaturedHero({
             )}
           </div>
         )}
+        </div>
+        {previewSlides.length > 1 && (
+          <aside className="store-hero__side" aria-label={t("Featured games")}>
+            {previewSlides.map((item, slide) => (
+              <button
+                type="button"
+                className="store-hero__preview"
+                key={item.id || item.slug}
+                aria-current={slide === selectedIndex ? "true" : undefined}
+                onClick={() => setIndex(slide)}
+              >
+                <img
+                  src={safeImageUrl(item.coverImage) || safeImageUrl(item.heroImage) || "/assets/placeholders/game-cover.svg"}
+                  alt=""
+                  loading="lazy"
+                />
+                <span>{item.title}</span>
+              </button>
+            ))}
+          </aside>
+        )}
+        </div>
       </div>
     </section>
   );

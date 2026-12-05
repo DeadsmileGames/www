@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { safeImageUrl } from "../../utils/urls";
 
 /**
- * A consistent physical-case treatment for game identity.
- * A game's own transparent logo is preferred; the studio wordmark is the
- * deliberately subdued fallback until a game logo is registered.
+ * Uses the store's game artwork as the card image and shows a registered
+ * transparent game logo only when one exists. The studio SVG remains in the
+ * site header rather than being repeated as a fallback on every game card.
  */
 export function GameLogoArtwork({ game, background, className = "", priority = false }) {
   const backdrop = safeImageUrl(
@@ -23,7 +23,6 @@ export function GameLogoArtwork({ game, background, className = "", priority = f
 
   return (
     <div className={`game-case ${className}`.trim()} aria-hidden="true">
-      <span className="game-case__spine" />
       <div className="game-case__front">
         {backdrop && (
           <img
@@ -37,13 +36,8 @@ export function GameLogoArtwork({ game, background, className = "", priority = f
             }}
           />
         )}
-        <span className="game-case__shade" />
-        <span className="game-case__top-band">
-          <span>DEADSMILE GAMES</span>
-          <span>VIDEO GAME</span>
-        </span>
-        <span className="game-case__logo-frame">
-          {logo && !logoFailed ? (
+        {logo && !logoFailed && (
+          <span className="game-case__logo-frame">
             <img
               className="game-case__logo"
               src={logo}
@@ -52,17 +46,8 @@ export function GameLogoArtwork({ game, background, className = "", priority = f
               decoding="async"
               onError={() => setLogoFailed(true)}
             />
-          ) : (
-            <img
-              className="game-case__logo game-case__logo--fallback"
-              src="/assets/branding/fullLogo.svg"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </span>
-        <span className="game-case__bottom-rule" />
+          </span>
+        )}
       </div>
     </div>
   );

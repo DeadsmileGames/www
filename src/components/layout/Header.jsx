@@ -99,6 +99,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
   }, [searchOpen, mobileOpen, location.pathname]);
 
   const links = [
+    ["/", t("store.section")],
     ["/about", t("nav.about")],
     ["/launcher", t("nav.launcher")],
     ["/support", t("nav.support")],
@@ -134,6 +135,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
               <NavLink
                 key={to}
                 to={to}
+                end={to === "/"}
                 className={({ isActive }) =>
                   `site-header__link ${(to.includes("#") ? location.pathname === "/" && location.hash === "#videos" : isActive) ? "is-active" : ""}`
                 }
