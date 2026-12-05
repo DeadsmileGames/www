@@ -40,6 +40,7 @@ const NewsletterAction = page(
   "NewsletterAction",
 );
 const ItchCallback = page(() => import("./pages/ItchCallback"), "ItchCallback");
+const LauncherCallback = page(() => import("./pages/LauncherCallback"), "LauncherCallback");
 function LegacyNews() {
   const { slug } = useParams();
   return (
@@ -56,6 +57,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/itch-callback" element={<ItchCallback />} />
+      <Route path="/launcher/callback" element={<LauncherCallback />} />
       <Route element={<AppLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/privacy" element={<Privacy />} />

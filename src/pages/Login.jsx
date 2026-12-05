@@ -98,7 +98,13 @@ export function Login() {
         ) {
           throw { code: "INVALID_RESPONSE" };
         }
-        window.location.assign(callback.href);
+        const handoffPage = new URL("/launcher/callback", window.location.origin);
+        handoffPage.hash = new URLSearchParams({
+          code,
+          state,
+          code_challenge: launcherCodeChallenge,
+        }).toString();
+        window.location.assign(handoffPage.href);
       } catch (failure) {
         setError(friendlyErrorMessage(failure));
       } finally {
