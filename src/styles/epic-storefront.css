@@ -938,3 +938,21 @@ main:has(.profile-page--luxjson) {
   .admin-game-logo-preview { grid-template-columns: 78px minmax(0,1fr); }
   .admin-game-logo-preview__case { width: 76px; }
 }
+
+.profile-page__game { display: grid; grid-template-rows: auto 1fr; border-radius: 3px; }
+.profile-page__game-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  overflow: visible;
+  background: transparent;
+}
+.profile-page__game-case { width: 100%; height: 100%; }
+.profile-page__game-copy { padding: 14px; }
+.profile-page__game-title { font-size: 15px; }
+.profile-page__game .profile-game-actions { flex-wrap: wrap; }
+.profile-page--luxjson .profile-page__game-image {
+  overflow: visible !important;
+  border-radius: 3px !important;
+}
+.search-overlay__thumb-artwork { width: 66px; height: 99px; flex: 0 0 66px; }
