@@ -12,7 +12,6 @@ const localizedComponents = [
   "../src/components/layout/Footer.jsx",
   "../src/components/ui/CookieConsent.jsx",
   "../src/pages/Preorder.jsx",
-  "../src/pages/PressKit.jsx",
   "../src/pages/Support.jsx",
   "../src/pages/Account.jsx",
   "../src/pages/Soundtracks.jsx",

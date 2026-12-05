@@ -30,7 +30,6 @@ const Soundtracks = page(() => import("./pages/Soundtracks"), "Soundtracks");
 const Wishlist = page(() => import("./pages/Wishlist"), "Wishlist");
 const Library = page(() => import("./pages/Library"), "Library");
 const Support = page(() => import("./pages/Support"), "Support");
-const PressKit = page(() => import("./pages/PressKit"), "PressKit");
 const NotFound = page(() => import("./pages/NotFound"), "NotFound");
 const PublicProfile = page(() => import("./pages/PublicProfile"), "PublicProfile");
 const SpecialThanks = page(() => import("./pages/SpecialThanks"), "SpecialThanks");
@@ -63,7 +62,6 @@ export default function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/cookies" element={<Cookies />} />
         <Route path="/accessibility" element={<Accessibility />} />
-        <Route path="/presskit" element={<PressKit />} />
         <Route path="/games" element={<Games />} />
         <Route path="/games/:slug/latest" element={<GameLatest />} />
         <Route path="/games/:slug/preorder/confirm/:token" element={<PreorderConfirm />} />
