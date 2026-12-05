@@ -231,7 +231,7 @@ export function FeaturedHero({
           <div className="support-card support-contact-panel">
             <Skeleton style={{ height: 60, width: "65%", marginBottom: 24 }} />
             <SkeletonLines count={2} />
-            <div className="studio-actions store-hero__controls" style={{ marginTop: 24 }}>
+            <div className="studio-actions" style={{ marginTop: 24 }}>
               <Skeleton style={{ height: 48, width: 160 }} />
               <Skeleton style={{ height: 48, width: 160 }} />
             </div>
@@ -300,7 +300,7 @@ export function FeaturedHero({
           ))}
         </div>
         {slides.length > 0 && (
-          <div className="studio-actions" style={{ marginTop: 24 }}>
+          <div className="studio-actions store-hero__controls" style={{ marginTop: 24 }}>
             <button
               className="btn btn--secondary"
               type="button"
