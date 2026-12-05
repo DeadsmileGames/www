@@ -3,7 +3,6 @@ import { SkeletonRows } from "../ui/Skeleton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../ui/Button";
 import { LoadingSpinner } from "../ui/LoadingSpinner";
-import { GameLogoArtwork } from "../games/GameLogoArtwork";
 import { api, friendlyErrorMessage } from "../../services/api";
 import { useAuth } from "../../hooks/useAuth";
 import {
@@ -39,7 +38,6 @@ const initial = {
   releaseDate: "",
   heroImage: "",
   coverImage: "",
-  logoImage: "",
   trailerUrl: "",
   featured: false,
   genres: "",
@@ -298,7 +296,6 @@ export function AdminComposer() {
           releaseDate: detail.releaseDate ? String(detail.releaseDate).slice(0, 10) : "",
           heroImage: detail.heroImage || "",
           coverImage: detail.coverImage || "",
-          logoImage: detail.logoImage || detail.logo_image || "",
           trailerUrl: detail.trailerUrl || "",
           featured: Boolean(detail.featured),
           genres: (detail.genres || []).join(", "),
@@ -392,7 +389,6 @@ export function AdminComposer() {
           releaseDate: form.releaseDate || null,
           heroImage: form.heroImage,
           coverImage: form.coverImage,
-          logoImage: form.logoImage || null,
           trailerUrl: form.trailerUrl || null,
           featured: form.featured,
           accessType: form.accessType,
@@ -1001,32 +997,13 @@ export function AdminComposer() {
                         />
                       </div>
                       <Field
-                        label={t("Game logo URL (optional)")}
-                        maxLength={2000}
-                        value={form.logoImage}
-                        onChange={set("logoImage")}
-                        name="logoImage"
-                        error={fieldErrors.logoImage}
-                        placeholder="https://…"
-                      />
-                      <div className="admin-game-logo-preview">
-                        <div className="admin-game-logo-preview__case">
-                          <GameLogoArtwork
-                            game={form}
-                            background={form.coverImage || form.heroImage}
-                            className="admin-game-logo-preview__artwork"
-                          />
-                        </div>
-                        <p>{t("Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.")}</p>
-                      </div>
-                      <Field
                         label={t("Trailer URL")}
                         type="url"
                         maxLength={2000}
                         value={form.trailerUrl}
                         onChange={set("trailerUrl")}
-                        name="trailerUrl"
-                        error={fieldErrors.trailerUrl}
+                          name="trailerUrl"
+                          error={fieldErrors.trailerUrl}
                       />
                     </section>
 
