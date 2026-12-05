@@ -1,6 +1,6 @@
 import { CURRENT_PRIVACY_VERSION, CURRENT_TERMS_VERSION } from "../constants/legal";
 import { friendlyErrorMessage } from "../services/api";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { SecurityCaptcha as ReCAPTCHA } from "../components/ui/SecurityCaptcha";
 import { useAuth } from "../hooks/useAuth";
@@ -8,12 +8,28 @@ import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { ArrowLeft } from "@phosphor-icons/react";
+import { buildLauncherLoginPath, saveLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 export function Register() {
   const { register } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const launcherRequested = searchParams.get("client") === "launcher";
+  const launcherState = searchParams.get("state") || "";
+  const launcherCodeChallenge = searchParams.get("code_challenge") || "";
+  const launcherContextValid =
+    /^[A-Za-z0-9_-]{43}$/.test(launcherState) &&
+    /^[A-Za-z0-9_-]{43}$/.test(launcherCodeChallenge);
+  const launcherContext = launcherContextValid
+    ? { state: launcherState, codeChallenge: launcherCodeChallenge, createdAt: Date.now() }
+    : null;
+
+  useEffect(() => {
+    if (!launcherRequested) return;
+    if (launcherContextValid) saveLauncherAuthContext(launcherState, launcherCodeChallenge);
+  }, [launcherRequested, launcherContextValid, launcherState, launcherCodeChallenge]);
 
   const recaptchaRef = useRef(null);
   const submitLock = useRef(false);
@@ -35,7 +51,7 @@ export function Register() {
   const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 
   const fromLocation = location.state?.from;
-  const returnToParam = new URLSearchParams(location.search).get("returnTo");
+  const returnToParam = searchParams.get("returnTo");
   const candidate =
     typeof fromLocation === "string"
       ? fromLocation
@@ -49,7 +65,9 @@ export function Register() {
     !/[\u0000-\u001f]/.test(candidate)
       ? candidate
       : "/account";
-  const loginPath = `/login?returnTo=${encodeURIComponent(returnTo)}`;
+  const loginPath = launcherRequested && launcherContextValid
+    ? buildLauncherLoginPath(returnTo, launcherContext)
+    : `/login?returnTo=${encodeURIComponent(returnTo)}`;
 
   function update(field) {
     return (e) => {
@@ -78,6 +96,10 @@ export function Register() {
     e.preventDefault();
     if (submitLock.current) return;
     setError(null);
+    if (launcherRequested && !launcherContextValid) {
+      setError(friendlyErrorMessage({ code: "INVALID_REQUEST" }));
+      return;
+    }
 
     if (!recaptchaSiteKey) {
       setError(friendlyErrorMessage({ code: "RECAPTCHA_NOT_CONFIGURED" }));
@@ -125,6 +147,8 @@ export function Register() {
         privacyVersion: CURRENT_PRIVACY_VERSION,
       });
 
+      if (launcherContext) saveLauncherAuthContext(launcherState, launcherCodeChallenge);
+
       try {
         if (result?.verificationRequired && returnTo !== "/account") {
           window.localStorage.setItem("deadsmile:auth:returnTo", returnTo);
@@ -135,13 +159,15 @@ export function Register() {
         // Local storage is optional; route state and query parameters remain available.
       }
 
-      navigate(result?.verificationRequired ? "/verify-email" : returnTo, {
+      navigate(
+        result?.verificationRequired ? "/verify-email" : launcherContext ? loginPath : returnTo,
+        {
         replace: true,
         state: {
           registered: true,
           from: returnTo,
         },
-      });
+      );
     } catch (err) {
       setError(friendlyErrorMessage(err));
       setRecaptchaToken(null);
