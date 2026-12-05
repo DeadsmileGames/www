@@ -9,7 +9,7 @@ import {
   GameController,
 } from "@phosphor-icons/react";
 import { api, friendlyErrorMessage } from "../services/api";
-import { ProductHero, productIcon } from "../components/games/ProductHero";
+import { ProductHero } from "../components/games/ProductHero";
 import { StoreOffers } from "../components/games/StoreOffers";
 import { StoreInformation, StoreRatings } from "../components/games/StoreInformation";
 import { GameMeta } from "../components/games/GameMeta";
@@ -525,7 +525,7 @@ export function GameDetails() {
   });
 
   const screenshots = visibleScreenshots.map((item) => item.url);
-  const icon = safeImageUrl(game.logoImage || game.logo_image) || safeImageUrl(productIcon(store)) || "/assets/branding/fullLogo.svg";
+  const icon = safeImageUrl(game.logoImage || game.logo_image) || "/assets/branding/fullLogo.svg";
   const selectedIndex =
     selectedImageIndex === null || !screenshots.length
       ? null
