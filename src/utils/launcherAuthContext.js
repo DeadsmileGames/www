@@ -84,5 +84,5 @@ export function buildLauncherLoginPath(returnTo = "/account", context = readLaun
     params.set("code_challenge", validContext.codeChallenge);
   }
 
-  return \`/login?\${params.toString()}\`;
+  return `/login?${params.toString()}`;
 }
