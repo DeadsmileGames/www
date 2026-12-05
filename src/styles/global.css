@@ -773,7 +773,6 @@ fieldset {
 }
 .news-page,
 .support-page,
-.presskit-page,
 .wishlist-page,
 .privacy-page,
 .terms-page,
@@ -1199,14 +1198,6 @@ fieldset {
   max-height: 200px;
   object-fit: contain;
 }
-.presskit-game {
-  padding: 25px;
-  background: #222;
-}
-.presskit-game img {
-  max-height: 260px;
-  object-fit: contain;
-}
 .newsletter-action,
 .not-found {
   text-align: center;
@@ -1310,7 +1301,6 @@ fieldset {
 .auth-page__error,
 .account-page__error,
 .wishlist-page__error,
-.press-kit__error,
 .admin-modal__error {
   color: #ffafaf;
 }
@@ -2145,32 +2135,6 @@ fieldset {
   aspect-ratio: 4/3;
   object-fit: cover;
 }
-.press-kit-page {
-  padding-top: 130px;
-  padding-bottom: 90px;
-}
-.press-kit-page section {
-  margin: 50px 0;
-}
-.press-kit__game-card {
-  padding: 25px;
-  background: #202020;
-}
-.press-kit__game-header img {
-  width: 100%;
-  max-height: 250px;
-  object-fit: cover;
-  margin-bottom: 22px;
-}
-.press-kit__gallery-item {
-  background: #222;
-  padding: 30px;
-}
-.press-kit__gallery-item img {
-  width: 100%;
-  height: 170px;
-  object-fit: contain;
-}
 .profile-page {
   padding-top: 130px;
   padding-bottom: 90px;
@@ -2737,9 +2701,6 @@ input[type="file"]::file-selector-button {
   background: transparent;
   padding: 0;
 }
-.press-kit__gallery-item {
-  cursor: zoom-in;
-}
 .account-row--last {
   border-bottom: 0;
 }
@@ -2809,22 +2770,11 @@ input[type="file"]::file-selector-button {
 .terms-block {
   margin-bottom: 36px;
 }
-.press-kit__game-meta {
-  padding-left: 20px;
-}
-.press-kit__empty {
-  color: var(--color-text-secondary);
-}
 .purchase-dialog {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .press-kit__download,
-.press-kit__games,
-.press-kit__gallery,
-.press-kit__guidelines {
-  min-width: 0;
-}
 .download-card {
   display: flex;
   flex-wrap: wrap;
