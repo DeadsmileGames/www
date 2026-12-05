@@ -512,3 +512,72 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.48)}
  .news-featured__visual{min-height:270px}
  .profile-page__games{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Policies, site search, special thanks and utility states. */
+.privacy-page.container,.terms-page.container{max-width:1100px;padding-top:48px;padding-bottom:76px}
+.privacy-page>h1,.terms-page>h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px)}
+.privacy-page__intro,.terms-page__intro{max-width:760px;margin:0 0 28px;color:var(--gray-text);font-size:15px;line-height:1.7}
+.privacy-page__content,.terms-page__content{display:grid;gap:10px;max-width:920px}
+.privacy-block,.terms-block{padding:20px;border:1px solid #363636;border-radius:4px;background:#202020}
+.privacy-block h2,.terms-block h2{margin:0 0 10px;font-size:17px}
+.privacy-block p,.terms-block p{margin:0 0 12px;color:#bbb;font-size:13px;line-height:1.75}
+.privacy-block p:last-child,.terms-block p:last-child{margin-bottom:0}
+.privacy-block a,.terms-block a{color:#80baf1;text-decoration:underline;text-underline-offset:3px}
+.terms-page__date{margin-top:14px;color:#888;font-size:11px}
+.search-page.container{max-width:1200px;padding-top:48px;padding-bottom:80px}
+.search-page>h1{margin-bottom:20px}
+.search-page__input-wrapper{position:relative;max-width:760px;margin-bottom:28px}
+.search-page__input{width:100%;height:56px!important;padding:0 52px 0 18px!important;border:1px solid #454545!important;border-radius:4px!important;background:#202020!important;color:#fff;font-size:16px}
+.search-page__input:focus{border-color:#0074e4!important}
+.search-page__clear{position:absolute;top:50%;right:8px;display:grid;width:38px;height:38px;place-items:center;transform:translateY(-50%);border:0;border-radius:3px;background:transparent;color:#aaa}
+.search-page__clear:hover{background:#303030;color:#fff}
+.search-page__results{max-width:1100px}
+.search-page__hint{padding:22px;border:1px solid #363636;border-radius:4px;background:#202020;color:#999}
+.search-overlay__result{border-bottom:1px solid #363636}
+.search-overlay__result-cover{overflow:hidden;border-radius:3px;background:#202020}
+.search-overlay__result-copy h3{font-size:15px}
+.game-latest-page.container{padding-top:46px;padding-bottom:72px}
+.game-latest-page__header{margin:18px 0 26px}
+.game-latest-page__header h1{margin-bottom:8px;font-size:clamp(25px,3.4vw,38px)}
+.game-latest-page__header p{margin:0}
+.game-latest-page__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game-latest-page__card{display:grid;grid-template-columns:180px minmax(0,1fr);overflow:hidden;border:1px solid #363636;border-radius:4px;background:#202020}
+.game-latest-page__image{display:block;min-height:120px;overflow:hidden;background:#181818}
+.game-latest-page__image img{width:100%;height:100%;object-fit:cover}
+.game-latest-page__copy{min-width:0;padding:16px}
+.game-latest-page__copy time{color:#8ebff0;font-size:10px}
+.game-latest-page__copy h2{margin:6px 0;font-size:16px}
+.game-latest-page__copy p{font-size:12px;line-height:1.6}
+.game-latest-page__read-more{color:#82b9ef;font-size:12px}
+.special-thanks-page.container{max-width:1160px;padding-top:36px;padding-bottom:72px}
+.special-thanks-page__toolbar{display:flex;justify-content:flex-end;margin-bottom:30px}
+.special-thanks-page__header{max-width:760px;margin:0 auto 28px;text-align:center}
+.special-thanks-page__title{margin:0 0 10px;font-size:clamp(30px,4vw,44px)}
+.special-thanks-page__subtitle{margin:0;color:#999;font-size:14px}
+.special-thanks-page__status{margin:18px 0;color:#aaa;font-size:12px}
+.special-thanks-page__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.special-thanks-page__intro{color:#999;font-size:12px}
+.special-thanks-page__back{display:inline-flex;margin-top:24px;color:#82b9ef}
+.newsletter-action{display:grid;min-height:55vh;place-items:center;padding:48px 18px}
+.newsletter-action__card{width:min(100%,520px);padding:28px;border:1px solid #393939;border-radius:4px;background:#202020;text-align:center}
+.newsletter-action__card h1{margin-bottom:12px;font-size:24px}
+.newsletter-action__card p{margin:0 0 16px;line-height:1.7}
+.newsletter-action__card .btn{margin-top:8px}
+.not-found{display:flex;min-height:58vh;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px;text-align:center}
+.not-found h1{font-size:clamp(32px,6vw,64px)}
+.auth-page__card .back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;color:#aaa;font-size:12px}
+.auth-page__card .auth-page__field{display:grid;gap:8px;margin-bottom:14px}
+.auth-page__card .auth-page__submit{width:100%;margin-top:12px}
+.auth-page__legal,.auth-page__footer,.auth-page__recaptcha-footer{color:#999;font-size:11px;line-height:1.6}
+.auth-page__error{padding:10px 12px;border:1px solid #743d3d;border-radius:3px;background:#3a2020;color:#ffc0c0;font-size:12px}
+.auth-page__success{color:#8fd2ad;font-size:12px}
+@media(max-width:767px){
+ .privacy-page.container,.terms-page.container,.search-page.container{padding-top:32px;padding-bottom:52px}
+ .privacy-block,.terms-block{padding:15px}
+ .game-latest-page__grid{grid-template-columns:1fr}
+ .game-latest-page__card{grid-template-columns:112px minmax(0,1fr)}
+ .game-latest-page__copy{padding:11px}
+ .special-thanks-page__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .newsletter-action__card{padding:20px 16px}
+}
