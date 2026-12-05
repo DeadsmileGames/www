@@ -20,7 +20,8 @@ export function ForgotPassword() {
   const [submitting, setSubmitting] = useState(false);
 
   const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
-  const loginPath = buildLauncherLoginPath("/account", readLauncherAuthContext());
+  const launcherContext = readLauncherAuthContext();
+  const loginPath = launcherContext ? buildLauncherLoginPath("/account", launcherContext) : "/login";
 
   function resetRecaptcha() {
     setRecaptchaToken(null);
