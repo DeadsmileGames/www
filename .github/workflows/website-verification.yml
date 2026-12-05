@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Validate Render Blueprint
+        run: |
+          ruby -e 'require "yaml"; document = YAML.safe_load_file("render.yaml"); abort("render.yaml must define a non-empty services array.") unless document.is_a?(Hash) && document["services"].is_a?(Array) && !document["services"].empty?; service = document["services"].find { |entry| entry["name"] == "DeadsmileGames" }; abort("DeadsmileGames static site is missing from render.yaml.") unless service && service["type"] == "web" && service["runtime"] == "static"'
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run build
