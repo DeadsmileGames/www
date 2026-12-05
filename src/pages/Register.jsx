@@ -8,7 +8,7 @@ import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { ArrowLeft } from "@phosphor-icons/react";
-import { buildLauncherLoginPath, saveLauncherAuthContext } from "../utils/launcherAuthContext.js";
+import { buildLauncherLoginPath, clearLauncherAuthContext, saveLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 export function Register() {
   const { register } = useAuth();
@@ -27,8 +27,12 @@ export function Register() {
     : null;
 
   useEffect(() => {
-    if (!launcherRequested) return;
+    if (!launcherRequested) {
+      clearLauncherAuthContext();
+      return;
+    }
     if (launcherContextValid) saveLauncherAuthContext(launcherState, launcherCodeChallenge);
+    else clearLauncherAuthContext();
   }, [launcherRequested, launcherContextValid, launcherState, launcherCodeChallenge]);
 
   const recaptchaRef = useRef(null);
