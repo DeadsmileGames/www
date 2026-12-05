@@ -13,7 +13,7 @@ export function StoreSubnav({ onOpenSearch }) {
   ];
 
   return (
-    <nav className="store-subnav" aria-label={t("Store navigation")}>
+    <nav className="store-subnav" aria-label={t("nav.storeNavigation")}>
       <div className="store-subnav__inner">
         <div className="store-subnav__links">
           {links.map(([to, label, exact]) => (
@@ -32,7 +32,7 @@ export function StoreSubnav({ onOpenSearch }) {
             {t("Wishlist")}
           </NavLink>
         </div>
-        <button type="button" className="store-subnav__search" onClick={onOpenSearch} aria-label={t("Search games, news and videos")}>
+        <button type="button" className="store-subnav__search" onClick={onOpenSearch} aria-label={t("nav.searchAll")}>
           <MagnifyingGlass size={17} weight="bold" aria-hidden="true" />
           <span>{t("Search games, news and videos")}</span>
           <kbd>/</kbd>
