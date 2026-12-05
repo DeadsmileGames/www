@@ -23,6 +23,8 @@ const strings = {
     news: "News",
     wishlist: "Wishlist",
     search: "Search store",
+    section: "Store",
+    studio: "Studio",
   },
   hero: {
     eyebrow: "Independent game studio",
