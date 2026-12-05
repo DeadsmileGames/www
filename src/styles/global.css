@@ -2531,9 +2531,6 @@ fieldset {
   .news-grid,
   .media-page__grid,
   .news-page__grid,
-  .presskit-games {
-    grid-template-columns: 1fr;
-  }
   .game-card__title {
     font-size: 21px;
   }
@@ -2769,7 +2766,6 @@ input[type="file"]::file-selector-button {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.press-kit__download,
 .download-card {
   display: flex;
   flex-wrap: wrap;
