@@ -15,16 +15,33 @@ export function MobileMenu({ open, onClose }) {
     return trapFocus(panelRef.current, () => closeRef.current());
   }, [open]);
 
-  const links = [
-    ["/", "nav.home"],
-    ["/about", "nav.about"],
-    ["/games", "nav.games"],
+  const storeLinks = [
+    ["/", "store.discover", true],
+    ["/games", "store.browse"],
+    ["/newswire", "store.news"],
     ["/videos", "nav.videos"],
     ["/soundtracks", "nav.soundtracks"],
+    ["/wishlist", "store.wishlist"],
+  ];
+  const studioLinks = [
+    ["/about", "nav.about"],
     ["/launcher", "nav.launcher"],
-    ["/newswire", "nav.news"],
     ["/support", "nav.support"],
   ];
+
+  const renderLinks = (links) =>
+    links.map(([to, key, exact]) => (
+      <NavLink
+        key={to}
+        to={to}
+        end={Boolean(exact)}
+        onClick={onClose}
+        className={({ isActive }) => `mobile-menu__link${isActive ? " is-active" : ""}`}
+      >
+        <span>{t(key)}</span>
+        <CaretRight weight="bold" className="mobile-menu__arrow" />
+      </NavLink>
+    ));
 
   return (
     <div
@@ -32,7 +49,13 @@ export function MobileMenu({ open, onClose }) {
       aria-hidden={!open}
       inert={open ? undefined : ""}
     >
-      <div className="mobile-menu__backdrop" onClick={onClose} />
+      <button
+        type="button"
+        className="mobile-menu__backdrop"
+        onClick={onClose}
+        aria-label={t("Close menu")}
+        tabIndex={open ? 0 : -1}
+      />
       <div
         className="mobile-menu__panel"
         id="mobile-navigation"
@@ -43,6 +66,7 @@ export function MobileMenu({ open, onClose }) {
         ref={panelRef}
       >
         <div className="mobile-menu__top">
+          <span className="mobile-menu__wordmark">DEADSMILE GAMES</span>
           <button
             type="button"
             className="mobile-menu__close"
@@ -54,20 +78,14 @@ export function MobileMenu({ open, onClose }) {
         </div>
 
         <nav className="mobile-menu__nav" aria-label={t("Primary")}>
-          {links.map(([to, key]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `mobile-menu__link${isActive ? " is-active" : ""}`
-              }
-            >
-              <span>{t(key)}</span>
-              <CaretRight weight="bold" className="mobile-menu__arrow" />
-            </NavLink>
-          ))}
+          <section className="mobile-menu__group" aria-labelledby="mobile-store-heading">
+            <h2 className="mobile-menu__section" id="mobile-store-heading">{t("store.section")}</h2>
+            {renderLinks(storeLinks)}
+          </section>
+          <section className="mobile-menu__group" aria-labelledby="mobile-studio-heading">
+            <h2 className="mobile-menu__section" id="mobile-studio-heading">{t("store.studio")}</h2>
+            {renderLinks(studioLinks)}
+          </section>
         </nav>
       </div>
     </div>
