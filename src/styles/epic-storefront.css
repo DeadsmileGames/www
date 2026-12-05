@@ -1133,3 +1133,74 @@ main:has(.profile-page--luxjson) {
   background:#000b;
 }
 .mobile-menu__backdrop:hover { background:#000b; }
+
+
+/* Full-bleed media heroes replace the previous rounded, inset studio panels. */
+.rs-hero {
+  display:flex;
+  align-items:flex-end;
+  min-height:clamp(440px,48vw,640px);
+  margin:0;
+  border-radius:0;
+  background-color:#181818;
+  background-size:cover;
+  background-position:center;
+}
+.rs-hero__overlay {
+  background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 44%,rgba(0,0,0,.14) 100%),linear-gradient(0deg,rgba(0,0,0,.76),transparent 60%);
+}
+.studio-landing.rs-hero {
+  display:flex;
+  min-height:clamp(470px,54vw,690px);
+  align-items:center;
+  justify-content:flex-start;
+  padding:0;
+  background-color:#171717;
+  background-size:cover;
+  background-position:center;
+}
+.studio-landing .rs-hero__overlay {
+  background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.65) 42%,rgba(0,0,0,.16) 100%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%);
+}
+.studio-landing .container {
+  width:min(calc(100% - 64px),var(--content-max));
+  max-width:var(--content-max);
+}
+.studio-landing .support-card.support-contact-panel {
+  width:min(100%,620px);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.studio-landing .rs-hero__title {
+  max-width:12ch;
+  margin-bottom:16px;
+  font-size:clamp(40px,5.5vw,74px);
+}
+.studio-landing .game-hero__description {
+  max-width:54ch;
+  color:#d0d0d0;
+  font-size:14px;
+  line-height:1.75;
+}
+.studio-landing .studio-actions { gap:10px; }
+.studio-landing .studio-actions .btn { min-height:43px; }
+.studio-landing .studio-actions > span { color:#aaa; font-size:12px; }
+.rs-hero__logo {
+  max-width:180px;
+  max-height:160px;
+}
+@media (max-width:760px) {
+  .rs-hero { min-height:390px; }
+  .studio-landing.rs-hero { min-height:clamp(430px,70svh,590px); }
+  .studio-landing .container { width:calc(100% - 32px); }
+  .studio-landing .support-card.support-contact-panel { width:100%; }
+  .studio-landing .rs-hero__title { font-size:clamp(34px,9vw,52px); }
+  .studio-landing .game-hero__description { font-size:13px; }
+  .rs-hero__logo { max-width:90px; max-height:90px; }
+}
+@media (max-width:440px) {
+  .studio-landing.rs-hero { min-height:420px; }
+}
