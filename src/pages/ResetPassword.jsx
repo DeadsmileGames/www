@@ -5,6 +5,7 @@ import { api, friendlyErrorMessage } from "../services/api";
 import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { ArrowLeft } from "@phosphor-icons/react";
+import { buildLauncherLoginPath, readLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 function readResetToken() {
   return new URLSearchParams(window.location.search).get("token") || "";
@@ -19,6 +20,7 @@ export function ResetPassword() {
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const loginPath = buildLauncherLoginPath("/account", readLauncherAuthContext());
   const redirectTimer = useRef(null);
   const submitLock = useRef(false);
   useEffect(() => () => window.clearTimeout(redirectTimer.current), []);
@@ -56,7 +58,7 @@ export function ResetPassword() {
       await api.post("/auth/reset-password", { token, password });
       setDone(true);
       redirectTimer.current = window.setTimeout(
-        () => navigate("/login", { replace: true }),
+        () => navigate(loginPath, { replace: true }),
         1800,
       );
     } catch (err) {
@@ -70,7 +72,7 @@ export function ResetPassword() {
   return (
     <div className="auth-page">
       <div className="auth-page__card">
-        <Link to="/login" className="back-link">
+        <Link to={loginPath} className="back-link">
           <ArrowLeft weight="bold" />
           <span>{t("Back")}</span>
         </Link>
