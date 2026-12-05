@@ -228,7 +228,7 @@ export function FeaturedHero({
         }}
       >
         {status === "loading" && (
-          <div className="support-card support-contact-panel store-hero__slide">
+          <div className="support-card support-contact-panel">
             <Skeleton style={{ height: 60, width: "65%", marginBottom: 24 }} />
             <SkeletonLines count={2} />
             <div className="studio-actions store-hero__controls" style={{ marginTop: 24 }}>
@@ -266,7 +266,7 @@ export function FeaturedHero({
           {slides.map((item, slide) => (
             <article
               key={item.id}
-              className="support-card support-contact-panel"
+              className="support-card support-contact-panel store-hero__slide"
               aria-hidden={slide !== selectedIndex}
               inert={slide !== selectedIndex ? "" : undefined}
               style={{

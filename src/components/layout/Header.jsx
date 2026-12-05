@@ -135,6 +135,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
               <NavLink
                 key={to}
                 to={to}
+                end={to === "/"}
                 className={({ isActive }) =>
                   `site-header__link ${(to.includes("#") ? location.pathname === "/" && location.hash === "#videos" : isActive) ? "is-active" : ""}`
                 }
