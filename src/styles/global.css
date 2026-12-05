@@ -7069,6 +7069,6 @@ main:has(.special-thanks-page) {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
