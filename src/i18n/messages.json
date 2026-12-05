@@ -1120,7 +1120,9 @@
     "Store navigation": "Navegação da loja",
     "Discover": "Descobrir",
     "Browse": "Explorar",
-    "Search store": "Buscar na loja"
+    "Search store": "Buscar na loja",
+    "store.wishlist": "Lista de desejos",
+    "store.search": "Buscar na loja"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2243,7 +2245,9 @@
     "Store navigation": "Navegación de la tienda",
     "Discover": "Descubrir",
     "Browse": "Explorar",
-    "Search store": "Buscar en la tienda"
+    "Search store": "Buscar en la tienda",
+    "store.wishlist": "Lista de deseos",
+    "store.search": "Buscar en la tienda"
   },
   "en": {
     "Retomar": "Resume",
@@ -2620,6 +2624,8 @@
     "Discover": "Discover",
     "Browse": "Browse",
     "News": "News",
-    "Search store": "Search store"
+    "Search store": "Search store",
+    "store.wishlist": "Wishlist",
+    "store.search": "Search store"
   }
 }
