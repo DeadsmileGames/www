@@ -16,11 +16,11 @@ import { api, friendlyErrorMessage } from "../services/api";
 import { SkeletonProfile } from "../components/ui/Skeleton";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Modal } from "../components/ui/Modal";
-import { GameLogoArtwork } from "../components/games/GameLogoArtwork";
 import { Lightbox } from "../components/ui/Lightbox";
 import { CursorTrail } from "../components/ui/CursorTrail";
 import { safeHttpsUrl, safeImageUrl, safeItchUrl } from "../utils/urls";
 
+const PLACEHOLDER = "/assets/placeholders/game-cover.svg";
 
 function duration(value) {
   const milliseconds = Math.max(0, Number(value) || 0);
@@ -204,16 +204,16 @@ export function PublicProfile() {
                     className="profile-page__game-image"
                     aria-label={`${t("View game")}: ${game.title}`}
                   >
-                    <GameLogoArtwork
-                      game={game}
-                      background={
-                        storeCovers[String(game.id ?? game.slug)] ||
-                        game.coverImage ||
-                        game.cover_image ||
-                        game.heroImage ||
-                        game.hero_image
+                    <img
+                      className="profile-page__game-cover"
+                      src={
+                        safeImageUrl(storeCovers[String(game.id ?? game.slug)]) ||
+                        safeImageUrl(game.coverImage || game.cover_image) ||
+                        safeImageUrl(game.heroImage || game.hero_image) ||
+                        PLACEHOLDER
                       }
-                      className="profile-page__game-case"
+                      alt=""
+                      loading="lazy"
                     />
                   </Link>
 

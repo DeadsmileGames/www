@@ -1,6 +1,5 @@
 import { useLanguage } from "../context/LanguageContext";
 import { FeaturedHero, isAverna, AVERNA_VIDEO_ID } from "../components/games/FeaturedHero";
-import { GameGrid } from "../components/games/GameGrid";
 import { Skeleton, SkeletonVideos, SkeletonNews } from "../components/ui/Skeleton";
 import { Link, useNavigate } from "react-router-dom";
 import { useGames } from "../hooks/useGames";
@@ -10,22 +9,6 @@ import { getVideoThumbnail } from "../utils/videoThumbnail";
 import { useOptionalContent } from "../utils/consent";
 import { ArrowRight, Play } from "@phosphor-icons/react";
 import { AutoLinkText } from "../components/ui/AutoLinkText";
-
-function GameShelf({ title, games, status }) {
-  const { t } = useLanguage();
-  if (status !== "success" || !games.length) return null;
-  return (
-    <section className="store-shelf">
-      <div className="container">
-        <header className="store-shelf__head">
-          <h2>{t(title)}</h2>
-          <Link className="store-shelf__all" to="/games">{t("View all")}</Link>
-        </header>
-        <GameGrid games={games.slice(0, 8)} />
-      </div>
-    </section>
-  );
-}
 
 function ContentState({ resource, empty, children, skeleton }) {
   const { t } = useLanguage();
@@ -54,10 +37,7 @@ export function Home() {
   const news = useContent("/newswire", { limit: 3 });
   const videos = useContent("/videos", { limit: 48 });
   const navigate = useNavigate();
-  const storeGames = catalog.games || [];
-  const games = storeGames.slice(0, 8);
-  const availableGames = storeGames.filter((game) => game.status === "released");
-  const comingSoonGames = storeGames.filter((game) => game.status !== "released");
+  const games = (catalog.games || []).slice(0, 8);
   const heroGames = games.map((game) => ({
     ...game,
     trailerUrl:
@@ -98,8 +78,6 @@ export function Home() {
         onRetry={catalog.retry}
         onTrailer={openHeroTrailer}
       />
-      <GameShelf title="Available now" games={availableGames} status={catalog.status} />
-      <GameShelf title="Coming soon" games={comingSoonGames} status={catalog.status} />
       <section id="videos" className="studio-section studio-videos">
         <div className="container">
           <header className="section-heading">
