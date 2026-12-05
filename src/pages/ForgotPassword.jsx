@@ -6,6 +6,7 @@ import { api, friendlyErrorMessage } from "../services/api";
 import { Button } from "../components/ui/Button";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { ArrowLeft } from "@phosphor-icons/react";
+import { buildLauncherLoginPath, readLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 export function ForgotPassword() {
   const { t } = useLanguage();
@@ -19,6 +20,7 @@ export function ForgotPassword() {
   const [submitting, setSubmitting] = useState(false);
 
   const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+  const loginPath = buildLauncherLoginPath("/account", readLauncherAuthContext());
 
   function resetRecaptcha() {
     setRecaptchaToken(null);
@@ -79,7 +81,7 @@ export function ForgotPassword() {
   return (
     <div className="auth-page">
       <div className="auth-page__card">
-        <Link to="/login" className="back-link">
+        <Link to={loginPath} className="back-link">
           <ArrowLeft weight="bold" />
           <span>{t("Back")}</span>
         </Link>
@@ -100,7 +102,7 @@ export function ForgotPassword() {
             </p>
 
             <Link
-              to="/login"
+              to={loginPath}
               className="btn btn--primary"
               style={{
                 width: "100%",
