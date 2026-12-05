@@ -1117,7 +1117,10 @@
     "Game logo URL (optional)": "URL da logo do jogo (opcional)",
     "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Prévia. A logo cadastrada aparece na capa; quando o campo fica vazio, usamos a marca Deadsmile Games.",
     "Search games, news and videos": "Buscar jogos, notícias e vídeos",
-    "Store navigation": "Navegação da loja"
+    "Store navigation": "Navegação da loja",
+    "Discover": "Descobrir",
+    "Browse": "Explorar",
+    "Search store": "Buscar na loja"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2237,7 +2240,10 @@
     "Game logo URL (optional)": "URL del logotipo del juego (opcional)",
     "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Vista previa. El logotipo registrado aparece en la portada; si el campo está vacío, se utiliza la marca Deadsmile Games.",
     "Search games, news and videos": "Buscar juegos, noticias y vídeos",
-    "Store navigation": "Navegación de la tienda"
+    "Store navigation": "Navegación de la tienda",
+    "Discover": "Descubrir",
+    "Browse": "Explorar",
+    "Search store": "Buscar en la tienda"
   },
   "en": {
     "Retomar": "Resume",
@@ -2610,6 +2616,10 @@
     "Game logo URL (optional)": "Game logo URL (optional)",
     "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.": "Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.",
     "Search games, news and videos": "Search games, news and videos",
-    "Store navigation": "Store navigation"
+    "Store navigation": "Store navigation",
+    "Discover": "Discover",
+    "Browse": "Browse",
+    "News": "News",
+    "Search store": "Search store"
   }
 }
