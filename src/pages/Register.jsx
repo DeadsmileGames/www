@@ -163,9 +163,10 @@ export function Register() {
         result?.verificationRequired ? "/verify-email" : launcherContext ? loginPath : returnTo,
         {
         replace: true,
-        state: {
-          registered: true,
-          from: returnTo,
+          state: {
+            registered: true,
+            from: returnTo,
+          },
         },
       );
     } catch (err) {
