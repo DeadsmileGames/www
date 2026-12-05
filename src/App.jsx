@@ -25,9 +25,6 @@ const Cookies = page(() => import("./pages/Cookies"), "Cookies");
 const Accessibility = page(() => import("./pages/Accessibility"), "Accessibility");
 const About = page(() => import("./pages/About"), "About");
 const News = page(() => import("./pages/News"), "News");
-const Careers = page(() => import("./pages/Careers"), "Careers");
-const SiteUpdates = page(() => import("./pages/SiteUpdates"), "SiteUpdates");
-const SiteUpdateVersion = page(() => import("./pages/SiteUpdateVersion"), "SiteUpdateVersion");
 const Videos = page(() => import("./pages/Videos"), "Videos");
 const Soundtracks = page(() => import("./pages/Soundtracks"), "Soundtracks");
 const Wishlist = page(() => import("./pages/Wishlist"), "Wishlist");
@@ -110,11 +107,6 @@ export default function App() {
         />
         <Route path="/news" element={<LegacyNews />} />
         <Route path="/news/:slug" element={<LegacyNews />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/careers/:slug" element={<Careers />} />
-        <Route path="/new" element={<Navigate replace to="/whatsnew" />} />
-        <Route path="/whatsnew" element={<SiteUpdates />} />
-        <Route path="/whatsnew/:version" element={<SiteUpdateVersion />} />
         <Route path="/newswire" element={<News />} />
         <Route path="/newswire/:slug" element={<News />} />
         <Route path="/support" element={<Support />} />
