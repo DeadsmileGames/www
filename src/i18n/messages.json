@@ -1113,7 +1113,11 @@
     "Developer account": "Conta de desenvolvedor",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — jogos independentes, mundos e histórias criados sem concessões.",
     "Connecting to launcher...": "Conectando ao launcher...",
-    "Return to launcher": "Voltar ao launcher"
+    "Return to launcher": "Voltar ao launcher",
+    "Download for Android": "Baixar para Android",
+    "Not available on macOS yet": "Indisponível no macOS por enquanto",
+    "Not available on Linux yet": "Indisponível no Linux por enquanto",
+    "Not available for this platform yet": "Indisponível para esta plataforma por enquanto"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2229,7 +2233,11 @@
     "Developer account": "Cuenta de desarrollador",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — juegos independientes, mundos e historias creados sin concesiones.",
     "Connecting to launcher...": "Conectando al launcher...",
-    "Return to launcher": "Volver al launcher"
+    "Return to launcher": "Volver al launcher",
+    "Download for Android": "Descargar para Android",
+    "Not available on macOS yet": "Aún no está disponible en macOS",
+    "Not available on Linux yet": "Aún no está disponible en Linux",
+    "Not available for this platform yet": "Aún no está disponible para esta plataforma"
   },
   "en": {
     "Retomar": "Resume",
@@ -2598,6 +2606,10 @@
     "Developer account": "Developer account",
     "Deadsmile Games — independent games, worlds and stories built without compromise.": "Deadsmile Games — independent games, worlds and stories built without compromise.",
     "Connecting to launcher...": "Connecting to launcher...",
-    "Return to launcher": "Return to launcher"
+    "Return to launcher": "Return to launcher",
+    "Download for Android": "Download for Android",
+    "Not available on macOS yet": "Not available on macOS yet",
+    "Not available on Linux yet": "Not available on Linux yet",
+    "Not available for this platform yet": "Not available for this platform yet"
   }
 }
