@@ -1121,3 +1121,15 @@ main:has(.profile-page--luxjson) {
   .videos-rockstar-hero__media > img,
   .videos-page--rockstar-hero .video-visual > img { transition:none; }
 }
+
+.mobile-menu__backdrop {
+  display:block;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:#000b;
+}
+.mobile-menu__backdrop:hover { background:#000b; }
