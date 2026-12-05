@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { api, friendlyErrorMessage } from "../services/api";
 import { useAuth } from "../hooks/useAuth";
+import { buildLauncherLoginPath, readLauncherAuthContext } from "../utils/launcherAuthContext.js";
 
 export function VerifyEmail() {
   const { t } = useLanguage();
@@ -29,9 +30,12 @@ export function VerifyEmail() {
     !/[\u0000-\u001f]/.test(returnToCandidate)
       ? returnToCandidate
       : "";
-  const loginPath = returnTo
-    ? `/login?returnTo=${encodeURIComponent(returnTo)}`
-    : "/login";
+  const launcherContext = readLauncherAuthContext();
+  const loginPath = launcherContext
+    ? buildLauncherLoginPath(returnTo || "/account", launcherContext)
+    : returnTo
+      ? `/login?returnTo=${encodeURIComponent(returnTo)}`
+      : "/login";
   const { refresh } = useAuth();
 
   const [token] = useState(() => {
