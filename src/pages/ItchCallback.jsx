@@ -8,7 +8,7 @@ const copy = {
   en: {
     loading: "Connecting your itch.io account…",
     success: "Account connected",
-    successMessage: "Your itch.io account is now connected to Deadsmile Games.",
+    successMessage: "Your itch.io account is now connected to Deadsmile Games. You can now close this tab or return to your account.",
     error: "Connection not completed",
     invalid: "This itch.io connection link is invalid or has expired. Start the connection again from your account.",
     returnToAccount: "Return to account",
@@ -16,7 +16,7 @@ const copy = {
   "pt-BR": {
     loading: "Conectando sua conta itch.io…",
     success: "Conta conectada",
-    successMessage: "Sua conta itch.io foi conectada à Deadsmile Games.",
+    successMessage: "Sua conta itch.io foi conectada à Deadsmile Games. Agora você pode fechar esta aba ou voltar para sua conta.",
     error: "Conexão não concluída",
     invalid: "Este link de conexão do itch.io é inválido ou expirou. Inicie a conexão novamente pela sua conta.",
     returnToAccount: "Voltar para a conta",
@@ -24,7 +24,7 @@ const copy = {
   es: {
     loading: "Conectando tu cuenta de itch.io…",
     success: "Cuenta conectada",
-    successMessage: "Tu cuenta de itch.io ya está conectada a Deadsmile Games.",
+    successMessage: "Tu cuenta de itch.io ya está conectada a Deadsmile Games. Ahora puedes cerrar esta pestaña o volver a tu cuenta.",
     error: "Conexión no completada",
     invalid: "Este enlace de conexión de itch.io no es válido o ha caducado. Inicia la conexión de nuevo desde tu cuenta.",
     returnToAccount: "Volver a la cuenta",
@@ -67,6 +67,7 @@ export function ItchCallback() {
     }
 
     let active = true;
+    let successTimer;
     setResult({ status: "loading", message: "" });
 
     if (!request.current || request.current.key !== requestKey) {
@@ -82,7 +83,9 @@ export function ItchCallback() {
     request.current.promise
       .then(() => {
         if (!active) return;
-        setResult({ status: "success", message: labels.successMessage });
+        successTimer = window.setTimeout(() => {
+          if (active) setResult({ status: "success", message: labels.successMessage });
+        }, 1000);
       })
       .catch((error) => {
         if (!active) return;
@@ -94,6 +97,7 @@ export function ItchCallback() {
 
     return () => {
       active = false;
+      window.clearTimeout(successTimer);
     };
   }, [oauth.state, oauth.accessToken, requestKey, t, labels.invalid, labels.successMessage]);
 
