@@ -1019,14 +1019,14 @@ export function AdminComposer() {
                         </div>
                         <p>{t("Preview. A registered game logo appears on the cover; when the field is empty, the Deadsmile Games wordmark is used.")}</p>
                       </div>
-                                            <Field
+                      <Field
                         label={t("Trailer URL")}
                         type="url"
                         maxLength={2000}
                         value={form.trailerUrl}
                         onChange={set("trailerUrl")}
-                          name="trailerUrl"
-                          error={fieldErrors.trailerUrl}
+                        name="trailerUrl"
+                        error={fieldErrors.trailerUrl}
                       />
                     </section>
 
