@@ -11,6 +11,8 @@ const strings = {
     soundtracks: "Soundtracks",
     downloads: "Downloads",
     support: "Support",
+    searchAll: "Search games, news and videos",
+    storeNavigation: "Store navigation",
     search: "Search",
     account: "Account",
     signIn: "Sign in",
