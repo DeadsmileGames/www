@@ -54,7 +54,8 @@ export function MobileMenu({ open, onClose }) {
         className="mobile-menu__backdrop"
         onClick={onClose}
         aria-label={t("Close menu")}
-        tabIndex={open ? 0 : -1}
+        aria-hidden="true"
+        tabIndex={-1}
       />
       <div
         className="mobile-menu__panel"
