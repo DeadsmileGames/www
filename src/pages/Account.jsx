@@ -1445,6 +1445,7 @@ export function Account() {
                   ) : (
                     sessions.map((session) => {
                       const isLauncher = session.client === "launcher";
+                      const isCompanion = session.client === "companion";
                       const isMobile = /android|ios|iphone|ipad/i.test(
                         session.platform || "",
                       );
@@ -1476,7 +1477,9 @@ export function Account() {
                               <strong style={{ overflowWrap: "anywhere" }}>
                                 {isLauncher
                                   ? "Deadsmile Games Launcher"
-                                  : t("Web browser")}{" "}
+                                  : isCompanion
+                                    ? "Deadsmile Games Companion"
+                                    : t("Web browser")}{" "}
                                 · {session.platform || t("Unknown device")}
                               </strong>
 
