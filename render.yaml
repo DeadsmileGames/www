@@ -6,6 +6,11 @@ services:
     branch: main
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://api-ust8.onrender.com/api
+      - key: VITE_RECAPTCHA_SITE_KEY
+        sync: false
     headers:
       - path: /*
         name: Content-Security-Policy
