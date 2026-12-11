@@ -9,7 +9,7 @@ export function About() {
         <div className="container">
           <Reveal>
             <h1 className="studio-page__title">
-              <img src="/assets/branding/typo.svg" alt="Deadsmile Games" />
+              <img src="https://raw.githubusercontent.com/DeadsmileGames/Gallery/main/kaefbijhkewbjkligfwirebgaaaa.png" alt="Deadsmile Games" />
             </h1>
             <p>
               {t(
