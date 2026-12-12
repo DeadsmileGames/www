@@ -626,10 +626,10 @@ export function AdminComposer() {
   if (user?.role !== "admin") return null;
 
   return (
-    <div className="account-page container">
-      <header className="account-row--inline" style={{ alignItems: "flex-start", marginBottom: 32 }}>
-        <div className="account-block__head" style={{ flex: "1 1 460px", minWidth: 0 }}>
-          <h1 style={{ fontSize: "clamp(34px, 4.3vw, 52px)", marginBottom: 10 }}>
+    <div className="admin-page">
+      <header className="admin-page__header">
+        <div className="admin-page__heading">
+          <h1>
             {t("Admin panel")}
           </h1>
           <p>{t("Manage and publish games, videos, and news in one place.")}</p>
@@ -646,8 +646,8 @@ export function AdminComposer() {
         </Button>
       </header>
 
-      <div className="account-page__layout">
-        <nav aria-label={t("Admin navigation")}>
+      <div className="admin-page__layout">
+        <nav className="admin-page__nav" aria-label={t("Admin navigation")}>
           <div className="account-nav-title">{t("Workspace")}</div>
           <button
             type="button"
@@ -683,7 +683,7 @@ export function AdminComposer() {
           </button>
         </nav>
 
-        <div className="account-page__content">
+        <div className="admin-page__content">
           {type && (
             <section
               className="support-card support-contact-panel account-block"

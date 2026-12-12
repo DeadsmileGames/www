@@ -224,9 +224,9 @@ export function Videos() {
           {videos.status === "success" && !videos.data.length && (
             <p className="content-state">{t("New videos are coming soon.")}</p>
           )}
-          {videos.status === "success" && videos.data.length > 0 && (
+          {videos.status === "success" && orderedVideos.length > 0 && (
             <div className="video-grid">
-              {videos.data.map((video) => {
+              {orderedVideos.map((video) => {
                 const image = getVideoThumbnail(video, language, allowExternalVideoMedia);
                 return (
                   <button

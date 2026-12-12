@@ -2558,3 +2558,860 @@ body {
     padding:18px 16px;
   }
 }
+
+
+/* Deadsmile identity over the supplied Minecraft component source. */
+:root {
+  --ds-brand-red: #e63236;
+  --ds-brand-red-dark: #68181b;
+  --mc-vanilla-green-5: var(--ds-brand-red);
+  --mc-vanilla-green-6: var(--ds-brand-red-dark);
+  --mc-core-green-1: #ff9295;
+  --mc-core-green-2: #ff5c62;
+  --mc-core-green-3: #ef454b;
+  --mc-core-green-4: #c92c33;
+  --mc-core-green-5: #922027;
+  --mc-core-green-6: #64171d;
+}
+.MC_Button_Primary.MC_Style_Green_5,
+.MC_appPage .MC_Button_Primary,
+.MC_appPage .MC_Style_Green_5,
+.MC_appPage .btn--primary,
+.MC_globalFooterA .MC_Button_Primary,
+.MC_globalHeaderA .MC_Button_Primary {
+  border-color: #18090a;
+  background: var(--ds-brand-red);
+  box-shadow: inset 0 -6px 0 var(--ds-brand-red-dark);
+  color: var(--mc-core-white);
+}
+.MC_Button_Primary.MC_Style_Green_5:hover,
+.MC_appPage .MC_Button_Primary:hover,
+.MC_appPage .MC_Style_Green_5:hover,
+.MC_appPage .btn--primary:hover,
+.MC_globalFooterA .MC_Button_Primary:hover,
+.MC_globalHeaderA .MC_Button_Primary:hover {
+  background: #f04449;
+  color: var(--mc-core-white);
+}
+.MC_appPage .account-page__layout .account-nav-item.is-active { border-left-color: var(--ds-brand-red); }
+.MC_appPage .MC_Home_Eyebrow,
+.MC_appPage .news-page__date { color: #ff777b; }
+.MC_globalHeaderA_searchButton:hover,
+.MC_globalHeaderA_languageButton:hover,
+.MC_globalHeaderA_menuToggleDS:hover,
+.MC_globalHeaderA_accountMenu a:hover,
+.MC_globalHeaderA_accountMenu button:hover,
+.MC_mobileMenuDS_link.is-active { color: #ff777b; }
+.MC_Deadsmile_Feature .MC_Hero_Thumbnails button.is-active,
+.MC_Deadsmile_Feature .MC_featureCarouselControls button:hover,
+.MC_Home_VideoList button.is-active,
+.MC_Home_VideoList button:hover { border-color: var(--ds-brand-red); }
+
+/* Login reuses the same background asset used by the studio experience. */
+.MC_appPage .auth-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(28px, 6vw, 76px) 20px;
+  background-color: #100d0d;
+  background-image:
+    linear-gradient(90deg, rgba(11, 9, 9, .88), rgba(11, 9, 9, .68)),
+    url("/assets/branding/backgroundLogin.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.MC_appPage .auth-page__card {
+  width: min(100%, 500px);
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid #4a3030;
+  border-top: 4px solid var(--ds-brand-red);
+  border-radius: 0;
+  background: rgba(27, 25, 25, .96);
+  box-shadow: 0 16px 44px #0009;
+}
+.MC_appPage .auth-page__card h1 {
+  margin: 0 0 26px;
+  text-align: left;
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+.MC_appPage .auth-page__card .back-link { margin-bottom: 26px; color: var(--mc-core-grey-2); }
+.MC_appPage .auth-page__card .back-link:hover,
+.MC_appPage .auth-page__footer a { color: #ff8588; }
+
+/* The catalogue uses listingF cards only, with a real responsive content grid. */
+.MC_appPage .games-page { width: 100%; max-width: none; padding: 0 0 72px; }
+.MC_appPage .games-page__head {
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+  margin: 0 auto 28px;
+  padding: 44px 0 22px;
+}
+.MC_appPage .games-page__head h1 {
+  margin: 0 0 12px;
+  font-family: var(--mc-vanilla-fontlist);
+  text-transform: uppercase;
+}
+.MC_appPage .MC_listingF.MC_Deadsmile_MainGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+  margin: 0 auto 52px;
+  padding: 0;
+  list-style: none;
+}
+.MC_appPage .MC_listingF_gameTile { display: flex; min-width: 0; margin: 0; }
+.MC_appPage .MC_listingF_container {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  cursor: default;
+}
+.MC_appPage .MC_listingF_gameTile picture {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--mc-core-rich-black);
+}
+.MC_appPage .MC_listingF_gameTile picture img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.MC_appPage .MC_listingF_gameTile .MC_listingF_body { display: flex; flex: 1 1 auto; min-width: 0; }
+.MC_appPage .MC_listingF_gameTile .MC_listingF_body_content {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+}
+.MC_appPage .MC_listingF_dsActions { margin-top: auto; }
+.MC_appPage .games-page__pagination {
+  display: flex;
+  width: min(calc(100% - 120px), 1440px);
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 28px auto 0;
+}
+
+/* ProductHero and game detail pages keep their Minecraft product layout. */
+.MC_Layout_PDP .MC_productHeroB.MC_Deadsmile_Product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+  align-items: center;
+  gap: clamp(22px, 3vw, 44px);
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+  margin: 38px auto 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+}
+.MC_Layout_PDP .MC_productHeroB_cardContainer,
+.MC_Layout_PDP .MC_productHeroB_formContainer { width: 100%; max-width: none; min-width: 0; }
+.MC_Layout_PDP .MC_productHeroB_cardContainer_imgContainer {
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.MC_Layout_PDP .MC_productHeroB_cardContainer_imgContainer > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.MC_Layout_PDP .MC_productHeroB_skuContainer { min-width: 0; align-items: flex-start; }
+.MC_Layout_PDP .MC_productHeroB_productTitle {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+  font-family: var(--mc-vanilla-fontlist);
+}
+.MC_Layout_PDP .MC_productHeroB_skuContainer > p {
+  max-width: 62ch;
+  margin: 0 0 20px;
+  color: var(--mc-core-grey-2);
+}
+.MC_Layout_PDP .game-details__body {
+  width: min(calc(100% - 120px), 1440px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: clamp(22px, 4vw, 52px);
+  padding: 34px 0 56px;
+}
+.MC_Layout_PDP .game-details__main,
+.MC_Layout_PDP .game-details__aside { min-width: 0; }
+.MC_Layout_PDP .game-details__main > section { padding: 24px 0; }
+.MC_Layout_PDP .game-details__screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.MC_Layout_PDP .game-details__screenshot-item,
+.MC_Layout_PDP .game-details__screenshot-item img {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0;
+  object-fit: cover;
+}
+.MC_Layout_PDP .game-details__actions,
+.MC_Layout_PDP .game-details__availability-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.MC_Layout_PDP .game-details__related {
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+}
+
+/* Video hero and tiles now follow the Minecraft editorial grid, not the old
+   oversized Rockstar-style page shell; modal and YouTube behaviours remain. */
+.MC_appPage .videos-page { width: 100%; max-width: none; padding: 0 0 72px; }
+.MC_appPage .videos-rockstar-hero {
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+  margin: 42px auto 48px;
+  padding: 0;
+  background: transparent;
+}
+.MC_appPage .videos-rockstar-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr);
+  width: 100%;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+}
+.MC_appPage .videos-rockstar-hero__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--mc-core-rich-black);
+}
+.MC_appPage .videos-rockstar-hero__media > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.MC_appPage .videos-rockstar-hero__panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 38px);
+  background: var(--mc-core-grey-6);
+}
+.MC_appPage .videos-rockstar-hero__panel-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.MC_appPage .videos-rockstar-hero__eyebrow {
+  margin: 0;
+  color: #ff777b;
+  font-family: var(--mc-legends-fontlist);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.MC_appPage .videos-rockstar-hero__panel h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.8vw, 2.6rem);
+  overflow-wrap: anywhere;
+}
+.MC_appPage .videos-rockstar-hero__date { color: var(--mc-core-grey-2); font-size: .85rem; }
+.MC_appPage .videos-rockstar-hero__description { margin: 0; color: var(--mc-core-grey-2); }
+.MC_appPage .videos-rockstar-hero__dots { display: flex; gap: 8px; }
+.MC_appPage .videos-rockstar-hero__dots button {
+  width: 28px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--mc-core-grey-3);
+  background: var(--mc-core-grey-4);
+}
+.MC_appPage .videos-rockstar-hero__dots button.is-active {
+  border-color: var(--ds-brand-red);
+  background: var(--ds-brand-red);
+}
+.MC_appPage .videos-page .studio-section { padding: 24px 0 48px; }
+.MC_appPage .videos-page .studio-section > .container {
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+}
+.MC_appPage .videos-page .section-heading { width: 100%; max-width: none; margin-bottom: 24px; }
+.MC_appPage .videos-page .video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.MC_appPage .videos-page .video-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mc-core-grey-5);
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-white);
+  text-align: left;
+}
+.MC_appPage .videos-page .video-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--mc-core-rich-black);
+}
+.MC_appPage .videos-page .video-visual > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.MC_appPage .videos-page .video-tile h3 {
+  margin: 0;
+  padding: 16px 18px 18px;
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.MC_appPage .videos-page .video-tile:hover {
+  border-color: var(--mc-core-grey-2);
+  background: var(--mc-core-grey-5);
+}
+
+/* Support centre: search-first help navigation based only on the existing
+   FAQ, support categories, contact destination and game-catalogue route. */
+.MC_appPage .support-page.MC_Support_Center {
+  width: min(calc(100% - 120px), 1440px);
+  max-width: 1440px;
+  padding: 0 0 72px;
+}
+.MC_appPage .support-center__hero {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(40px, 6vw, 76px) 0 34px;
+  text-align: center;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .support-center__eyebrow {
+  margin: 0 0 12px;
+  color: #ff777b;
+  font-family: var(--mc-legends-fontlist);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.MC_appPage .support-center__hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.2rem, 4.3vw, 3.6rem);
+}
+.MC_appPage .support-center__hero > p:not(.support-center__eyebrow) {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--mc-core-grey-2);
+}
+.MC_appPage .support-center__search {
+  display: flex;
+  width: min(100%, 760px);
+  min-height: 58px;
+  align-items: center;
+  gap: 14px;
+  margin: 28px auto 0;
+  padding: 0 18px;
+  border: 1px solid var(--mc-core-grey-3);
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-grey-2);
+}
+.MC_appPage .support-center__search:focus-within {
+  border-color: var(--ds-brand-red);
+  box-shadow: inset 0 0 0 1px var(--ds-brand-red);
+}
+.MC_appPage .support-center__search input {
+  min-width: 0;
+  min-height: 54px;
+  padding: 10px 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.MC_appPage .support-center__quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 34px;
+}
+.MC_appPage .support-center__quick-link {
+  display: flex;
+  min-width: 0;
+  min-height: 78px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-white);
+}
+.MC_appPage .support-center__quick-link > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+.MC_appPage .support-center__quick-link small { color: var(--mc-core-grey-2); overflow-wrap: anywhere; }
+.MC_appPage .support-center__quick-link:hover {
+  border-color: var(--mc-core-grey-2);
+  background: var(--mc-core-grey-5);
+}
+.MC_appPage .support-center__topics { margin-bottom: 34px; }
+.MC_appPage .support-center__section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.MC_appPage .support-center__section-heading h2 {
+  margin: 0 0 7px;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+.MC_appPage .support-center__section-heading p { margin: 0; color: var(--mc-core-grey-2); }
+.MC_appPage .support-center__topic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.MC_appPage .support-center__topic {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-grey-1);
+  text-align: left;
+}
+.MC_appPage .support-center__topic:hover,
+.MC_appPage .support-center__topic.is-active {
+  border-color: var(--ds-brand-red);
+  background: #392426;
+  color: var(--mc-core-white);
+}
+.MC_appPage .support-center__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: start;
+  gap: 24px;
+}
+.MC_appPage .support-center__faq,
+.MC_appPage .support-center__contact {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+}
+.MC_appPage .support-center__result-count { flex: 0 0 auto; color: var(--mc-core-grey-2); font-size: .85rem; }
+.MC_appPage .support-center__accordion { border-top: 1px solid var(--mc-core-grey-5); }
+.MC_appPage .support-center__article { border-bottom: 1px solid var(--mc-core-grey-5); }
+.MC_appPage .support-center__article h3 { margin: 0; }
+.MC_appPage .support-center__article h3 button {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mc-core-white);
+  font: inherit;
+  text-align: left;
+}
+.MC_appPage .support-center__article h3 button svg { flex: 0 0 auto; transition: transform .16s ease; }
+.MC_appPage .support-center__article h3 button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.MC_appPage .support-center__answer { padding: 0 28px 18px 0; color: var(--mc-core-grey-2); }
+.MC_appPage .support-center__answer p { margin: 0; }
+.MC_appPage .support-center__empty { padding: 24px 0; color: var(--mc-core-grey-2); }
+.MC_appPage .support-center__contact-heading {
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .support-center__contact-heading h2 { margin: 0 0 10px; font-family: var(--mc-vanilla-fontlist); }
+.MC_appPage .support-center__contact-heading p:last-child { margin: 0; color: var(--mc-core-grey-2); }
+.MC_appPage .support-center__contact form { display: grid; gap: 16px; }
+.MC_appPage .support-center__contact label { display: grid; gap: 7px; color: var(--mc-core-grey-1); }
+.MC_appPage .support-center__contact textarea { min-height: 140px; }
+.MC_appPage .support-center__privacy { color: var(--mc-core-grey-2); line-height: 1.5; }
+.MC_appPage .support-center__privacy a { color: #ff8588; text-decoration: underline; text-underline-offset: 3px; }
+.MC_appPage .support-center__contact form > button { justify-self: start; }
+
+/* Admin dashboard: independent from account settings, same grid baseline. */
+.MC_appPage .admin-page {
+  width: min(calc(100% - 120px), 1520px);
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 42px 0 72px;
+}
+.MC_appPage .admin-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 24px;
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .admin-page__heading { flex: 1 1 460px; min-width: 0; }
+.MC_appPage .admin-page__heading h1 {
+  margin: 0 0 10px;
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+.MC_appPage .admin-page__heading p { max-width: 65ch; margin: 0; color: var(--mc-core-grey-2); }
+.MC_appPage .admin-page__layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.MC_appPage .admin-page__nav {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-self: start;
+  gap: 0;
+  padding: 14px 0;
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 0 0 0 1px var(--mc-core-grey-5);
+}
+.MC_appPage .admin-page__nav .account-nav-title {
+  display: block;
+  margin: 18px 18px 8px;
+  color: var(--mc-core-grey-2);
+  font-family: var(--mc-legends-fontlist);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.MC_appPage .admin-page__nav .account-nav-item {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 2px solid var(--mc-core-rich-black);
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-white);
+  text-align: left;
+}
+.MC_appPage .admin-page__nav .account-nav-item:hover,
+.MC_appPage .admin-page__nav .account-nav-item.is-active { background: var(--mc-core-grey-5); color: var(--mc-core-white); }
+.MC_appPage .admin-page__nav .account-nav-item.is-active {
+  border-left: 4px solid var(--ds-brand-red);
+  padding-left: 14px;
+}
+.MC_appPage .admin-page__content {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  align-self: start;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+.MC_appPage .admin-page__content > .support-card,
+.MC_appPage .admin-page__content > .account-block {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 34px);
+  margin: 0;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  box-shadow: none;
+}
+.MC_appPage .admin-page .account-block {
+  padding-bottom: 24px;
+  margin-bottom: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+  background: transparent;
+}
+.MC_appPage .admin-page .account-block__head h2,
+.MC_appPage .admin-page .account-block__head h3 { font-family: var(--mc-vanilla-fontlist); }
+.MC_appPage .admin-page .studio-game-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px 20px !important;
+  margin: 0 0 26px !important;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-off-black);
+}
+.MC_appPage .admin-page .studio-game-strip > div { min-width: 0; padding: 4px 0; }
+.MC_appPage .admin-page .studio-game-strip p { margin: 0 0 4px; color: var(--mc-core-grey-2); }
+.MC_appPage .admin-page .studio-game-strip h3 {
+  margin: 0;
+  color: var(--mc-core-white);
+  font-family: var(--mc-legends-fontlist);
+  font-size: 2rem !important;
+}
+.MC_appPage .admin-page .studio-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.MC_appPage .admin-page .support-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.MC_appPage .admin-page .support-quick-grid > button {
+  min-width: 0;
+  min-height: 74px;
+  justify-content: flex-start;
+  padding: 16px;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-off-black);
+  text-align: left;
+}
+.MC_appPage .admin-page .support-quick-grid > button > div { display: grid; gap: 4px; }
+.MC_appPage .admin-page .support-quick-grid > button span { color: var(--mc-core-grey-2); font-size: .75rem; }
+.MC_appPage .admin-page .admin-manage__section {
+  display: grid;
+  gap: 0;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .admin-page .admin-manage__item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .admin-page .admin-manage__item-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
+.MC_appPage .admin-page .admin-manage__item-actions .btn { min-height: 40px; padding: 9px 12px; }
+.MC_appPage .admin-page .admin-field { display: grid; min-width: 0; gap: 8px; }
+.MC_appPage .admin-page .admin-modal__error,
+.MC_appPage .admin-page .admin-modal__saved {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 4px solid currentColor;
+  background: var(--mc-core-off-black);
+}
+.MC_appPage .admin-page .admin-modal__error { color: #ff9b9b; }
+.MC_appPage .admin-page .admin-modal__saved { color: #b9e7c1; }
+.MC_appPage .admin-page .account-row--inline { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+
+/* Square Minecraft shimmer replaces the rounded legacy skeleton treatment. */
+.MC_appPage .skeleton {
+  min-width: 0;
+  border-radius: 0 !important;
+  background: linear-gradient(100deg, #242221 18%, #393432 46%, #242221 74%);
+  background-size: 220% 100%;
+  animation: ds-minecraft-shimmer 1.65s ease-in-out infinite;
+}
+@keyframes ds-minecraft-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.MC_Skeleton_GameGrid .MC_listingF.MC_Deadsmile_MainGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: min(calc(100% - 120px), 1440px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.MC_Skeleton_GameGrid .MC_listingF_container {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+}
+.MC_Skeleton_GameCover { width: 100%; aspect-ratio: 16 / 9; }
+.MC_Skeleton_GameCopy { display: grid; gap: 12px; padding: 18px; }
+.MC_Skeleton_GameActions,
+.MC_Skeleton_ProductActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.MC_Skeleton_ProductImage { width: 100%; height: 100%; min-height: 270px; aspect-ratio: 16 / 9; }
+.MC_Skeleton_ProductTitle { width: 82%; height: clamp(36px, 4vw, 54px); }
+.MC_Skeleton_FeatureHero { min-height: clamp(420px, 50vw, 700px); }
+.MC_Skeleton_FeatureHero .MC_Hero_FullBleedA_Content {
+  min-height: inherit;
+  align-items: flex-end;
+  padding: 48px clamp(24px, 7vw, 116px);
+}
+.MC_Skeleton_FeatureHero .MC_featureCopy {
+  display: grid;
+  width: min(100%, 620px);
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+.MC_Skeleton_VideoGrid .MC_Skeleton_VideoTile {
+  min-height: 0;
+  gap: 12px;
+  padding: 16px;
+}
+.MC_Skeleton_VideoGrid .video-visual {
+  width: 100%;
+  min-height: 0;
+  margin: -16px -16px 4px;
+  aspect-ratio: 16 / 9;
+}
+
+/* Footer brand column aligns with the navigation groups instead of floating. */
+.MC_globalFooterA .MC_globalFooterA_brandinfo { align-items: flex-start; text-align: left; }
+.MC_globalFooterA .MC_globalFooterA_logo-container { justify-content: flex-start; }
+.MC_globalFooterA .MC_globalFooterA_newsletter { width: min(100%, 440px); margin: 28px 0 0; text-align: left; }
+.MC_globalFooterA .MC_globalFooterA_navlists-block,
+.MC_globalFooterA .MC_globalFooterA_navlists-list { text-align: left; }
+
+/* Home keeps the supplied composition while news cards regain readable widths. */
+.MC_Home_SpotlightInner,
+.MC_Home_ForYouInner { width: min(calc(100% - 120px), 1440px); max-width: 1440px; }
+.MC_Home_ProfilePanel,
+.MC_Home_ProfileNews { min-height: 100%; align-items: flex-start; }
+.MC_Home_ProfilePanel > div:last-child,
+.MC_Home_ProfileNewsCopy { min-width: 0; }
+.MC_Home_News .news-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.MC_Home_News .news-tile { min-width: 0; }
+.MC_Home_News .news-tile h3 { overflow-wrap: anywhere; }
+.MC_Home_News .section-heading { align-items: flex-end; }
+.MC_Home_VideoLayout { grid-template-columns: minmax(240px, .72fr) minmax(0, 1.65fr); gap: 18px; }
+.MC_Home_VideoFeatured { display: flex; flex-direction: column; align-items: stretch; }
+
+@media (max-width: 1100px) {
+  .MC_appPage .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_Skeleton_GameGrid .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_appPage .games-page__pagination,
+  .MC_appPage .games-page__head,
+  .MC_appPage .videos-rockstar-hero,
+  .MC_appPage .videos-page .studio-section > .container,
+  .MC_appPage .support-page.MC_Support_Center,
+  .MC_appPage .admin-page,
+  .MC_Layout_PDP .game-details__body,
+  .MC_Layout_PDP .game-details__related,
+  .MC_Layout_PDP .MC_productHeroB.MC_Deadsmile_Product {
+    width: min(calc(100% - 48px), 1440px);
+  }
+  .MC_appPage .MC_listingF.MC_Deadsmile_MainGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .MC_Home_News .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .MC_Layout_PDP .MC_productHeroB.MC_Deadsmile_Product,
+  .MC_appPage .videos-rockstar-hero__layout,
+  .MC_appPage .support-center__columns,
+  .MC_Layout_PDP .game-details__body { grid-template-columns: minmax(0, 1fr); }
+  .MC_appPage .admin-page__layout { grid-template-columns: minmax(0, 1fr); }
+  .MC_appPage .admin-page__nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .MC_appPage .admin-page__nav .account-nav-title { grid-column: 1 / -1; }
+}
+@media (max-width: 767.98px) {
+  .MC_appPage .auth-page { padding: 24px 14px; }
+  .MC_appPage .auth-page__card { padding: 22px 18px; }
+  .MC_appPage .games-page__head,
+  .MC_appPage .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_Skeleton_GameGrid .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_appPage .games-page__pagination,
+  .MC_appPage .videos-rockstar-hero,
+  .MC_appPage .videos-page .studio-section > .container,
+  .MC_appPage .support-page.MC_Support_Center,
+  .MC_appPage .admin-page,
+  .MC_Layout_PDP .MC_productHeroB.MC_Deadsmile_Product,
+  .MC_Layout_PDP .game-details__body,
+  .MC_Layout_PDP .game-details__related {
+    width: calc(100% - 32px);
+  }
+  .MC_appPage .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_appPage .videos-page .video-grid,
+  .MC_Home_News .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .MC_appPage .support-center__quick-links { grid-template-columns: minmax(0, 1fr); }
+  .MC_appPage .support-center__topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .MC_appPage .admin-page { padding-top: 28px; }
+  .MC_appPage .admin-page__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .MC_appPage .admin-page__content > .support-card { padding: 20px 16px; }
+  .MC_Home_SpotlightInner,
+  .MC_Home_ForYouInner { width: calc(100% - 32px); }
+  .MC_globalFooterA .MC_globalFooterA_brandinfo { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 520px) {
+  .MC_appPage .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_Skeleton_GameGrid .MC_listingF.MC_Deadsmile_MainGrid,
+  .MC_appPage .videos-page .video-grid,
+  .MC_Home_News .news-grid,
+  .MC_appPage .support-center__topic-grid,
+  .MC_appPage .admin-page__nav { grid-template-columns: minmax(0, 1fr); }
+  .MC_appPage .admin-page .studio-game-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 12px !important;
+  }
+  .MC_appPage .admin-page .studio-actions { align-items: stretch; }
+  .MC_appPage .admin-page .studio-actions > * { flex: 1 1 100%; }
+  .MC_globalFooterA .MC_globalFooterA_navlists-block,
+  .MC_globalFooterA .MC_globalFooterA_navlists-list { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .MC_appPage .skeleton,
+  .MC_appPage .support-center__article h3 button svg { animation: none !important; transition: none !important; }
+}

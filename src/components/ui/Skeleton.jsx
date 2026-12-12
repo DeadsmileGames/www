@@ -24,53 +24,61 @@ export function SkeletonLines({ count = 3 }) {
 export function SkeletonGameGrid({ count = 8 }) {
   const { t } = useLanguage();
   return (
-    <div role="status" aria-label={t("Loading")}>
-      <div className="game-grid" aria-hidden="true">
+    <div className="MC_Skeleton_GameGrid" role="status" aria-label={t("Loading")}>
+      <ul className="MC_listingF MC_Deadsmile_MainGrid" aria-hidden="true">
         {Array.from({ length: count }, (_, index) => (
-          <div className="game-card" key={index}>
-            <Skeleton className="game-card__image" style={{ marginBottom: 20 }} />
-            <Skeleton style={{ height: 28, width: "75%", marginBottom: 12 }} />
-            <Skeleton style={{ height: 16, width: "50%" }} />
-          </div>
+          <li className="MC_listingF_gameTile" key={index}>
+            <div className="MC_listingF_container">
+              <Skeleton className="MC_Skeleton_GameCover" />
+              <div className="MC_Skeleton_GameCopy">
+                <Skeleton style={{ height: 25, width: "72%" }} />
+                <Skeleton style={{ height: 14, width: "42%" }} />
+                <div className="MC_Skeleton_GameActions">
+                  <Skeleton style={{ height: 44, width: 132 }} />
+                  <Skeleton style={{ height: 44, width: 112 }} />
+                </div>
+              </div>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
 export function SkeletonHero({ launcher = false, product = false }) {
-  if (launcher || product)
+  if (launcher || product) {
     return (
-      <header className="rs-hero" aria-hidden="true">
-        <div className="rs-hero__content container">
-          <div className="rs-hero__identity">
-            <div className="rs-hero__text-col">
-              <Skeleton className="rs-hero__title" />
-              <div className="rs-hero__actions">
-                <Skeleton
-                  className={product ? "game-details__btn" : "launcher-page__badge"}
-                  style={product ? { width: 160, height: 48 } : undefined}
-                />
-                {product && <Skeleton style={{ width: 140, height: 48 }} />}
-                <Skeleton className="launcher-page__pause" />
-              </div>
+      <header className="MC_productHeroB MC_Deadsmile_Product MC_Skeleton_ProductHero" aria-hidden="true">
+        <section className="MC_productHeroB_cardContainer">
+          <div className="MC_productHeroB_cardContainer_posterImageContainer">
+            <div className="MC_productHeroB_cardContainer_imgContainer MC_productHeroB_cardContainer_imgContainer-active">
+              <Skeleton className="MC_Skeleton_ProductImage" />
             </div>
-            <Skeleton className="rs-hero__logo" />
+          </div>
+        </section>
+        <div className="MC_productHeroB_formContainer">
+          <div className="MC_productHeroB_skuContainer">
+            <Skeleton className="MC_Skeleton_ProductTitle" />
+            <SkeletonLines count={2} />
+            <div className="MC_Skeleton_ProductActions">
+              <Skeleton style={{ width: 190, height: 48 }} />
+              <Skeleton style={{ width: 140, height: 48 }} />
+            </div>
           </div>
         </div>
       </header>
     );
+  }
   return (
-    <section className="rs-hero" aria-hidden="true" style={{ background: "#111" }}>
-      <div className="rs-hero__content container">
-        <div className="rs-hero__identity" style={{ flexWrap: "wrap" }}>
-          <div style={{ flex: "1 1 260px" }}>
-            <Skeleton style={{ height: 60, width: "70%", marginBottom: 24 }} />
-            <SkeletonLines count={2} />
-            <div className="studio-actions" style={{ marginTop: 24 }}>
-              <Skeleton style={{ width: 160, height: 48 }} />
-              <Skeleton style={{ width: 160, height: 48 }} />
-            </div>
+    <section className="MC_Hero_FullBleedA MC_Deadsmile_Feature MC_Skeleton_FeatureHero" aria-hidden="true">
+      <div className="MC_Hero_FullBleedA_Content MC_Hero_FullBleedA_Content_AlignBottom">
+        <div className="MC_featureCopy">
+          <Skeleton style={{ height: 58, width: "68%", marginBottom: 18 }} />
+          <SkeletonLines count={2} />
+          <div className="MC_Skeleton_ProductActions">
+            <Skeleton style={{ width: 160, height: 46 }} />
+            <Skeleton style={{ width: 140, height: 46 }} />
           </div>
         </div>
       </div>
@@ -175,12 +183,13 @@ export function SkeletonNews({ detail = false, count = 3, tiles = false }) {
 
 export function SkeletonVideos({ count = 3 }) {
   return (
-    <div className="video-grid" aria-hidden="true">
+    <div className="video-grid MC_Skeleton_VideoGrid" aria-hidden="true">
       {Array.from({ length: count }, (_, index) => (
-        <div className="video-tile" key={index}>
-          <Skeleton style={{ aspectRatio: "16/9", marginBottom: 20 }} />
-          <Skeleton style={{ width: "30%", marginBottom: 14 }} />
-          <Skeleton style={{ width: "80%", height: 28 }} />
+        <div className="video-tile MC_Skeleton_VideoTile" key={index}>
+          <Skeleton className="video-visual" style={{ aspectRatio: "16/9" }} />
+          <Skeleton style={{ width: "34%", height: 13 }} />
+          <Skeleton style={{ width: "82%", height: 24 }} />
+          <Skeleton style={{ width: "58%", height: 14 }} />
         </div>
       ))}
     </div>
@@ -290,10 +299,10 @@ export function SkeletonPage({ path }) {
     className = "profile-page container";
     content = <SkeletonProfile />;
   } else if (path === "/admin") {
-    className = "account-page container";
+    className = "admin-page";
     content = (
       <>
-        <header className="account-row--inline" style={{ alignItems: "flex-start", marginBottom: 32 }}>
+        <header className="admin-page__header" style={{ alignItems: "flex-start", marginBottom: 32 }}>
           <div className="account-block__head" style={{ flex: 1, minWidth: 0 }}>
             <Skeleton style={{ width: 132, height: 13, marginBottom: 14 }} />
             <Skeleton style={{ width: "52%", height: 42, marginBottom: 12 }} />
@@ -301,8 +310,8 @@ export function SkeletonPage({ path }) {
           </div>
           <Skeleton style={{ width: 148, height: 46 }} />
         </header>
-        <div className="account-page__layout">
-          <nav aria-hidden="true">
+        <div className="admin-page__layout">
+          <nav className="admin-page__nav" aria-hidden="true">
             <div className="account-nav-title"><Skeleton style={{ width: 80, height: 11 }} /></div>
             {[0, 1, 2, 3].map((index) => (
               <div className="account-nav-item" key={index}>
@@ -311,7 +320,7 @@ export function SkeletonPage({ path }) {
               </div>
             ))}
           </nav>
-          <div className="account-page__content">
+          <div className="admin-page__content">
             <section className="support-card support-faq-panel account-block">
               <Skeleton style={{ width: "46%", height: 30, marginBottom: 14 }} />
               <Skeleton style={{ width: "72%", height: 16, marginBottom: 26 }} />
@@ -395,28 +404,44 @@ export function SkeletonPage({ path }) {
       </section>
     );
   } else if (path === "/support") {
-    className = "support-page container";
+    className = "support-page MC_Support_Center";
     content = (
       <>
-        <section className="support-quick-grid">
+        <header className="support-center__hero">
+          <Skeleton style={{ width: 170, height: 13, margin: "0 auto 14px" }} />
+          <Skeleton style={{ width: "48%", height: 48, margin: "0 auto 14px" }} />
+          <Skeleton style={{ width: "70%", height: 16, margin: "0 auto 24px" }} />
+          <Skeleton style={{ width: "min(100%, 700px)", height: 54, margin: "0 auto" }} />
+        </header>
+        <section className="support-center__quick-links">
           {[0, 1].map((index) => (
-            <div className="support-card" key={index}>
-              <SkeletonLines count={2} />
+            <div className="support-center__quick-link" key={index}>
+              <Skeleton style={{ width: 26, height: 26 }} />
+              <div style={{ flex: 1 }}>
+                <Skeleton style={{ width: "60%", height: 17, marginBottom: 8 }} />
+                <Skeleton style={{ width: "80%", height: 13 }} />
+              </div>
             </div>
           ))}
         </section>
-        <div className="support-layout">
-          <section className="support-contact-panel support-card">
-            <SkeletonLines count={2} />
-            {[0, 1, 2].map((index) => (
-              <Skeleton
-                key={index}
-                style={{ height: index === 2 ? 130 : 48, marginTop: 24 }}
-              />
+        <div className="support-center__topic-grid">
+          {[0, 1, 2, 3].map((index) => (
+            <Skeleton key={index} style={{ height: 58 }} />
+          ))}
+        </div>
+        <div className="support-center__columns">
+          <section className="support-center__faq">
+            <Skeleton style={{ width: "42%", height: 28, marginBottom: 22 }} />
+            {[0, 1, 2, 3].map((index) => (
+              <Skeleton key={index} style={{ height: 64, marginBottom: 2 }} />
             ))}
           </section>
-          <section className="support-faq-panel support-card">
-            <SkeletonLines count={8} />
+          <section className="support-center__contact">
+            <Skeleton style={{ width: "55%", height: 28, marginBottom: 20 }} />
+            {[0, 1, 2].map((index) => (
+              <Skeleton key={index} style={{ height: index === 2 ? 130 : 46, marginTop: 18 }} />
+            ))}
+            <Skeleton style={{ height: 46, width: 160, marginTop: 22 }} />
           </section>
         </div>
       </>
@@ -456,7 +481,7 @@ export function SkeletonPage({ path }) {
   }
   return (
     <div className={className} role="status" aria-label={t("Loading")}>
-      {className !== "newsletter-action page-section" && path !== "/admin" && (
+      {className !== "newsletter-action page-section" && path !== "/admin" && path !== "/support" && (
         <>
           {path === "/account" && (
             <Skeleton style={{ width: 86, height: 18, marginBottom: 20 }} />
