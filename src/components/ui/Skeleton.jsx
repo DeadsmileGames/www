@@ -299,10 +299,10 @@ export function SkeletonPage({ path }) {
     className = "profile-page container";
     content = <SkeletonProfile />;
   } else if (path === "/admin") {
-    className = "admin-page";
+    className = "account-page container";
     content = (
       <>
-        <header className="admin-page__header" style={{ alignItems: "flex-start", marginBottom: 32 }}>
+        <header className="account-row--inline" style={{ alignItems: "flex-start", marginBottom: 32 }}>
           <div className="account-block__head" style={{ flex: 1, minWidth: 0 }}>
             <Skeleton style={{ width: 132, height: 13, marginBottom: 14 }} />
             <Skeleton style={{ width: "52%", height: 42, marginBottom: 12 }} />
@@ -310,8 +310,8 @@ export function SkeletonPage({ path }) {
           </div>
           <Skeleton style={{ width: 148, height: 46 }} />
         </header>
-        <div className="admin-page__layout">
-          <nav className="admin-page__nav" aria-hidden="true">
+        <div className="account-page__layout layout__main-container">
+          <nav aria-hidden="true">
             <div className="account-nav-title"><Skeleton style={{ width: 80, height: 11 }} /></div>
             {[0, 1, 2, 3].map((index) => (
               <div className="account-nav-item" key={index}>
@@ -320,7 +320,7 @@ export function SkeletonPage({ path }) {
               </div>
             ))}
           </nav>
-          <div className="admin-page__content">
+          <div className="account-page__content">
             <section className="support-card support-faq-panel account-block">
               <Skeleton style={{ width: "46%", height: 30, marginBottom: 14 }} />
               <Skeleton style={{ width: "72%", height: 16, marginBottom: 26 }} />
