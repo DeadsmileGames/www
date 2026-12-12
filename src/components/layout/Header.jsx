@@ -101,7 +101,6 @@ export function Header({ onOpenSearch, searchOpen = false }) {
   const links = [
     ["/about", t("nav.about")],
     ["/games", t("nav.games")],
-    ["/launcher", t("nav.launcher")],
     ["/newswire", t("nav.news")],
     ["/videos", t("nav.videos")],
     ["/soundtracks", t("nav.soundtracks")],
@@ -128,7 +127,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
         <div className={`site-header__inner${headerHidden && !searchOpen && !mobileOpen ? " site-header__inner--hidden" : ""}`}>
           <Link to="/" className="site-header__brand" aria-label="Deadsmile Games">
             <img
-              src="/assets/branding/deadsmile-mark-mask.svg"
+              src="/assets/branding/fullLogo.svg"
               alt=""
               className="site-header__mark"
             />
@@ -147,6 +146,9 @@ export function Header({ onOpenSearch, searchOpen = false }) {
             ))}
           </nav>
           <div className="site-header__actions">
+            <Link to="/launcher" className="site-header__cta">
+              {t("nav.launcher")}
+            </Link>
             <button
               type="button"
               className="site-header__search"
