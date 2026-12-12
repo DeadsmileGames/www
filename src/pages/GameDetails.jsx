@@ -580,7 +580,7 @@ export function GameDetails() {
   }
 
   return (
-    <div className="game-details game-product-page">
+    <div className="game-details game-product-page MC_Layout_PDP MC_appPage">
       <ProductHero title={game.title} icon={icon} images={screenshots}>
         {game.launcherAvailable && (
           <button

@@ -9,7 +9,7 @@ export function GameGrid({ games, variant = "card" }) {
   });
 
   return (
-    <div className={coverLayout ? "library-page__grid game-cover-tile-grid" : "game-grid"}>
+    <ul className="MC_listingF MC_Deadsmile_MainGrid">
       {games.map((game) =>
         coverLayout ? (
           <GameCoverPanel
@@ -31,6 +31,6 @@ export function GameGrid({ games, variant = "card" }) {
           />
         ),
       )}
-    </div>
+    </ul>
   );
 }

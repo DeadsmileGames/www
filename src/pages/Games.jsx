@@ -19,10 +19,10 @@ export function Games() {
   });
 
   return (
-    <div className="games-page container">
+    <div className="games-page MC_appPage">
       
       <Reveal>
-        <header className="games-page__head">
+        <header className="games-page__head MC_pageContainer">
           <h1>{t("games.title")}</h1>
           <p>{t("games.intro")}</p>
         </header>

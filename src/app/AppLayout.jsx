@@ -129,6 +129,7 @@ export function AppLayout() {
 
   const location = useLocation();
   const isSpecialThanksPage = location.pathname === "/specialthanks";
+  const isProductPage = /^\/games\/[^/]+$/.test(location.pathname) || location.pathname === "/launcher";
   const outlet = useOutlet();
   const reducedMotion = useReducedMotion();
 
@@ -190,7 +191,7 @@ export function AppLayout() {
         </div>
       )}
 
-      <main id="main-content">
+      <main id="main-content" className={`MC_Theme_Core MC_appPage${isProductPage ? " MC_Layout_PDP" : ""}`}>
         <Suspense fallback={<SkeletonPage path={location.pathname} />}>
           <AnimatePresence mode="wait" initial={false}>
             <m.div

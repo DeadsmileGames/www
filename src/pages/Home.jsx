@@ -70,7 +70,7 @@ export function Home() {
     );
   }
   return (
-    <div className="home">
+    <div className="home MC_appPage">
       <FeaturedHero
         games={heroGames}
         status={catalog.status}
@@ -78,9 +78,9 @@ export function Home() {
         onRetry={catalog.retry}
         onTrailer={openHeroTrailer}
       />
-      <section id="videos" className="studio-section studio-videos">
+      <section id="videos" className="studio-section studio-videos MC_homeSecondary">
         <div className="container">
-          <header className="section-heading">
+          <header className="section-heading MC_pageContainer">
             <h2>{t("From the games")}</h2>
             <p>{t("Trailers, gameplay and a look behind the scenes.")}</p>
           </header>
@@ -116,7 +116,7 @@ export function Home() {
           </ContentState>
         </div>
       </section>
-      <section className="studio-section studio-news">
+      <section className="studio-section studio-news MC_homeSecondary">
         <div className="container">
           <header className="section-heading">
             <h2>{t("Latest from the studio")}</h2>

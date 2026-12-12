@@ -206,18 +206,16 @@ export function FeaturedHero({
   return (
     <section
       id="home"
-      className="studio-landing rs-hero"
+      className="MC_Hero_FullBleedA MC_Deadsmile_Feature studio-landing rs-hero"
       aria-label={t("Featured games")}
       aria-roledescription="carousel"
-      style={{
-        backgroundImage: `url(${JSON.stringify(background)})`,
-        overflow: "hidden",
-      }}
+      style={{ overflow: "hidden" }}
     >
+      {background && <picture className="MC_Hero_FullBleedA__bg_picture"><img src={background} className="MC_Hero_FullBleedA__bg" alt="" aria-hidden="true" /></picture>}
       {allowed && !reducedMotion && isAverna(game) && <BackgroundVideo paused={paused} />}
-      <div className="rs-hero__overlay" />
+      <div className="MC_Deadsmile_FeatureScrim" aria-hidden="true" />
       <div
-        className="container"
+        className="container MC_Hero_FullBleedA_Content MC_Hero_FullBleedA_Content_AlignBottom"
         style={{ zIndex: 1 }}
         onMouseEnter={() => setInteracting(true)}
         onMouseLeave={() => setInteracting(false)}
@@ -227,19 +225,19 @@ export function FeaturedHero({
         }}
       >
         {status === "loading" && (
-          <div className="support-card support-contact-panel">
+          <div className="support-card support-contact-panel MC_featureCopy">
             <Skeleton style={{ height: 60, width: "65%", marginBottom: 24 }} />
             <SkeletonLines count={2} />
-            <div className="studio-actions" style={{ marginTop: 24 }}>
+            <div className="studio-actions MC_featureActions MC_featureCarouselControls" style={{ marginTop: 24 }}>
               <Skeleton style={{ height: 48, width: 160 }} />
               <Skeleton style={{ height: 48, width: 160 }} />
             </div>
           </div>
         )}
         {status === "error" && (
-          <div className="support-card support-contact-panel" role="alert">
+          <div className="support-card support-contact-panel MC_featureCopy" role="alert">
             <p>{t(error)}</p>
-            <button className="btn btn--secondary" onClick={onRetry}>
+            <button className="MC_Button MC_Button_Secondary btn btn--secondary" onClick={onRetry}>
               {t("Try again")}
             </button>
           </div>
@@ -262,7 +260,7 @@ export function FeaturedHero({
           {slides.map((item, slide) => (
             <article
               key={item.id}
-              className="support-card support-contact-panel"
+              className="support-card support-contact-panel MC_featureCopy"
               aria-hidden={slide !== selectedIndex}
               inert={slide !== selectedIndex ? "" : undefined}
               style={{
@@ -271,11 +269,11 @@ export function FeaturedHero({
                 opacity: slide === selectedIndex ? 1 : 0.5,
               }}
             >
-              <h1 className="rs-hero__title">{item.title}</h1>
-              <p className="game-hero__description"><AutoLinkText>{item.shortDescription}</AutoLinkText></p>
-              <div className="studio-actions">
+              <h1 className="rs-hero__title MC_Heading_1">{item.title}</h1>
+              <p className="game-hero__description MC_Paragraph"><AutoLinkText>{item.shortDescription}</AutoLinkText></p>
+              <div className="studio-actions MC_featureActions">
                 <Link
-                  className="btn btn--primary"
+                  className="MC_Button MC_Button_Primary MC_Style_Green_5 btn btn--primary"
                   to={`/games/${encodeURIComponent(item.slug)}`}
                 >
                   <Info size={20} />
@@ -296,7 +294,7 @@ export function FeaturedHero({
           ))}
         </div>
         {slides.length > 0 && (
-          <div className="studio-actions" style={{ marginTop: 24 }}>
+          <div className="studio-actions MC_featureActions" style={{ marginTop: 24 }}>
             <button
               className="btn btn--secondary"
               type="button"
