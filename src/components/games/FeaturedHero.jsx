@@ -206,7 +206,7 @@ export function FeaturedHero({
   return (
     <section
       id="home"
-      className="MC_Hero_FullBleedA MC_Deadsmile_Feature studio-landing rs-hero"
+      className="MC_Hero_FullBleedA MC_Deadsmile_Feature"
       aria-label={t("Featured games")}
       aria-roledescription="carousel"
       style={{ overflow: "hidden" }}
