@@ -2382,158 +2382,6 @@ body {
    catalogue with Minecraft's native profile sidebar proportions.
    ------------------------------------------------------------------------- */
 
-/* Launcher landing page */
-.MC_Launcher_Page { background:var(--mc-core-off-black); color:var(--mc-core-grey-1); }
-.MC_Launcher_Hero {
-  width:100%; min-height:320px; border-bottom:1px solid var(--mc-core-grey-5);
-  background:linear-gradient(100deg,#171615 0%,#1c1b31 100%);
-}
-.MC_Launcher_Hero_Inner {
-  display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  align-items:center; gap:clamp(28px,5vw,88px);
-  width:min(calc(100% - 120px),1600px); min-height:320px; margin:0 auto; padding:38px 0;
-}
-.MC_Launcher_Hero_Copy { max-width:590px; }
-.MC_Launcher_Eyebrow {
-  margin:0 0 8px; color:var(--mc-core-green-2); font-family:var(--mc-legends-fontlist);
-  font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-}
-.MC_Launcher_Hero_Copy h1 {
-  max-width:16ch; margin:0 0 14px; color:var(--mc-core-white);
-  font-family:var(--mc-vanilla-fontlist); font-size:clamp(2rem,3.6vw,3.5rem);
-  line-height:1.02; text-transform:uppercase;
-}
-.MC_Launcher_Hero_Copy>p:not(.MC_Launcher_Eyebrow) {
-  max-width:54ch; margin:0 0 18px; color:var(--mc-core-grey-2);
-}
-.MC_Launcher_Download { min-width:210px; min-height:48px; }
-.MC_Launcher_AltDownload { margin-top:12px!important; font-size:.78rem; }
-.MC_Launcher_AltDownload a { color:var(--mc-core-green-2); text-decoration:underline; }
-.MC_Launcher_DownloadOptions { display:flex; flex-wrap:wrap; gap:10px; }
-.MC_Launcher_Hero_Visual { min-width:0; }
-.MC_Launcher_Hero_Screen {
-  display:grid; place-items:center; min-height:220px; padding:10px;
-  border:8px solid #242321; border-bottom-width:16px;
-  background:#08090c; box-shadow:0 14px 0 #0005,0 20px 28px #0005;
-}
-.MC_Launcher_Hero_Screen img {
-  display:block; width:100%; max-height:275px; aspect-ratio:16/9; object-fit:contain;
-}
-.MC_Launcher_Hero_Thumbnails { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
-.MC_Launcher_Hero_Thumbnails button {
-  width:74px; height:42px; padding:0; border:2px solid var(--mc-core-grey-5);
-  background:var(--mc-core-grey-6); cursor:pointer;
-}
-.MC_Launcher_Hero_Thumbnails button.is-active { border-color:var(--mc-core-green-2); }
-.MC_Launcher_Hero_Thumbnails img { display:block; width:100%; height:100%; object-fit:cover; }
-
-.MC_Launcher_SectionInner { width:min(calc(100% - 120px),1600px); margin:0 auto; }
-.MC_Launcher_Resources { padding:24px 0 30px; border-bottom:1px solid var(--mc-core-grey-5); background:var(--mc-core-off-black); }
-.MC_Launcher_Resources h2,.MC_Launcher_Games h2,.MC_Launcher_Details h2 {
-  margin:0 0 22px; color:var(--mc-core-white); font-family:var(--mc-vanilla-fontlist);
-  font-size:clamp(1.35rem,2vw,1.8rem); text-align:center; text-transform:uppercase;
-}
-.MC_Launcher_ResourceGrid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 30px;
-  margin:0; padding:0; list-style:none;
-}
-.MC_Launcher_ResourceGrid li { min-width:0; }
-.MC_Launcher_ResourceGrid a {
-  display:grid; grid-template-columns:46px minmax(0,1fr) 16px; gap:12px;
-  min-height:62px; align-items:center; color:var(--mc-core-white); text-decoration:none;
-}
-.MC_Launcher_ResourceGrid a:hover .MC_Launcher_ResourceCopy strong { color:var(--mc-core-green-2); }
-.MC_Launcher_ResourceIcon {
-  display:grid; width:42px; height:42px; place-items:center;
-  color:var(--mc-core-grey-1);
-}
-.MC_Launcher_ResourceGrid li:nth-child(2) .MC_Launcher_ResourceIcon,
-.MC_Launcher_ResourceGrid li:nth-child(3) .MC_Launcher_ResourceIcon {
-  background:var(--mc-core-grey-5); color:var(--mc-core-green-2);
-}
-.MC_Launcher_ResourceCopy { display:grid; gap:4px; }
-.MC_Launcher_ResourceCopy strong { font-family:var(--mc-default--fontlist); font-size:.9rem; font-weight:700; }
-.MC_Launcher_ResourceCopy small { color:var(--mc-core-grey-3); font-size:.76rem; line-height:1.35; }
-.MC_Launcher_ResourceArrow { color:var(--mc-core-grey-3); }
-
-.MC_Launcher_Games {
-  position:relative; padding:38px 0 48px; overflow:hidden;
-  border-bottom:1px solid var(--mc-core-grey-5); background:var(--mc-core-grey-6);
-}
-.MC_Launcher_Games .MC_Launcher_SectionInner { position:relative; z-index:1; }
-.MC_Launcher_GameGrid {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px;
-  width:100%; max-width:100%; margin:0; padding:0; list-style:none;
-}
-.MC_Launcher_GameTile { min-width:0; }
-.MC_Launcher_GameTile .MC_listingF_container { height:100%; }
-.MC_Launcher_GameTile .MC_listingF_header { display:block; color:var(--mc-core-white); text-decoration:none; }
-.MC_Launcher_GameTile .MC_listingF_header picture { display:block; aspect-ratio:16/9; overflow:hidden; }
-.MC_Launcher_GameTile .MC_listingF_header img { width:100%; height:100%; object-fit:cover; }
-.MC_Launcher_GameTile .MC_listingF_header h3 {
-  margin:12px 12px 0; font-family:var(--mc-vanilla-fontlist); font-size:1.02rem;
-  line-height:1.15; text-transform:uppercase;
-}
-.MC_Launcher_GameTile .MC_listingF_body { padding:6px 12px 14px; }
-.MC_Launcher_GameTile .MC_listingF_body_content { display:grid; gap:10px; }
-.MC_Launcher_GamePrice { min-height:1.3em; margin:0; color:var(--mc-core-grey-2); font-size:.85rem; }
-.MC_Launcher_GameTile .MC_Button { width:100%; min-height:42px; }
-
-.MC_Launcher_Details { padding:26px 0 50px; background:var(--mc-core-off-black); }
-.MC_Launcher_Tabs {
-  display:flex; justify-content:center; gap:22px; margin:0 0 28px;
-  border-bottom:2px solid var(--mc-core-grey-5);
-}
-.MC_Launcher_Tabs button {
-  display:inline-flex; align-items:center; gap:8px; min-height:48px;
-  padding:0 12px 8px; border:0; border-bottom:4px solid transparent;
-  background:transparent; color:var(--mc-core-grey-2);
-  font-family:var(--mc-legends-fontlist); text-transform:uppercase; cursor:pointer;
-}
-.MC_Launcher_Tabs button.is-active { border-bottom-color:var(--mc-core-green-2); color:var(--mc-core-green-2); }
-.MC_Launcher_DetailPanel { display:grid; gap:32px; }
-.MC_Launcher_PlatformSection h2,.MC_Launcher_ScreenshotSection h2,
-.MC_Launcher_About h2,.MC_Launcher_ExtraResources h2 { text-align:left; }
-.MC_Launcher_PlatformGrid {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
-  background:var(--mc-core-rich-black); padding:12px;
-}
-.MC_Launcher_PlatformLink,.MC_Launcher_PlatformUnavailable {
-  display:flex; min-width:0; min-height:64px; align-items:center; gap:12px;
-  padding:10px 12px; border-bottom:2px solid var(--mc-core-grey-5);
-  color:var(--mc-core-white); text-decoration:none;
-}
-.MC_Launcher_PlatformLink:hover { background:var(--mc-core-grey-6); border-bottom-color:var(--mc-core-green-2); }
-.MC_Launcher_PlatformLink span,.MC_Launcher_PlatformUnavailable span { display:grid; gap:3px; min-width:0; }
-.MC_Launcher_PlatformLink strong,.MC_Launcher_PlatformUnavailable strong {
-  font-family:var(--mc-legends-fontlist); font-size:.78rem; text-transform:uppercase;
-}
-.MC_Launcher_PlatformLink small,.MC_Launcher_PlatformUnavailable small { color:var(--mc-core-grey-3); font-size:.72rem; }
-.MC_Launcher_PlatformLink>svg:last-child { margin-left:auto; color:var(--mc-core-green-2); }
-.MC_Launcher_PlatformUnavailable { color:var(--mc-core-grey-3); }
-.MC_Launcher_ScreenshotGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.MC_Launcher_ScreenshotGrid button {
-  display:block; min-width:0; padding:0; border:2px solid var(--mc-core-grey-5);
-  background:var(--mc-core-rich-black); cursor:pointer;
-}
-.MC_Launcher_ScreenshotGrid button:hover { border-color:var(--mc-core-green-2); }
-.MC_Launcher_ScreenshotGrid img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
-.MC_Launcher_About { max-width:1000px; }
-.MC_Launcher_About p { max-width:80ch; color:var(--mc-core-grey-2); }
-.MC_Launcher_ExtraResources>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.MC_Launcher_ExtraResources a {
-  display:flex; min-height:54px; align-items:center; gap:10px; padding:12px;
-  border:1px solid var(--mc-core-grey-5); background:var(--mc-core-grey-6);
-  color:var(--mc-core-white); text-decoration:none;
-}
-.MC_Launcher_ExtraResources a:hover { color:var(--mc-core-green-2); }
-.MC_Launcher_SupportPanel { display:grid; grid-template-columns:1.2fr .8fr; gap:36px; padding:24px; background:var(--mc-core-grey-6); }
-.MC_Launcher_SupportPanel h2,.MC_Launcher_SupportPanel h3 { margin-top:0; color:var(--mc-core-white); font-family:var(--mc-vanilla-fontlist); }
-.MC_Launcher_SupportPanel p { color:var(--mc-core-grey-2); }
-.MC_Launcher_SupportPanel>div:last-child { display:grid; align-content:start; gap:12px; }
-.MC_Launcher_SupportPanel>div:last-child a { color:var(--mc-core-green-2); }
-.MC_Launcher_Empty,.MC_Launcher_Loading { padding:18px; color:var(--mc-core-grey-2); }
-
 /* Homepage: Minecraft's media-led rhythm, editorial feature and video stage. */
 .MC_Home_Thumbnails { display:flex; gap:10px; }
 .MC_Home_Spotlight { padding:clamp(32px,5vw,64px) 0; background:var(--mc-core-off-black); }
@@ -2594,77 +2442,25 @@ body {
 }
 .MC_Home_VideoFeatured h3 { margin:14px 0 6px; color:var(--mc-core-white); font-family:var(--mc-vanilla-fontlist); }
 .MC_Home_VideoFeatured p { margin:0 0 12px; color:var(--mc-core-grey-2); font-size:.83rem; }
-.MC_Home_News .news-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.MC_Home_News .news-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
 .MC_Home_News .news-tile { min-height:0; }
 .MC_Home_News .news-tile img { aspect-ratio:16/9; }
 .MC_Home_News .section-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .MC_Home_News .section-heading .MC_Button { flex:0 0 auto; }
 
-/* Catalogue page uses the Minecraft profile portal layout and its real side nav. */
-.MC_Games_Page { width:100%; background:var(--mc-core-off-black); }
-.MC_Games_Layout { min-height:calc(100vh - var(--mc-globalHeaderHeight)); }
-.MC_Games_Sidebar { top:132px; min-height:calc(100vh - 132px); }
-.MC_Games_Profile { padding:0 18px 12px; }
-.MC_Games_ProfileMark {
-  display:grid; width:100px; height:100px; place-items:center;
-  margin:0 auto; color:var(--mc-core-green-2);
-}
-.MC_Games_ProfileMark img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
-.MC_Games_ProfileAction { width:calc(100% - 48px); margin:0 24px; text-align:center; justify-content:center; }
-.MC_Games_SidebarFooter { display:grid; gap:0; margin-top:auto; padding:0 24px; }
-.MC_Games_SidebarFooter a { padding:9px 0; border-bottom:1px solid var(--mc-core-grey-5); color:var(--mc-core-green-2); font-size:.8rem; text-decoration:none; }
-.MC_Games_SidebarFooter a:hover { color:var(--mc-core-white); }
-.MC_Games_Main { min-width:0; }
-.MC_Games_MainSection { min-width:0; padding:38px 36px 58px; }
-.MC_Games_Header {
-  display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
-  margin:0 0 28px; padding:0 0 20px; border-bottom:1px solid var(--mc-core-grey-5);
-}
-.MC_Games_Header h1 { margin:0 0 8px; color:var(--mc-core-white); font-family:var(--mc-vanilla-fontlist); text-transform:uppercase; }
-.MC_Games_Header p { margin:0; color:var(--mc-core-grey-2); }
-.MC_Games_Main .MC_Deadsmile_MainGrid { width:100%; max-width:none; margin:0; }
-.MC_Games_Main .MC_listingF_gameTile { max-width:390px; }
-.MC_Games_Pagination { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:30px; }
-.MC_Games_Pagination span { color:var(--mc-core-grey-2); }
-.MC_Games_Page .layout__mobile-navigation-bar { top:calc(var(--mc-globalHeaderHeight) + var(--premiere-banner-height,52px)); }
-@media(max-width:1024px) {
-  .MC_Launcher_Hero_Inner,.MC_Launcher_SectionInner,.MC_Home_SpotlightInner,.MC_Home_ForYouInner {
-    width:calc(100% - 48px);
-  }
-  .MC_Launcher_GameGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Launcher_ResourceGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Launcher_PlatformGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Games_MainSection { padding:30px 24px 48px; }
+@media(max-width:1200px) {
+  .MC_Home_SpotlightInner,.MC_Home_ForYouInner { width:calc(100% - 48px); }
+  .MC_Home_News .news-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:768.98px) {
-  .MC_Launcher_Hero_Inner { grid-template-columns:1fr; gap:24px; padding:30px 0; }
-  .MC_Launcher_Hero_Copy { max-width:none; }
-  .MC_Launcher_Hero_Screen { min-height:0; }
-  .MC_Launcher_Hero_Screen img { max-height:220px; }
-  .MC_Launcher_ResourceGrid { grid-template-columns:1fr; gap:12px; }
-  .MC_Launcher_GameGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Launcher_PlatformGrid { grid-template-columns:1fr; }
-  .MC_Launcher_ScreenshotGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Launcher_ExtraResources>div { grid-template-columns:1fr; }
-  .MC_Launcher_SupportPanel { grid-template-columns:1fr; }
-  .MC_Home_SpotlightInner { grid-template-columns:1fr; }
-  .MC_Home_ForYouInner { grid-template-columns:1fr; }
-  .MC_Home_VideoLayout { grid-template-columns:1fr; }
+  .MC_Home_SpotlightInner,.MC_Home_ForYouInner,.MC_Home_VideoLayout { grid-template-columns:1fr; }
   .MC_Home_VideoList { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .MC_Home_News .news-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .MC_Games_Layout { display:block; }
-  .MC_Games_Sidebar { top:0; min-height:100vh; }
-  .MC_Games_MainSection { padding:22px 16px 44px; }
-  .MC_Games_Header { align-items:flex-start; flex-direction:column; }
-  .MC_Games_Header>.MC_Button { width:100%; }
 }
 @media(max-width:520px) {
-  .MC_Launcher_GameGrid { grid-template-columns:1fr; }
-  .MC_Home_News .news-grid { grid-template-columns:1fr; }
   .MC_Home_ProfileNews>img { display:none; }
-  .MC_Home_VideoList { grid-template-columns:1fr; }
+  .MC_Home_VideoList,.MC_Home_News .news-grid { grid-template-columns:1fr; }
 }
-
 
 .MC_Deadsmile_Feature .MC_Hero_Thumbnails {
   position:absolute; right:clamp(24px,6vw,100px); bottom:20px; z-index:3;
@@ -2676,10 +2472,89 @@ body {
 }
 .MC_Deadsmile_Feature .MC_Hero_Thumbnails button.is-active { border-color:var(--mc-core-green-2); }
 .MC_Deadsmile_Feature .MC_Hero_Thumbnails img { display:block; width:100%; height:100%; object-fit:cover; }
-.MC_Launcher_StoreError { width:min(calc(100% - 48px),1200px); margin:20px auto 0; }
 @media(max-width:767.98px) {
   .MC_Deadsmile_Feature .MC_Hero_Thumbnails {
     right:16px; bottom:14px; gap:5px;
   }
   .MC_Deadsmile_Feature .MC_Hero_Thumbnails button { width:58px; height:34px; }
+}
+
+
+/* Balance the Minecraft footer columns without changing its source components. */
+.MC_globalFooterA .MC_globalFooterA_nav-container {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(28px,4vw,72px);
+  width:min(calc(100% - 64px),1320px);
+  max-width:1320px;
+  margin:0 auto;
+  padding:52px 24px 48px;
+}
+.MC_globalFooterA .MC_globalFooterA_brandinfo {
+  display:flex;
+  flex:initial;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+.MC_globalFooterA .MC_globalFooterA_logo-container {
+  display:flex;
+  width:100%;
+  justify-content:center;
+}
+.MC_globalFooterA .MC_globalFooterA_newsletter {
+  width:min(100%,440px);
+  margin:28px auto 0;
+  text-align:center;
+}
+.MC_globalFooterA .MC_globalFooterA_newsletter form { text-align:left; }
+.MC_globalFooterA .MC_globalFooterA_newsletter .newsletter-input { width:100%; }
+.MC_globalFooterA .MC_globalFooterA_newsletter .newsletter-input input { flex:1 1 auto; }
+.MC_globalFooterA .MC_globalFooterA_navlists {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(16px,2vw,32px);
+  flex:initial;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+.MC_globalFooterA .MC_globalFooterA_navlists-column { min-width:0; padding:0; }
+.MC_globalFooterA .MC_globalFooterA_navlists-block,
+.MC_globalFooterA .MC_globalFooterA_navlists-list { text-align:center; }
+
+@media(max-width:1024px) {
+  .MC_globalFooterA .MC_globalFooterA_nav-container {
+    grid-template-columns:minmax(0,1fr);
+    width:min(calc(100% - 48px),760px);
+    row-gap:36px;
+    padding:40px 16px;
+  }
+  .MC_globalFooterA .MC_globalFooterA_brandinfo,
+  .MC_globalFooterA .MC_globalFooterA_navlists {
+    width:100%;
+    max-width:none;
+    flex:none;
+  }
+  .MC_globalFooterA .MC_globalFooterA_navlists { margin-top:0; }
+}
+@media(max-width:767.98px) {
+  .MC_globalFooterA .MC_globalFooterA_nav-container {
+    width:calc(100% - 32px);
+    padding:32px 8px;
+    row-gap:28px;
+  }
+  .MC_globalFooterA .MC_globalFooterA_navlists {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .MC_globalFooterA .MC_globalFooterA_dsBottom {
+    justify-content:center;
+    text-align:center;
+    padding:18px 16px;
+  }
 }

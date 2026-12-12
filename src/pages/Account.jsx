@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { User, GearSix, GameController, ShieldCheck, Gift, Eye, PencilSimple, ArrowCounterClockwise, ArrowClockwise, CheckCircle, WarningCircle, LockKey, CaretRight, X, Desktop, DeviceMobile } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
-import { AutoLinkText } from "../components/ui/AutoLinkText";
 import { useAuth } from "../hooks/useAuth";
 import { api, friendlyErrorMessage } from "../services/api";
 import { Button } from "../components/ui/Button";
@@ -719,69 +718,32 @@ export function Account() {
   const isPersonalizedAccount = ["deadsmilegames", "luxjson"].includes(
     String(user.username || "").toLowerCase(),
   );
-  const createdAt = user.createdAt ? new Date(user.createdAt) : null;
-  const createdDate =
-    createdAt && !Number.isNaN(createdAt.getTime())
-      ? createdAt.toLocaleDateString(language, {
-          month: "short",
-          day: "2-digit",
-          year: "numeric",
-        })
-      : null;
-
   return (
-    <div className="account-page container">
-      
-
-      <h1>{t("Account")}</h1>
-
-      <header className="profile-page__hero">
-        <div className="account-page__avatar">
-          <div className="account-page__avatar-inner">
-            {avatar ? (
-              <img src={avatar} alt="" />
-            ) : (
-              user.username.slice(0, 1).toUpperCase()
-            )}
-          </div>
-
-          <label className="avatar-upload-dot" aria-label={t("Adjust photo")}>
-            <PencilSimple size={20} weight="bold" />
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              aria-label={t("Adjust photo")}
-              disabled={saving || deleting}
-              onChange={(event) => {
-                navigate("/account#profile", { replace: true });
-                onAvatarSelect(event);
-              }}
-            />
-          </label>
-        </div>
-
-        <div>
-          <h2>{user.username}</h2>
-
-          {user.bio && (
-            <p>
-              <AutoLinkText>{user.bio}</AutoLinkText>
-            </p>
-          )}
-
-          <div className="profile-page__facts">
-            {createdDate && (
-              <span>
-                {t("Created on")} {createdDate}
-              </span>
-            )}
-            {user.location && <span>{user.location}</span>}
-          </div>
-        </div>
-      </header>
-
+    <div className="account-page MC_Account_Page">
       <div className="account-page__layout layout__main-container">
         <nav className="layout__side-navigation side-navigation" aria-label={t("Account")}>
+          <div className="profile-tag MC_Account_ProfileTag">
+            <div className="account-page__avatar">
+              <div className="account-page__avatar-inner">
+                {avatar ? <img src={avatar} alt="" /> : user.username.slice(0, 1).toUpperCase()}
+              </div>
+              <label className="avatar-upload-dot" aria-label={t("Adjust photo")}>
+                <PencilSimple size={20} weight="bold" />
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-label={t("Adjust photo")}
+                  disabled={saving || deleting}
+                  onChange={(event) => {
+                    navigate("/account#profile", { replace: true });
+                    onAvatarSelect(event);
+                  }}
+                />
+              </label>
+            </div>
+            <strong className="profile-tag__gamertag">{user.username}</strong>
+            {user.email && <span className="profile-tag__email">{user.email}</span>}
+          </div>
           {TABS.map((tab) => {
             const Icon = tab.icon;
 
@@ -809,6 +771,7 @@ export function Account() {
         </nav>
 
         <div className="account-page__content layout__main layout__main-section">
+          <h1 className="MC_Heading_1">{t("Account")}</h1>
           <div id="account-tab-content" className="support-faq-panel support-card">
             {activeTab === "profile" && (
               <section className="account-block" aria-labelledby="account-profile-title">
