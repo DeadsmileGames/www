@@ -225,7 +225,7 @@ export function FeaturedHero({
         }}
       >
         {status === "loading" && (
-          <div className="support-card support-contact-panel MC_featureCopy">
+          <div className="MC_featureCopy">
             <Skeleton style={{ height: 60, width: "65%", marginBottom: 24 }} />
             <SkeletonLines count={2} />
             <div className="studio-actions MC_featureActions MC_featureCarouselControls" style={{ marginTop: 24 }}>
@@ -235,7 +235,7 @@ export function FeaturedHero({
           </div>
         )}
         {status === "error" && (
-          <div className="support-card support-contact-panel MC_featureCopy" role="alert">
+          <div className="MC_featureCopy" role="alert">
             <p>{t(error)}</p>
             <button className="MC_Button MC_Button_Secondary btn btn--secondary" onClick={onRetry}>
               {t("Try again")}
@@ -249,52 +249,35 @@ export function FeaturedHero({
             alt="Deadsmile Games"
           />
         )}
-        <div
-          style={{
-            display: "flex",
-            gap: 24,
-            transform: `translateX(calc(-${selectedIndex} * (100% + 24px)))`,
-            transition: reducedMotion ? "none" : "transform 350ms ease",
-          }}
-        >
-          {slides.map((item, slide) => (
-            <article
-              key={item.id}
-              className="support-card support-contact-panel MC_featureCopy"
-              aria-hidden={slide !== selectedIndex}
-              inert={slide !== selectedIndex ? "" : undefined}
-              style={{
-                flex: "0 0 100%",
-                minWidth: 0,
-                opacity: slide === selectedIndex ? 1 : 0.5,
-              }}
-            >
-              <h1 className="rs-hero__title MC_Heading_1">{item.title}</h1>
-              <p className="game-hero__description MC_Paragraph"><AutoLinkText>{item.shortDescription}</AutoLinkText></p>
-              <div className="studio-actions MC_featureActions">
-                <Link
-                  className="MC_Button MC_Button_Primary MC_Style_Green_5 btn btn--primary"
-                  to={`/games/${encodeURIComponent(item.slug)}`}
+        {game && (
+          <article key={game.id || game.slug} className="MC_featureCopy">
+            <h1 className="rs-hero__title MC_Heading_1">{game.title}</h1>
+            <p className="game-hero__description MC_Paragraph">
+              <AutoLinkText>{game.shortDescription}</AutoLinkText>
+            </p>
+            <div className="studio-actions MC_featureActions">
+              <Link
+                className="MC_Button MC_Button_Primary MC_Style_Green_5 btn btn--primary"
+                to={"/games/" + encodeURIComponent(game.slug || game.id)}
+              >
+                <Info size={20} aria-hidden="true" />
+                {t("Learn more")}
+              </Link>
+              {(safeHttpsUrl(game.trailerUrl) || isAverna(game)) && (
+                <button
+                  className="MC_Button MC_Button_Secondary btn btn--secondary"
+                  type="button"
+                  onClick={() => onTrailer(game)}
                 >
-                  <Info size={20} />
-                  {t("Learn more")}
-                </Link>
-                {(safeHttpsUrl(item.trailerUrl) || isAverna(item)) && (
-                  <button
-                    className="btn btn--secondary"
-                    type="button"
-                    onClick={() => onTrailer(item)}
-                  >
-                    <Play size={20} />
-                    {t("View trailer")}
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+                  <Play size={20} aria-hidden="true" />
+                  {t("View trailer")}
+                </button>
+              )}
+            </div>
+          </article>
+        )}
         {slides.length > 0 && (
-          <div className="studio-actions MC_featureActions" style={{ marginTop: 24 }}>
+          <div className="MC_featureCarouselControls">
             <button
               className="btn btn--secondary"
               type="button"

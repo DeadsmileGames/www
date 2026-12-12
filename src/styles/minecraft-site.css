@@ -305,12 +305,20 @@ button, input, select, textarea { font-family: inherit; }
   overflow: hidden;
   background: var(--mc-core-rich-black);
 }
+.MC_Deadsmile_Feature .MC_Hero_FullBleedA__bg_picture {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  max-height: min(72vw, 780px);
+  aspect-ratio: 8 / 3;
+  overflow: hidden;
+}
 .MC_Deadsmile_Feature .MC_Hero_FullBleedA__bg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   min-height: 480px;
-  max-height: min(72vw, 780px);
+  max-height: 780px;
   object-fit: cover;
   object-position: center;
 }
@@ -359,9 +367,16 @@ button, input, select, textarea { font-family: inherit; }
 .MC_Deadsmile_Feature .MC_featureCarouselControls button:hover { border-color: var(--mc-core-green-2); }
 .MC_Deadsmile_Feature .MC_Deadsmile_FeatureScrim { display: none; }
 @media (max-width: 767.98px) {
-  .MC_Deadsmile_Feature .MC_Hero_FullBleedA__bg {
-    min-height: 570px;
+  .MC_Deadsmile_Feature .MC_Hero_FullBleedA__bg_picture {
     height: 82svh;
+    min-height: 570px;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .MC_Deadsmile_Feature .MC_Hero_FullBleedA__bg {
+    min-height: 0;
+    height: 100%;
+    max-height: none;
     object-position: 58% center;
   }
   .MC_Deadsmile_Feature .MC_Hero_FullBleedA_Content {
@@ -1057,21 +1072,22 @@ body {
   background: var(--mc-core-rich-black, #000);
 }
 .MC_appPage .studio-news {
-  background: var(--mc-core-off-white, #ede5e2);
-  color: var(--mc-core-rich-black, #171615);
+  background: var(--mc-core-off-black, #171615);
+  color: var(--mc-core-white);
 }
 .MC_appPage .studio-news h2,
 .MC_appPage .studio-news h3,
 .MC_appPage .studio-news .section-heading h2 {
-  color: var(--mc-core-rich-black, #171615);
+  color: var(--mc-core-white);
 }
 .MC_appPage .studio-news .section-heading p,
 .MC_appPage .studio-news .news-tile p {
-  color: var(--mc-core-grey-6, #262423);
+  color: var(--mc-core-grey-2);
 }
 .MC_appPage .studio-news .news-tile {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #c8c2bf;
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-white);
+  box-shadow: inset 0 0 0 1px var(--mc-core-grey-5);
 }
 .MC_appPage .full-page-about.studio-about {
   min-height: 0;

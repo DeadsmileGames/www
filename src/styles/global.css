@@ -4119,7 +4119,8 @@ input[type="file"]::file-selector-button {
   inset: 0 0 auto;
   z-index: 1000;
 }
-.premiere-shell--with-banner .site-header {
+.premiere-shell--with-banner .site-header,
+.premiere-shell--with-banner .MC_globalHeaderA {
   top: var(--premiere-banner-height, 52px);
 }
 .premiere-shell--with-banner .site-header__inner {
@@ -4130,8 +4131,9 @@ input[type="file"]::file-selector-button {
     padding-top: var(--premiere-banner-height, 56px);
   }
   .premiere-shell--with-banner .site-header,
-  .premiere-shell--with-banner .site-header__inner {
-    top: calc(var(--premiere-banner-height, 56px) - 1px);
+  .premiere-shell--with-banner .site-header__inner,
+  .premiere-shell--with-banner .MC_globalHeaderA {
+    top: var(--premiere-banner-height, 56px);
   }
 }
 

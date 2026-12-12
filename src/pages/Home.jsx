@@ -1,5 +1,6 @@
 import { useLanguage } from "../context/LanguageContext";
 import { FeaturedHero, isAverna, AVERNA_VIDEO_ID } from "../components/games/FeaturedHero";
+import { GameGrid } from "../components/games/GameGrid";
 import { Skeleton, SkeletonVideos, SkeletonNews } from "../components/ui/Skeleton";
 import { Link, useNavigate } from "react-router-dom";
 import { useGames } from "../hooks/useGames";
@@ -78,9 +79,27 @@ export function Home() {
         onRetry={catalog.retry}
         onTrailer={openHeroTrailer}
       />
+      <section className="studio-section MC_homeSecondary">
+        <div className="container">
+          <header className="section-heading">
+            <h2>{t("games.title")}</h2>
+            <p>{t("games.intro")}</p>
+            <Link
+              to="/games"
+              className="MC_Button MC_Button_Primary MC_Style_Green_5 btn btn--primary"
+            >
+              {t("common.viewAll")}
+              <ArrowRight size={18} weight="bold" aria-hidden="true" />
+            </Link>
+          </header>
+          {catalog.status === "success" && games.length > 0 && (
+            <GameGrid games={games.slice(0, 4)} variant="card" />
+          )}
+        </div>
+      </section>
       <section id="videos" className="studio-section studio-videos MC_homeSecondary">
         <div className="container">
-          <header className="section-heading MC_pageContainer">
+          <header className="section-heading">
             <h2>{t("From the games")}</h2>
             <p>{t("Trailers, gameplay and a look behind the scenes.")}</p>
           </header>
@@ -91,7 +110,7 @@ export function Home() {
           >
             {videos.data?.length > 0 && (
               <div className="video-grid">
-                {videos.data.map((video) => (
+                {videos.data.slice(0, 3).map((video) => (
                   <button
                     className="video-tile"
                     key={video.id}
@@ -121,8 +140,7 @@ export function Home() {
           <header className="section-heading">
             <h2>{t("Latest from the studio")}</h2>
             <Link
-              className="btn btn--primary"
-              style={{ marginTop: "1rem" }}
+              className="MC_Button MC_Button_Secondary btn btn--secondary"
               to="/newswire"
             >
               {t("All news")}
@@ -148,10 +166,6 @@ export function Home() {
                       <Link to={`/newswire/${item.slug}`}>{item.title}</Link>
                     </h3>
                     <p><AutoLinkText>{item.excerpt}</AutoLinkText></p>
-                    <Link to={`/newswire/${item.slug}`} className="btn btn--primary">
-                      {t("Read story")}
-                      <ArrowRight size={18} weight="bold" aria-hidden="true" />
-                    </Link>
                   </article>
                 ))}
               </div>
