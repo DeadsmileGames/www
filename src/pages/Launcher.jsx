@@ -1,3 +1,4 @@
+import { WindowsLogo, AndroidLogo } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { AutoLinkText } from "../components/ui/AutoLinkText";
 import { useState } from "react";
@@ -12,12 +13,10 @@ import { detectRuntimePlatform } from "../utils/launcherPlatform";
 
 const STORE_URL = "https://apps.microsoft.com/detail/9p6p8284v337?hl=pt-BR&gl=BR";
 const ANDROID_RELEASES_URL = "https://github.com/DeadsmileGames/mobile-app/releases/latest";
-const AVERNA_SCREENSHOTS = [1, 2, 3, 4, 5, 6].map(
-  (index) => `/assets/games/screenshots/abbys-restless-heart/${index}.png`,
-);
+const FALLBACK_LAUNCHER_SCREENSHOT = "/assets/placeholders/game-hero.svg";
 
 export function Launcher() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const resource = useContent("/launcher");
   const store = resource.status === "success" ? resource.data : null;
   const [selected, setSelected] = useState(null);
@@ -25,8 +24,8 @@ export function Launcher() {
     .map((item) => ({ ...item, url: safeImageUrl(item.url) }))
     .filter((item) => item.url);
   const images = screenshots.map((item) => item.url);
+  const heroImages = images.length ? images : [FALLBACK_LAUNCHER_SCREENSHOT];
   const icon = safeImageUrl(productIcon(store));
-  const badgeLocale = { "pt-BR": "pt-br", en: "en-us", es: "es-es" }[language] || "en-us";
   const runtimePlatform = detectRuntimePlatform({
     userAgent: typeof navigator === "undefined" ? "" : navigator.userAgent,
     platform: typeof navigator === "undefined" ? "" : navigator.platform,
@@ -40,27 +39,29 @@ export function Launcher() {
       <ProductHero
         title="Deadsmile Games Launcher"
         icon={icon}
-        images={AVERNA_SCREENSHOTS}
+        images={heroImages}
+        textOnLeft
+        description={t("Keep your Deadsmile games, updates and supported launches together in one place.")}
         enabled={resource.status === "success"}
       >
         {runtimePlatform === "windows" && (
-          <a href={STORE_URL} target="_self" aria-label={t("Get it from Microsoft Store")}>
-            <img
-              className="launcher-page__badge"
-              src={`https://get.microsoft.com/images/${badgeLocale}%20dark.svg`}
-              width="200"
-              alt={t("Get it from Microsoft Store")}
-            />
+          <a
+            className="MC_Button MC_Button_Primary MC_Style_Green_5"
+            href={STORE_URL}
+            target="_self"
+            aria-label={t("Get it from Microsoft Store")}
+          >
+            {t("Download for Windows")} <WindowsLogo size={19} weight="fill" />
           </a>
         )}
         {runtimePlatform === "android" && (
           <a
-            className="btn btn--primary launcher-page__android-download"
+            className="MC_Button MC_Button_Primary MC_Style_Green_5"
             href={ANDROID_RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t("Download for Android")}
+            {t("Download for Android")} <AndroidLogo size={19} weight="fill" />
           </a>
         )}
         {runtimePlatform === "macos" && (

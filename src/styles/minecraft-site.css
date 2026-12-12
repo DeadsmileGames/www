@@ -2483,7 +2483,7 @@ body {
 /* Balance the Minecraft footer columns without changing its source components. */
 .MC_globalFooterA .MC_globalFooterA_nav-container {
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,42fr) minmax(0,58fr);
   align-items:start;
   column-gap:clamp(28px,4vw,72px);
   width:min(calc(100% - 64px),1320px);

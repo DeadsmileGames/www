@@ -11,7 +11,15 @@ export function productIcon(store) {
   );
 }
 
-export function ProductHero({ title, icon, images = [], enabled = true, children }) {
+export function ProductHero({
+  title,
+  icon,
+  images = [],
+  enabled = true,
+  children,
+  textOnLeft = false,
+  description,
+}) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [iconFailed, setIconFailed] = useState(false);
@@ -47,9 +55,24 @@ export function ProductHero({ title, icon, images = [], enabled = true, children
     return () => window.clearInterval(timer);
   }, [imageKey, images.length, enabled, paused, reduced, visible]);
 
+  const titleNode = <h1 className="MC_productHeroB_productTitle">{title}</h1>;
+  const productMark = icon && !iconFailed ? (
+    <img
+      src={icon}
+      alt=""
+      className="MC_productHeroB_dsProductIcon"
+      width="120"
+      height="120"
+      onError={() => setIconFailed(true)}
+    />
+  ) : null;
+
   return (
     <header className="MC_productHeroB MC_Deadsmile_Product">
-      <section className="MC_productHeroB_cardContainer">
+      <section
+        className="MC_productHeroB_cardContainer"
+        style={textOnLeft ? { order: 2 } : undefined}
+      >
         <div className="MC_productHeroB_cardContainer_posterImageContainer">
           {images.map((url, position) => (
             <div
@@ -60,17 +83,8 @@ export function ProductHero({ title, icon, images = [], enabled = true, children
             </div>
           ))}
         </div>
-        <h1 className="MC_productHeroB_productTitle">{title}</h1>
-        {icon && !iconFailed && (
-          <img
-            src={icon}
-            alt=""
-            className="MC_productHeroB_dsProductIcon"
-            width="120"
-            height="120"
-            onError={() => setIconFailed(true)}
-          />
-        )}
+        {!textOnLeft && titleNode}
+        {!textOnLeft && productMark}
         {images.length > 1 && !reduced && (
           <button
             type="button"
@@ -83,8 +97,14 @@ export function ProductHero({ title, icon, images = [], enabled = true, children
           </button>
         )}
       </section>
-      <div className="MC_productHeroB_formContainer">
+      <div
+        className="MC_productHeroB_formContainer"
+        style={textOnLeft ? { order: 1 } : undefined}
+      >
         <div className="MC_productHeroB_skuContainer">
+          {textOnLeft && titleNode}
+          {textOnLeft && description && <p>{description}</p>}
+          {textOnLeft && productMark}
           {children}
         </div>
       </div>
