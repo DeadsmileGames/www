@@ -19,7 +19,7 @@ export function Games() {
   });
 
   return (
-    <div className="games-page MC_appPage">
+    <div className="games-page MC_appPage all-games-landing">
       
       <Reveal>
         <header className="games-page__head MC_pageContainer">

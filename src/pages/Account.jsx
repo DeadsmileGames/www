@@ -808,7 +808,7 @@ export function Account() {
           </button>
         </nav>
 
-        <div className="account-page__content layout__main">
+        <div className="account-page__content layout__main layout__main-section">
           <div id="account-tab-content" className="support-faq-panel support-card">
             {activeTab === "profile" && (
               <section className="account-block" aria-labelledby="account-profile-title">

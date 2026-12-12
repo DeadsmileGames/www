@@ -1712,3 +1712,309 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Additional route-level conversion: legacy page shells become Minecraft surfaces. */
+.MC_appPage .studio-page {
+  width: 100%;
+  max-width: var(--ds-wide-max);
+  margin: 0 auto;
+  padding: 0 0 64px;
+  color: var(--mc-core-grey-1);
+}
+.MC_appPage .studio-page__hero {
+  min-height: min(62vh, 680px);
+  display: flex;
+  align-items: center;
+  padding: clamp(48px, 7vw, 104px) 0;
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  background-image: none;
+}
+.MC_appPage .studio-page__hero > .container {
+  width: min(calc(100% - var(--ds-page-gutter) * 2), var(--ds-page-max));
+}
+.MC_appPage .studio-page__title img {
+  display: block;
+  width: min(100%, 520px);
+  max-height: 180px;
+  object-fit: contain;
+  object-position: left center;
+  image-rendering: pixelated;
+}
+.MC_appPage .studio-page__hero p {
+  max-width: 66ch;
+  margin: 24px 0 0;
+  color: var(--mc-core-grey-1);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+.MC_appPage .studio-page__story,
+.MC_appPage .studio-page__grid,
+.MC_appPage .studio-page__closing {
+  width: min(calc(100% - var(--ds-page-gutter) * 2), var(--ds-page-max));
+  margin: 0 auto;
+}
+.MC_appPage .studio-page__story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  padding: var(--ds-section-space) 0;
+}
+.MC_appPage .studio-page__story p {
+  margin: 0;
+  color: var(--mc-core-grey-2);
+  font-size: 1.05rem;
+}
+.MC_appPage .studio-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: var(--ds-section-space);
+}
+.MC_appPage .studio-page__grid article {
+  min-height: 220px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 0;
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 0 0 0 1px var(--mc-core-grey-5);
+}
+.MC_appPage .studio-page__grid article h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+.MC_appPage .studio-page__closing {
+  padding: clamp(28px, 4vw, 56px);
+  border: 0;
+  border-radius: 0;
+  background: var(--mc-core-green-4);
+  color: var(--mc-core-rich-black);
+}
+.MC_appPage .studio-page__closing h2,
+.MC_appPage .studio-page__closing p {
+  color: var(--mc-core-rich-black);
+}
+.MC_appPage .studio-page__closing p {
+  max-width: 64ch;
+}
+
+/* Support and FAQ panels use Minecraft accordion surfaces and column rhythm. */
+.MC_appPage .support-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 0 auto 28px;
+}
+.MC_appPage .support-quick-grid > *,
+.MC_appPage .support-contact-panel,
+.MC_appPage .support-faq-panel,
+.MC_appPage .support-card {
+  border: 0;
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 0 0 0 1px var(--mc-core-grey-5);
+}
+.MC_appPage .support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+.MC_appPage .support-contact-panel,
+.MC_appPage .support-faq-panel {
+  padding: clamp(18px, 2.5vw, 32px);
+}
+.MC_appPage .support-section-title {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--mc-core-grey-5);
+}
+.MC_appPage .support-faq-panel details,
+.MC_appPage .support-faq-panel .faq-item {
+  border-bottom: 1px solid var(--mc-core-grey-4);
+  border-radius: 0;
+  background: transparent;
+}
+.MC_appPage .support-faq-panel summary,
+.MC_appPage .support-faq-panel .faq-question {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  color: var(--mc-core-white);
+  font-family: var(--mc-legends-fontlist);
+  font-size: .9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.MC_appPage .support-faq-panel details > :not(summary),
+.MC_appPage .support-faq-panel .faq-answer {
+  padding: 0 4px 18px;
+  color: var(--mc-core-grey-2);
+}
+
+/* Login, registration, and account recovery share one centered Minecraft panel. */
+.MC_appPage .auth-page {
+  display: flex;
+  min-height: calc(100svh - var(--mc-globalHeaderHeight));
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 80px) 16px;
+  background: var(--mc-core-off-black);
+}
+.MC_appPage .auth-page__card {
+  width: min(100%, 560px);
+  padding: clamp(24px, 4vw, 40px);
+  border: 2px solid var(--mc-core-rich-black);
+  border-top: 4px solid var(--mc-core-green-4);
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 2px 2px rgba(255,255,255,.12), 0 10px 32px #0008;
+}
+.MC_appPage .auth-page__card h1,
+.MC_appPage .auth-page__card h2 {
+  font-family: var(--mc-vanilla-fontlist);
+  text-transform: uppercase;
+}
+.MC_appPage .auth-page__card form {
+  display: grid;
+  gap: 18px;
+}
+.MC_appPage .auth-page__card button[type="submit"],
+.MC_appPage .support-contact-panel button[type="submit"],
+.MC_globalFooterA button[type="submit"] {
+  display: inline-flex;
+  min-width: 90px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: .75rem .8125rem 1rem;
+  border: 2px solid var(--mc-core-rich-black);
+  border-radius: 0;
+  box-shadow: inset 0 -6px 0 var(--mc-vanilla-green-6);
+  background: var(--mc-vanilla-green-5);
+  color: var(--mc-core-white);
+  font-family: var(--mc-default--fontlist);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+/* Search, wishlist, and information pages: stable Minecraft content width. */
+.MC_appPage .search-page,
+.MC_appPage .wishlist-page,
+.MC_appPage .privacy-page,
+.MC_appPage .terms-page,
+.MC_appPage .cookies-page,
+.MC_appPage .accessibility-page,
+.MC_appPage .newsletter-action,
+.MC_appPage .not-found,
+.MC_appPage .game-latest-page {
+  width: min(calc(100% - var(--ds-page-gutter) * 2), var(--ds-page-max));
+  max-width: var(--ds-page-max);
+  margin: 0 auto;
+  padding-top: 44px;
+  padding-bottom: 72px;
+}
+.MC_appPage .search-page__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.MC_appPage .search-page__input {
+  min-width: 0;
+}
+.MC_appPage .search-page__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.MC_appPage .search-overlay__inner,
+.MC_appPage .search-overlay__bar {
+  border-radius: 0;
+}
+.MC_appPage .news-detail {
+  width: min(calc(100% - var(--ds-page-gutter) * 2), 1000px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+.MC_appPage .news-detail__header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage .news-detail__image,
+.MC_appPage .news-detail__image img {
+  width: 100%;
+  border-radius: 0;
+}
+.MC_appPage .news-detail__content {
+  max-width: 78ch;
+  margin: 32px auto 0;
+}
+.MC_appPage .news-detail__body {
+  color: var(--mc-core-grey-1);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.MC_appPage .news-detail__body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reset old toast card chrome; notification itself owns the Minecraft frame. */
+.toast-stack .toast {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.toast-stack .notification__message button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mc-core-white);
+}
+
+/* Responsive proportions for wide content, two-column pages, and mobile cards. */
+@media (max-width: 900px) {
+  .MC_appPage .support-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .MC_appPage .studio-page__story,
+  .MC_appPage .studio-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767.98px) {
+  .MC_appPage .studio-page__hero {
+    min-height: 0;
+    padding: 48px 0;
+  }
+  .MC_appPage .studio-page__hero p {
+    font-size: 1rem;
+  }
+  .MC_appPage .studio-page__story,
+  .MC_appPage .studio-page__grid {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  .MC_appPage .support-contact-panel,
+  .MC_appPage .support-faq-panel {
+    padding: 18px;
+  }
+  .MC_appPage .news-detail {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+}
