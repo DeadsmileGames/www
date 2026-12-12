@@ -315,6 +315,25 @@ export function FeaturedHero({
             )}
           </div>
         )}
+
+        {slides.length > 1 && (
+          <div className="MC_Hero_Thumbnails" role="group" aria-label={t("Choose a featured game")}>
+            {slides.slice(0, 4).map((item, position) => {
+              const image = safeImageUrl(item.coverImage || item.cover_image) ||
+                safeImageUrl(item.heroImage || item.hero_image) ||
+                "/assets/placeholders/game-cover.svg";
+              return (
+                <button key={item.id || item.slug} type="button"
+                  className={position === selectedIndex ? "is-active" : ""}
+                  aria-label={t("Show featured game {0}", { 0: position + 1 })}
+                  aria-pressed={position === selectedIndex}
+                  onClick={() => setIndex(position)}>
+                  <img src={image} alt="" loading="lazy" />
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
