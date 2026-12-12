@@ -253,122 +253,48 @@
 }
 /* Webfont: NotoSans-Regular */
 @font-face {
-    font-family: 'Noto Sans';
-    src: url('clientlib-site/resources/fonts/NotoSans-Regular.eot'); /* IE9 Compat Modes */
-    src: local('Noto Sans'), local('NotoSans'), /* locally installed */
-            url('clientlib-site/resources/fonts/NotoSans-Regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-            url('clientlib-site/resources/fonts/NotoSans-Regular.woff2') format('woff2'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/NotoSans-Regular.woff') format('woff'), /* IE9-IE11 */
-            url('clientlib-site/resources/fonts/NotoSans-Regular.ttf') format('truetype'), /* Safari, Android, iOS */
-            url('clientlib-site/resources/fonts/NotoSans-Regular.svg#NotoSans-Regular') format('svg'); /* Legacy iOS */
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
+  font-family: "Noto Sans";
+  src: url("/minecraft-reference/clientlib-site/resources/fonts/NotoSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  text-rendering: optimizeLegibility;
 }
 
 /* Minecraft-Fivev2.css */
 @font-face {
-    font-family: 'Minecraft-Fivev2';
-    src: url('clientlib-site/resources/fonts');
-    src: url('clientlib-site/resources/fonts/Minecraft-Fivev2.woff2') format('woff2'),
-            url('clientlib-site/resources/fonts/Minecraft-Fivev2.woff') format('woff'),
-            url('clientlib-site/resources/fonts/Minecraft-Fivev2.ttf')  format('truetype');
+  font-family: "MinecraftTenv2";
+  src: url("/minecraft-reference/clientlib-site/resources/fonts/Minecraft-Tenv2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  text-rendering: optimizeLegibility;
 }
 
 /* Webfont: MinecraftFive-Bold */
 @font-face {
-    font-family: 'MinecraftFive';
-    src: url('clientlib-site/resources/fonts/MinecraftFive-Bold.eot'); /* IE9 Compat Modes */
-    src: url('clientlib-site/resources/fonts/MinecraftFive-Bold.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-            url('clientlib-site/resources/fonts/MinecraftFive-Bold.woff') format('woff'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/MinecraftFive-Bold.ttf') format('truetype'), /* Safari, Android, iOS */
-            url('clientlib-site/resources/fonts/MinecraftFive-Bold.svg#MinecraftFive-Bold') format('svg'); /* Legacy iOS */
-    font-style: normal;
-    font-weight: bold;
-    text-rendering: optimizeLegibility;
+  font-family: "MinecraftSeven-v2";
+  src: url("/minecraft-reference/clientlib-site/resources/fonts/Minecraft-Seven_v2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  text-rendering: optimizeLegibility;
 }
 
 /* Webfont: MinecraftFive-Regular */
-@font-face {
-    font-family: 'MinecraftFive';
-    src: url('clientlib-site/resources/fonts/MinecraftFive-Regular.eot'); /* IE9 Compat Modes */
-    src: url('clientlib-site/resources/fonts/MinecraftFive-Regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-            url('clientlib-site/resources/fonts/MinecraftFive-Regular.woff') format('woff'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/MinecraftFive-Regular.ttf') format('truetype'), /* Safari, Android, iOS */
-            url('clientlib-site/resources/fonts/MinecraftFive-Regular.svg#MinecraftFive-Regular') format('svg'); /* Legacy iOS */
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
 
-/* Webfont: MinecraftSeven */@font-face {
-    font-family: 'MinecraftSeven';
-    src: url('clientlib-site/resources/fonts/MinecraftSeven.eot'); /* IE9 Compat Modes */
-    src: url('clientlib-site/resources/fonts/MinecraftSeven.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-            url('clientlib-site/resources/fonts/MinecraftSeven.woff') format('woff'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/MinecraftSeven.ttf') format('truetype'), /* Safari, Android, iOS */
-            url('clientlib-site/resources/fonts/MinecraftSeven.svg#MinecraftSeven') format('svg'); /* Legacy iOS */
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
+
+/* Webfont: MinecraftSeven */
 
 /* Webfont: Minecraft Seven V2 */
-@font-face {
-    font-family: 'MinecraftSeven-v2';
-    src: url('clientlib-site/resources/fonts/Minecraft-Seven_v2.eot');
-    src: url('clientlib-site/resources/fonts/Minecraft-Seven_v2.woff2') format('woff2'),
-            url('clientlib-site/resources/fonts/Minecraft-Seven_v2.woff') format('woff'),
-            url('clientlib-site/resources/fonts/Minecraft-Seven_v2.ttf') format('truetype');
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
+
 
 /* Webfont: MinecraftTen */
-@font-face {
-    font-family: 'MinecraftTen';
-    src: url('clientlib-site/resources/fonts/MinecraftTen.eot'); /* IE9 Compat Modes */
-    src: url('clientlib-site/resources/fonts/MinecraftTen.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-            url('clientlib-site/resources/fonts/MinecraftTen.woff') format('woff'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/MinecraftTen.ttf') format('truetype'), /* Safari, Android, iOS */
-            url('clientlib-site/resources/fonts/MinecraftTen.svg#MinecraftTen') format('svg'); /* Legacy iOS */
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
 
-@font-face {
-    font-family: 'MinecraftTenv2';
-    src: url('clientlib-site/resources/fonts/Minecraft-Tenv2.eot');
-    src: url('clientlib-site/resources/fonts/Minecraft-Tenv2.woff2') format('woff2'),
-            url('clientlib-site/resources/fonts/Minecraft-Tenv2.woff') format('woff'), /* Modern Browsers */
-            url('clientlib-site/resources/fonts/Minecraft-Tenv2.ttf') format('truetype'); /* Safari, Android, iOS */
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
+
+
 
 /* Webfont: MinecraftSixteen */
-@font-face {
-    font-family: 'MinecraftSixteen';
-    src: url('clientlib-site/resources/fonts/MinecraftSixteen.eot');
-    src: url('clientlib-site/resources/fonts/MinecraftSixteen.woff2') format('woff2'),
-            url('clientlib-site/resources/fonts/MinecraftSixteen.woff') format('woff'),
-            url('clientlib-site/resources/fonts/MinecraftSixteen.ttf') format('truetype');
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
+
 
 /* Webfont: Gellix */
-@font-face {
-    font-family: 'Gellix';
-    src: url('clientlib-site/resources/fonts/Gellix-Regular.eot');
-    src: url('clientlib-site/resources/fonts/Gellix-Regular.woff2') format('woff2'),
-            url('clientlib-site/resources/fonts/Gellix-Regular.woff') format('woff'),
-            url('clientlib-site/resources/fonts/Gellix-Regular.ttf') format('truetype');
-    font-style: normal;
-    font-weight: normal;
-    text-rendering: optimizeLegibility;
-}
