@@ -141,6 +141,13 @@ export function Launcher() {
         </a>
       );
     }
+    if (runtimePlatform === "macos" || runtimePlatform === "linux") {
+      return (
+        <span className="launcher-page__unavailable" role="status">
+          {runtimePlatform === "macos" ? t("Not available on macOS yet") : t("Not available on Linux yet")}
+        </span>
+      );
+    }
     return (
       <div className="MC_Launcher_DownloadOptions">
         <a className="MC_Button MC_Button_Primary MC_Style_Green_5" href={STORE_URL}>
