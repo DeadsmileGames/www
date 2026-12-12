@@ -10,9 +10,9 @@ test("authenticated account menu shows the account icon when no usable avatar ex
 
   assert.match(
     source,
-    /\{avatar \? \([\s\S]*?className="account-avatar"[\s\S]*?\) : \(\s*<UserCircle size=\{24\} weight="bold" aria-hidden="true" \/>[\s\S]*?\)\}/,
+    /\{avatar \? \([\s\S]*?className="account-avatar"[\s\S]*?\) : \(\s*<UserCircle size=\{21\} aria-hidden="true" \/>[\s\S]*?\)\}/,
   );
-  assert.match(source, /<CaretDown weight="bold" size=\{13\} \/>/);
+  assert.match(source, /<CaretDown size=\{12\} aria-hidden="true" \/>/);
 });
 
 test("video and trailer consent uses the soundtrack player design with a YouTube icon", async () => {
