@@ -23,7 +23,7 @@ export function GameCard({ game, cover }) {
         <div className="MC_listingF_body">
           <div className="MC_listingF_body_content">
             <Link to={`/games/${game.slug}`} className="MC_listingF_header">
-              <h2 className="MC_Heading_3">{game.title}</h2>
+              <h2 className="MC_Heading_4">{game.title}</h2>
             </Link>
             {game.genres?.length > 0 && (
               <p className="MC_listingF_description">{game.genres.join(" · ")}</p>

@@ -50,7 +50,7 @@ export function GameCoverPanel({ game, cover, children }) {
               }}
             />
           </picture>
-          <h2 className="MC_Heading_3">{game.title}</h2>
+          <h2 className="MC_Heading_4">{game.title}</h2>
         </Link>
         <div className="MC_listingF_body">
           <div className="MC_listingF_body_content">
