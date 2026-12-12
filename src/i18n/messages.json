@@ -1179,7 +1179,17 @@
     "View all videos": "Ver todos os vídeos",
     "Show featured game {0}": "Mostrar jogo em destaque {0}",
     "Choose a featured game": "Escolher jogo em destaque",
-    "Show screenshot {0}": "Mostrar captura de tela {0}"
+    "Show screenshot {0}": "Mostrar captura de tela {0}",
+    "Deadsmile Games Support": "Suporte da Deadsmile Games",
+    "Search support articles": "Buscar artigos de suporte",
+    "Browse by topic": "Navegar por assunto",
+    "Choose a topic to narrow down the support articles.": "Escolha um assunto para filtrar os artigos de suporte.",
+    "All topics": "Todos os assuntos",
+    "Quick links": "Atalhos",
+    "articles": "artigos",
+    "No support articles match your search.": "Nenhum artigo de suporte corresponde à sua pesquisa.",
+    "Show all topics": "Mostrar todos os assuntos",
+    "Still need help?": "Ainda precisa de ajuda?"
   },
   "es": {
     "Clear search": "Limpiar búsqueda",
@@ -2361,7 +2371,17 @@
     "View all videos": "Ver todos los vídeos",
     "Show featured game {0}": "Mostrar juego destacado {0}",
     "Choose a featured game": "Elegir juego destacado",
-    "Show screenshot {0}": "Mostrar captura de pantalla {0}"
+    "Show screenshot {0}": "Mostrar captura de pantalla {0}",
+    "Deadsmile Games Support": "Soporte de Deadsmile Games",
+    "Search support articles": "Buscar artículos de soporte",
+    "Browse by topic": "Explorar por tema",
+    "Choose a topic to narrow down the support articles.": "Elige un tema para filtrar los artículos de soporte.",
+    "All topics": "Todos los temas",
+    "Quick links": "Accesos rápidos",
+    "articles": "artículos",
+    "No support articles match your search.": "Ningún artículo de soporte coincide con tu búsqueda.",
+    "Show all topics": "Mostrar todos los temas",
+    "Still need help?": "¿Aún necesitas ayuda?"
   },
   "en": {
     "Retomar": "Resume",
