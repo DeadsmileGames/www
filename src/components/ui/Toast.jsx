@@ -39,15 +39,18 @@ export function ToastProvider({ children }) {
                     : Info;
               return (
                 <m.div
-                  className={`toast toast--${item.tone}`}
+                  className={`toast toast--${item.tone} notification${item.tone === "success" ? "" : ` notification--${item.tone}`}`}
                   key={item.id}
                   initial={{ opacity: 0, y: reducedMotion ? 0 : 14, scale: reducedMotion ? 1 : 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, x: reducedMotion ? 0 : 20, scale: reducedMotion ? 1 : 0.98 }}
                   transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: "easeOut" }}
                 >
-                  <Icon size={21} weight="bold" />
-                  <span>{t(item.message)}</span>
+                  <span className="notification__icon" aria-hidden="true">
+                    <Icon size={21} weight="bold" />
+                  </span>
+                  <span className="notification__message">
+                    <span>{t(item.message)}</span>
                   <button
                     type="button"
                     onClick={() => dismiss(item.id)}
@@ -55,6 +58,7 @@ export function ToastProvider({ children }) {
                   >
                     <X size={16} weight="bold" />
                   </button>
+                  </span>
                 </m.div>
               );
             })}

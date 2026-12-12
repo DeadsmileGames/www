@@ -206,7 +206,7 @@ export function AppLayout() {
               }}
               style={{
                 width: "100%",
-                minHeight: "65vh",
+                minHeight: "inherit",
               }}
             >
               {outlet}

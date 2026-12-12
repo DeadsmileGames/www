@@ -780,8 +780,8 @@ export function Account() {
         </div>
       </header>
 
-      <div className="account-page__layout">
-        <nav aria-label={t("Account")}>
+      <div className="account-page__layout layout__main-container">
+        <nav className="layout__side-navigation side-navigation" aria-label={t("Account")}>
           {TABS.map((tab) => {
             const Icon = tab.icon;
 
@@ -789,18 +789,18 @@ export function Account() {
               <button
                 key={tab.id}
                 type="button"
-                className={`account-nav-item${activeTab === tab.id ? " is-active" : ""}`}
+                className={`account-nav-item side-nav-link__button${activeTab === tab.id ? " is-active activeLink" : ""}`}
                 aria-current={activeTab === tab.id ? "page" : undefined}
                 aria-controls="account-tab-content"
                 onClick={() => navigate(`/account#${tab.id}`, { replace: true })}
               >
                 <Icon weight="bold" />
-                <span>{t(tab.label)}</span>
+                <span className="side-nav-link__link-text">{t(tab.label)}</span>
               </button>
             );
           })}
 
-          <span className="account-nav-title">{t("Related")}</span>
+          <span className="account-nav-title side-nav-link__list-item">{t("Related")}</span>
 
           <button type="button" className="account-nav-item account-page__wishlist" onClick={() => { setRedeemOpen(true); setRedeemError(""); setRedeemCode(""); }}>
             <Gift weight="bold" />
@@ -808,7 +808,7 @@ export function Account() {
           </button>
         </nav>
 
-        <div className="account-page__content">
+        <div className="account-page__content layout__main">
           <div id="account-tab-content" className="support-faq-panel support-card">
             {activeTab === "profile" && (
               <section className="account-block" aria-labelledby="account-profile-title">

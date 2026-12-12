@@ -125,9 +125,9 @@ export function Videos() {
       : null;
 
   return (
-    <div className="videos-page videos-page--rockstar-hero">
+    <div className="videos-page MC_appPage">
       {latest && (
-        <section className="videos-rockstar-hero" aria-label={t("Featured video")}>
+        <section className="videos-rockstar-hero MC_articleHeroA" aria-label={t("Featured video")}>
           <div className="videos-rockstar-hero__layout">
             <button
               type="button"

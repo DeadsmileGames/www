@@ -186,7 +186,7 @@ export function PublicProfile() {
           <span>{games.length}</span>
         </div>
         {games.length ? (
-          <div className="profile-page__games">
+          <div className="profile-page__games my-games-container">
             {games.map((game) => {
               const purchase = safeItchUrl(game.purchaseUrl);
               const screenshots = (
@@ -198,7 +198,7 @@ export function PublicProfile() {
               const gamePath = `/games/${encodeURIComponent(game.slug)}`;
 
               return (
-                <article className="profile-page__game" key={game.id}>
+                <article className="profile-page__game my-games__game-card" key={game.id}>
                   <Link
                     to={gamePath}
                     className="profile-page__game-image"

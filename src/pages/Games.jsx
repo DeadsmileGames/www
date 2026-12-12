@@ -23,7 +23,7 @@ export function Games() {
       
       <Reveal>
         <header className="games-page__head MC_pageContainer">
-          <h1>{t("games.title")}</h1>
+          <h1 className="all-games-landing__header MC_Heading_1">{t("games.title")}</h1>
           <p>{t("games.intro")}</p>
         </header>
       </Reveal>
