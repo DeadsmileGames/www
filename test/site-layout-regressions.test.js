@@ -23,10 +23,10 @@ test("the launcher download action has platform-specific destinations and safe e
   assert.match(source, /target="_blank"\s+rel="noopener noreferrer"/);
 });
 
-test("Minecraft adaptation uses Deadsmile red and the shared login background", async () => {
+test("Minecraft adaptation uses Minecraft green and the shared login background", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /--ds-brand-red:\s*#e63236/);
-  assert.match(css, /--mc-vanilla-green-5:\s*var\(--ds-brand-red\)/);
+  assert.match(css, /--ds-brand-red:\s*#3c8527/);
+  assert.match(css, /--mc-vanilla-green-5:\s*var\(--ds-brand-red\)/);\n  assert.match(css, /--mc-core-green-1:\s*#a0e081/);
   assert.match(css, /backgroundLogin\.png/);
 });
 
@@ -64,4 +64,42 @@ test("Games listing keeps Minecraft listingF padding and aligned actions", async
 test("the Home videos section uses the same off-black Minecraft canvas as the page", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
   assert.match(css, /\.MC_appPage \.studio-videos \{ background: var\(--mc-core-off-black\); \}/);
+});
+
+
+test("Account and Library use the Minecraft page frame and semantic listing structure", async () => {
+  const account = await readFile(new URL("../src/pages/Account.jsx", import.meta.url), "utf8");
+  const library = await readFile(new URL("../src/pages/Library.jsx", import.meta.url), "utf8");
+  assert.match(account, /className="account-page MC_Account_Page MC_appPage"/);
+  assert.match(account, /layout__side-navigation side-navigation/);
+  assert.match(library, /className="library-page MC_appPage"/);
+  assert.match(library, /<ul className="library-page__grid MC_listingF MC_Deadsmile_MainGrid">/);
+});
+
+test("Soundtracks use grouped Minecraft sections and the off-black page surface", async () => {
+  const source = await readFile(new URL("../src/pages/Soundtracks.jsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
+  assert.match(source, /className="videos-page MC_appPage MC_SoundtracksPage"/);
+  assert.match(source, /className="soundtracks-game"/);
+  assert.match(css, /\\.MC_appPage \\.studio-videos \\{ background: var\\(--mc-core-off-black, #171615\\); \\}/);
+});
+
+test("Header account controls and menus have dedicated Minecraft styles", async () => {
+  const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
+  assert.match(css, /\\.MC_globalHeaderA \\.MC_globalHeaderA_accountGlyph \\{/);
+  assert.match(css, /\\.MC_globalHeaderA_accountMenu \\{/);
+  assert.match(css, /\\.MC_globalHeaderA_accountMenu\\[hidden\\]/);
+});
+
+test("Premiere and video player overlays use square Minecraft panels", async () => {
+  const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
+  assert.match(css, /\\.premiere-banner--fullscreen \\{/);
+  assert.match(css, /\\.video-overlay__player \\{/);
+  assert.match(css, /\\.video-overlay__related-tile \\{/);
+});
+
+test("Homepage editorial cards use consistent image proportions", async () => {
+  const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
+  assert.match(css, /\\.MC_Home_News \\.news-grid \\{[\\s\\S]*?grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
+  assert.match(css, /\\.MC_Home_News \\.news-tile>a:first-child img \\{/);
 });

@@ -270,8 +270,8 @@ export function Soundtracks() {
   const isLoading = resource.status === "idle" || resource.status === "loading";
 
   return (
-    <div className="videos-page">
-      <section className="studio-section studio-videos">
+    <div className="videos-page MC_appPage MC_SoundtracksPage">
+      <section className="studio-section studio-videos MC_SoundtracksPage__section">
         <div className="container">
           <header className="section-heading">
             <h1>{t("Soundtracks")}</h1>
@@ -318,7 +318,7 @@ export function Soundtracks() {
 
           {resource.status === "success" && filteredGroups.map((group) => (
             <section
-              className="studio-videos"
+              className="soundtracks-game"
               key={group.gameId}
             >
               <header className="section-heading">

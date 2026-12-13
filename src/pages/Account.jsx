@@ -719,7 +719,7 @@ export function Account() {
     String(user.username || "").toLowerCase(),
   );
   return (
-    <div className="account-page MC_Account_Page">
+    <div className="account-page MC_Account_Page MC_appPage">
       <div className="account-page__layout layout__main-container">
         <nav className="layout__side-navigation side-navigation" aria-label={t("Account")}>
           <div className="profile-tag MC_Account_ProfileTag">

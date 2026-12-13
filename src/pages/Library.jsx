@@ -78,7 +78,7 @@ export function Library() {
   }
 
   return (
-    <div className="library-page container">
+    <div className="library-page MC_appPage">
       
 
       <header className="library-page__header">
@@ -112,7 +112,7 @@ export function Library() {
           }
         />
       ) : games.length > 0 ? (
-        <div className="library-page__grid">
+        <ul className="library-page__grid MC_listingF MC_Deadsmile_MainGrid">
           {games.map((game) => {
             const databaseCover = safeImageUrl(game.coverImage);
             const cover = safeImageUrl(game.storePoster) || databaseCover;
@@ -133,7 +133,7 @@ export function Library() {
               </GameCoverPanel>
             );
           })}
-        </div>
+        </ul>
       ) : null}
     </div>
   );
