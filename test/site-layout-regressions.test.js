@@ -43,7 +43,7 @@ test("support page exposes topic filtering and keeps the existing support endpoi
   const source = await readFile(new URL("../src/pages/Support.jsx", import.meta.url), "utf8");
   assert.match(source, /api\.post\("\/support", form\)/);
   assert.match(source, /support-center__search/);
-  assert.match(source, /support-center__topic-grid/);
+  assert.match(source, /support-center__topic-list/);
   assert.match(source, /support-center__accordion/);
 });
 
