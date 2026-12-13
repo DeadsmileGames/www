@@ -128,19 +128,6 @@
 @media(max-width:600px){.MC_Layout_PDP .game-details__body,.MC_Layout_PDP .game-details__related{width:calc(100% - 32px)}.MC_Layout_PDP .game-details__aside{grid-template-columns:minmax(0,1fr)}.MC_Layout_PDP .game-details__screenshots-grid,.MC_Layout_PDP .game-details__videos>div{grid-template-columns:repeat(2,minmax(0,1fr))}.MC_Layout_PDP .game-details__main>.launcher-page__about{padding:20px 16px}}
 @media(max-width:400px){.MC_Layout_PDP .game-details__screenshots-grid,.MC_Layout_PDP .game-details__videos>div{grid-template-columns:minmax(0,1fr)}}
 
-/* Account sidebar: continuous dark rail that stays under the visible header. */
-.MC_appPage.account-page .account-page__layout.layout__main-container{display:grid;grid-template-columns:var(--ds-sidebar-width) minmax(0,1fr);grid-template-areas:"side-navigation main";align-items:stretch;width:100%;max-width:none;min-height:calc(100svh - var(--mc-globalHeaderHeight));margin:0;gap:0}
-.MC_appPage.account-page .account-page__layout .side-navigation{position:sticky;top:var(--mc-globalHeaderHeight);align-self:start;z-index:2;display:flex;width:100%;height:calc(100svh - var(--mc-globalHeaderHeight));max-height:calc(100svh - var(--mc-globalHeaderHeight));flex-direction:column;gap:0;overflow-x:hidden;overflow-y:auto;padding:22px 0;border-right:1px solid var(--mc-core-grey-4);background:var(--mc-core-grey-6);box-shadow:inset -3px 0 0 var(--mc-core-rich-black)}
-.MC_appPage.account-page .profile-tag{display:grid;justify-items:start;gap:8px;padding:8px 22px 22px;margin:0 0 12px;border-bottom:1px solid var(--mc-core-grey-4)}
-.MC_appPage.account-page .account-page__layout .account-nav-item,.MC_appPage.account-page .account-page__layout .side-nav-link__button{min-height:54px;padding:14px 22px;border-bottom:1px solid var(--mc-core-rich-black);box-shadow:inset 0 1px 0 #5b5957}
-.MC_appPage.account-page .account-page__layout .account-nav-item.is-active{border-left:4px solid var(--mc-core-green-2);padding-left:18px;background:var(--mc-core-grey-5)}
-.MC_appPage.account-page .account-page__content{grid-area:main;min-width:0;padding:clamp(28px,4vw,54px);background:var(--mc-core-off-black)}
-.MC_appPage.account-page .account-page__content>h1,.MC_appPage.account-page .account-page__content>.support-faq-panel{width:min(100%,1100px);margin-right:auto;margin-left:auto}
-.MC_appPage.account-page .account-page__content>h1{margin-top:0;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--mc-core-grey-5)}
-.MC_appPage.account-page .account-page__content>.support-faq-panel{max-width:1100px;margin-top:0;padding:clamp(18px,2.6vw,34px)}
-@media(max-width:900px){.MC_appPage.account-page .account-page__layout.layout__main-container{grid-template-columns:minmax(0,1fr);grid-template-areas:"side-navigation" "main"}.MC_appPage.account-page .account-page__layout .side-navigation{position:relative;top:auto;z-index:1;display:grid;height:auto;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 16px;overflow:visible;border-right:0;border-bottom:1px solid var(--mc-core-grey-4);box-shadow:none}.MC_appPage.account-page .profile-tag,.MC_appPage.account-page .account-nav-title{grid-column:1/-1}}
-@media(max-width:520px){.MC_appPage.account-page .account-page__content{padding:24px 16px}.MC_appPage.account-page .account-page__layout .side-navigation{grid-template-columns:minmax(0,1fr);padding:8px 12px}}
-
 /* Support: search first, compact topic chips and a cleaner FAQ/contact split. */
 .MC_appPage .support-page.MC_Support_Center{width:min(calc(100% - 120px),1200px);max-width:1200px;padding:0 0 64px}
 .MC_appPage .support-center__hero{align-items:flex-start;padding:clamp(34px,4.5vw,56px) 0 26px;text-align:left}
@@ -251,3 +238,339 @@
 .MC_appPage img,.MC_Layout_PDP img{max-width:100%}
 @media(max-width:767.98px){.MC_appPage.games-page .games-page__head,.MC_appPage.games-page .games-page__catalogue,.MC_appPage.games-page .games-page__pagination{width:calc(100% - 32px)}.MC_productHeroB.MC_Deadsmile_Product .MC_productHeroB_dsActions>:is(a,button){flex:1 1 100%}.MC_Home_Page .MC_Deadsmile_Feature .MC_Hero_Thumbnails{right:16px;left:16px;bottom:14px;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){.MC_productHeroB.MC_Deadsmile_Product .MC_productHeroB_cardContainer_imgContainer>img,.MC_appPage.games-page .MC_listingF_header picture img{transition:none!important}}
+
+/* ACCOUNT — same workspace geometry and navigation as the existing Admin panel. */
+.MC_appPage.account-page {
+  width: min(calc(100% - 64px), 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 44px 0 72px;
+}
+.MC_appPage.account-page .account-page__header {
+  width: 100%;
+  margin: 0 0 30px;
+  padding: 0;
+}
+.MC_appPage.account-page .account-page__header h1 {
+  margin: 0;
+  color: var(--mc-core-white);
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.MC_appPage.account-page .account-page__layout.layout__main-container {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  grid-template-areas: none;
+  align-items: start;
+  gap: 32px;
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+}
+.MC_appPage.account-page .account-page__navigation {
+  position: static;
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.MC_appPage.account-page .account-page__navigation .profile-tag {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 16px;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 0 0 0 1px #ffffff08;
+}
+.MC_appPage.account-page .account-page__navigation .account-page__avatar-inner {
+  width: 68px;
+  height: 68px;
+  font-size: 30px;
+}
+.MC_appPage.account-page .account-page__navigation .profile-tag__gamertag {
+  max-width: 100%;
+  color: var(--mc-core-white);
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.MC_appPage.account-page .account-page__navigation .profile-tag__email {
+  max-width: 100%;
+  color: var(--mc-core-grey-2);
+  font-size: .75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.MC_appPage.account-page .account-page__navigation .account-nav-title {
+  display: block;
+  margin: 18px 10px 4px;
+  padding: 0;
+  color: var(--mc-core-grey-2);
+  font-family: var(--mc-legends-fontlist);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.MC_appPage.account-page .account-page__navigation .account-nav-item {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mc-core-grey-2);
+  font-family: var(--mc-default--fontlist, "Noto Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.MC_appPage.account-page .account-page__navigation .account-nav-item > svg {
+  flex: 0 0 auto;
+}
+.MC_appPage.account-page .account-page__navigation .account-nav-item:hover {
+  background: #ffffff0a;
+  color: var(--mc-core-white);
+}
+.MC_appPage.account-page .account-page__navigation .account-nav-item.is-active {
+  padding-left: 14px;
+  border: 0;
+  background: #e7e7e7;
+  box-shadow: none;
+  color: #111;
+}
+.MC_appPage.account-page .account-page__navigation .account-page__wishlist {
+  margin-top: 0;
+  border: 1px solid var(--mc-core-grey-5);
+  background: var(--mc-core-grey-6);
+  color: var(--mc-core-grey-1);
+}
+.MC_appPage.account-page .account-page__navigation .account-page__wishlist:hover {
+  background: var(--mc-core-grey-5);
+  color: var(--mc-core-white);
+}
+.MC_appPage.account-page .account-page__content {
+  grid-area: auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.MC_appPage.account-page .account-page__panel {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.MC_appPage.account-page .account-page__panel .account-block {
+  min-width: 0;
+  margin: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--mc-core-grey-5);
+  border-top: 3px solid var(--mc-core-grey-4);
+  border-radius: 0;
+  background: var(--mc-core-grey-6);
+  box-shadow: inset 0 0 0 1px #ffffff05;
+}
+.MC_appPage.account-page .account-page__panel .account-block__head {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage.account-page .account-page__panel .account-block__head h2 {
+  margin: 0 0 7px;
+  color: var(--mc-core-white);
+  font-family: var(--mc-vanilla-fontlist);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.MC_appPage.account-page .account-page__panel .account-block__head p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--mc-core-grey-2);
+  line-height: 1.55;
+}
+.MC_appPage.account-page .account-page__panel .account-panel {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.MC_appPage.account-page .account-page__panel .account-panel--danger {
+  padding: 18px;
+  border: 1px solid #8f4545;
+  border-top: 3px solid #b94c4c;
+  background: #291b1b;
+}
+.MC_appPage.account-page .account-page__panel .account-row {
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mc-core-grey-5);
+}
+.MC_appPage.account-page .account-page__panel .account-row:last-child {
+  border-bottom: 0;
+}
+.MC_appPage.account-page .account-page__panel .account-block__foot {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.MC_appPage.account-page .account-page__panel .account-block__foot > :is(a, button, .btn, .MC_Button) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  flex: 0 1 auto;
+}
+.MC_appPage.account-page .connection-row {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.MC_appPage.account-page .connection-row__identity {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.MC_appPage.account-page .connection-row__actions {
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+.MC_appPage.account-page .connection-row__actions > :is(a, button, .btn, .MC_Button) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Shared containment and action alignment for the rest of the site. */
+.MC_appPage :where(.account-block, .account-panel, .support-card, .support-faq-panel,
+  .admin-manage__section, .admin-manage__item, .news-tile, .video-tile,
+  .game-card, .game-video-card, .MC_listingF_container) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.MC_appPage :where(.account-row--inline, .connection-row, .admin-manage__item,
+  .account-block__foot, .connection-row__actions, .admin-manage__item-actions,
+  .studio-actions, .MC_featureActions, .MC_listingF_dsActions) {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.MC_appPage :where(.account-row--inline, .connection-row, .admin-manage__item) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.MC_appPage :where(.account-block__foot, .connection-row__actions,
+  .admin-manage__item-actions, .studio-actions, .MC_featureActions,
+  .MC_listingF_dsActions) > :where(a, button, .btn, .MC_Button) {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0;
+}
+.MC_appPage :where(.btn, .MC_Button) {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.25;
+}
+@media (max-width: 900px) {
+  .MC_appPage.account-page {
+    width: min(calc(100% - 48px), 760px);
+    padding-top: 32px;
+  }
+  .MC_appPage.account-page .account-page__layout.layout__main-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .MC_appPage.account-page .account-page__navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+  }
+  .MC_appPage.account-page .account-page__navigation .profile-tag {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+  }
+  .MC_appPage.account-page .account-page__navigation .profile-tag__email {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+@media (max-width: 600px) {
+  .MC_appPage.account-page {
+    width: calc(100% - 32px);
+    padding: 26px 0 48px;
+  }
+  .MC_appPage.account-page .account-page__header { margin-bottom: 22px; }
+  .MC_appPage.account-page .account-page__layout.layout__main-container { gap: 18px; }
+  .MC_appPage.account-page .account-page__navigation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .MC_appPage.account-page .account-page__navigation .profile-tag {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .MC_appPage.account-page .account-page__navigation .profile-tag__email {
+    width: 100%;
+    margin-left: 82px;
+    text-align: left;
+  }
+  .MC_appPage.account-page .account-page__panel .account-block { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .MC_appPage.account-page .account-page__navigation .account-nav-item { transition: none; }
+}

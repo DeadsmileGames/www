@@ -59,7 +59,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (location.pathname === "/account" || searchOpen || mobileOpen) {
+    if (searchOpen || mobileOpen) {
       setHeaderHidden(false);
       return undefined;
     }

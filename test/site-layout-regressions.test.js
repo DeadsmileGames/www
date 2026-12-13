@@ -132,12 +132,17 @@ test("Game Details and Launcher share the structured Minecraft product hero", as
   assert.ok(css.includes(".MC_productHeroB.MC_Deadsmile_Product"));
 });
 
-test("Account sidebar remains anchored beneath the header and aligned with account content", async () => {
-  const header = await readFile(new URL("../src/components/layout/Header.jsx", import.meta.url), "utf8");
+test("Account settings reuses the Admin navigation and section-panel layout", async () => {
+  const account = await readFile(new URL("../src/pages/Account.jsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
-  assert.ok(header.includes('location.pathname === "/account"'));
-  assert.ok(css.includes("position:sticky"));
-  assert.ok(css.includes("grid-template-columns:var(--ds-sidebar-width) minmax(0,1fr)"));
+  assert.ok(account.includes('className="account-page__header"'));
+  assert.ok(account.includes('className="account-page__navigation"'));
+  assert.ok(account.includes('className="account-page__panel"'));
+  assert.ok(!account.includes("side-navigation"));
+  assert.ok(css.includes("grid-template-columns:205px minmax(0,1fr)"));
+  assert.ok(css.includes(".MC_appPage.account-page .account-nav-item.is-active"));
+  assert.ok(css.includes(".MC_appPage.account-page .account-page__panel .account-block"));
+  assert.ok(!css.includes("position:sticky"));
 });
 
 test("Support uses compact topic filters and removes duplicate quick-link cards", async () => {

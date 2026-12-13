@@ -720,8 +720,11 @@ export function Account() {
   );
   return (
     <div className="account-page MC_Account_Page MC_appPage">
+      <header className="account-page__header">
+        <h1 className="MC_Heading_1">{t("Account")}</h1>
+      </header>
       <div className="account-page__layout layout__main-container">
-        <nav className="layout__side-navigation side-navigation" aria-label={t("Account")}>
+        <nav className="account-page__navigation" aria-label={t("Account")}>
           <div className="profile-tag MC_Account_ProfileTag">
             <div className="account-page__avatar">
               <div className="account-page__avatar-inner">
@@ -751,7 +754,7 @@ export function Account() {
               <button
                 key={tab.id}
                 type="button"
-                className={`account-nav-item side-nav-link__button${activeTab === tab.id ? " is-active activeLink" : ""}`}
+                className={`account-nav-item${activeTab === tab.id ? " is-active" : ""}`}
                 aria-current={activeTab === tab.id ? "page" : undefined}
                 aria-controls="account-tab-content"
                 onClick={() => navigate(`/account#${tab.id}`, { replace: true })}
@@ -762,7 +765,7 @@ export function Account() {
             );
           })}
 
-          <span className="account-nav-title side-nav-link__list-item">{t("Related")}</span>
+          <span className="account-nav-title">{t("Related")}</span>
 
           <button type="button" className="account-nav-item account-page__wishlist" onClick={() => { setRedeemOpen(true); setRedeemError(""); setRedeemCode(""); }}>
             <Gift weight="bold" />
@@ -770,9 +773,8 @@ export function Account() {
           </button>
         </nav>
 
-        <div className="account-page__content layout__main layout__main-section">
-          <h1 className="MC_Heading_1">{t("Account")}</h1>
-          <div id="account-tab-content" className="support-faq-panel support-card">
+        <div className="account-page__content">
+          <div id="account-tab-content" className="account-page__panel">
             {activeTab === "profile" && (
               <section className="account-block" aria-labelledby="account-profile-title">
                 <div className="account-block__head">
