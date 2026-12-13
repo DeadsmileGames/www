@@ -586,7 +586,7 @@ export function GameDetails() {
         icon={icon}
         images={screenshots}
         eyebrow={t(game.status)}
-        description={game.shortDescription || game.short_description || game.description || ""}
+        description={game.shortDescription || game.short_description || ""}
         meta={game.genres || []}
       >
         {game.launcherAvailable && (
