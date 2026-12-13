@@ -305,11 +305,10 @@ fieldset {
   }
 }
 .site-header__brand {
-  width: 75px;
   flex-shrink: 0;
 }
 .site-header__mark {
-  max-height: 45px;
+  max-height: 55px;
   margin: auto;
 }
 .site-header__nav {
