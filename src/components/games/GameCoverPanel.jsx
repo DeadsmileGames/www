@@ -31,7 +31,7 @@ export function GameCoverPanel({ game, cover, children }) {
 
   return (
     <li className="MC_listingF_gameTile">
-      <div className="MC_listingF_container">
+      <div className="MC_listingF_container MC_Deadsmile_GameCard">
         {category && <p className="MC_listingF_category">{category}</p>}
         <Link
           to={`/games/${encodeURIComponent(slug)}`}
@@ -86,7 +86,7 @@ export function GameCoverPanel({ game, cover, children }) {
                 </Link>
                 <Link
                   to={`/games/${encodeURIComponent(slug)}/latest`}
-                  className="MC_Button MC_Button_Secondary"
+                  className="MC_listingF_dsNewsLink"
                 >
                   {t("Latest news")}
                 </Link>
