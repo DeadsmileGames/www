@@ -33,7 +33,9 @@ export function Games() {
       {status === "success" && games.length === 0 && <EmptyState />}
       {status === "success" && games.length > 0 && (
         <>
-          <GameGrid games={games} variant="cover" />
+          <section className="games-page__catalogue" aria-label={t("games.title")}>
+            <GameGrid games={games} variant="cover" />
+          </section>
           {pagination && pagination.totalPages > 1 && (
             <div className="games-page__pagination">
               <Button
