@@ -139,7 +139,7 @@ test("Account settings reuses the Admin navigation and section-panel layout", as
   assert.ok(account.includes('className="account-page__navigation"'));
   assert.ok(account.includes('className="account-page__panel"'));
   assert.ok(!account.includes("side-navigation"));
-  assert.ok(/grid-template-columns:\\s*205px\\s+minmax\\(0, 1fr\\)/.test(css));
+  assert.ok(css.includes("grid-template-columns: 205px minmax(0, 1fr)"));
   assert.ok(css.includes(".MC_appPage.account-page .account-nav-item.is-active"));
   assert.ok(css.includes(".MC_appPage.account-page .account-page__panel .account-block"));
   assert.ok(css.includes("position: static;"));
