@@ -108,35 +108,21 @@ export function Support() {
             autoComplete="off"
           />
         </label>
-      </header>
-
-      <section className="support-center__quick-links" aria-label={t("Quick links")}>
-        <a href="mailto:somiarigames@gmail.com" className="support-center__quick-link">
-          <Envelope size={24} weight="bold" aria-hidden="true" />
-          <span>
-            <strong>{t("Email support")}</strong>
-            <small>somiarigames@gmail.com</small>
-          </span>
-          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+        <a className="support-center__emailLink" href="mailto:somiarigames@gmail.com">
+          <Envelope size={17} weight="bold" aria-hidden="true" />
+          {t("Email support")}
+          <span>somiarigames@gmail.com</span>
         </a>
-        <Link to="/games" className="support-center__quick-link">
-          <GameController size={24} weight="bold" aria-hidden="true" />
-          <span>
-            <strong>{t("Game catalog")}</strong>
-            <small>{t("Open a game support page")}</small>
-          </span>
-          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-        </Link>
-      </section>
+      </header>
 
       <section className="support-center__topics" aria-labelledby="support-topics-title">
         <header className="support-center__section-heading">
           <div>
             <h2 id="support-topics-title">{t("Browse by topic")}</h2>
-            <p>{t("Choose a topic to narrow down the support articles.")}</p>
+            
           </div>
         </header>
-        <div className="support-center__topic-grid">
+        <div className="support-center__topic-list">
           {topics.map(({ id, label, icon: Icon }) => (
             <button
               type="button"
