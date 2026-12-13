@@ -26,7 +26,8 @@ test("the launcher download action has platform-specific destinations and safe e
 test("Minecraft adaptation uses Minecraft green and the shared login background", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
   assert.match(css, /--ds-brand-red:\s*#3c8527/);
-  assert.match(css, /--mc-vanilla-green-5:\s*var\(--ds-brand-red\)/);\n  assert.match(css, /--mc-core-green-1:\s*#a0e081/);
+  assert.match(css, /--mc-vanilla-green-5:\s*var\(--ds-brand-red\)/);
+  assert.match(css, /--mc-core-green-1:\s*#a0e081/);
   assert.match(css, /backgroundLogin\.png/);
 });
 
