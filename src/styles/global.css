@@ -305,6 +305,7 @@ fieldset {
   }
 }
 .site-header__brand {
+  max-width: 130px;
   flex-shrink: 0;
 }
 .site-header__mark {
