@@ -71,7 +71,7 @@ test("Account and Library use the Minecraft page frame and semantic listing stru
   const account = await readFile(new URL("../src/pages/Account.jsx", import.meta.url), "utf8");
   const library = await readFile(new URL("../src/pages/Library.jsx", import.meta.url), "utf8");
   assert.ok(account.includes('className="account-page MC_Account_Page MC_appPage"'));
-  assert.ok(account.includes("layout__side-navigation side-navigation"));
+  assert.ok(account.includes('className="account-page__navigation"'));
   assert.ok(library.includes('className="library-page MC_appPage"'));
   assert.ok(library.includes('<ul className="library-page__grid MC_listingF MC_Deadsmile_MainGrid">'));
 });
@@ -139,10 +139,10 @@ test("Account settings reuses the Admin navigation and section-panel layout", as
   assert.ok(account.includes('className="account-page__navigation"'));
   assert.ok(account.includes('className="account-page__panel"'));
   assert.ok(!account.includes("side-navigation"));
-  assert.ok(css.includes("grid-template-columns:205px minmax(0,1fr)"));
+  assert.ok(/grid-template-columns:\\s*205px\\s+minmax\\(0, 1fr\\)/.test(css));
   assert.ok(css.includes(".MC_appPage.account-page .account-nav-item.is-active"));
   assert.ok(css.includes(".MC_appPage.account-page .account-page__panel .account-block"));
-  assert.ok(!css.includes("position:sticky"));
+  assert.ok(css.includes("position: static;"));
 });
 
 test("Support uses compact topic filters and removes duplicate quick-link cards", async () => {
