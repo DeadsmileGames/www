@@ -104,3 +104,61 @@ test("Homepage editorial cards use consistent image proportions", async () => {
   assert.ok(css.includes(".MC_Home_News .news-grid {"));
   assert.ok(css.includes(".MC_Home_News .news-tile>a:first-child img {"));
 });
+
+
+test("Beta loads its UX refinement sheet after the Minecraft site adapter", async () => {
+  const source = await readFile(new URL("../src/main.jsx", import.meta.url), "utf8");
+  assert.ok(source.indexOf("./styles/minecraft-site.css") < source.indexOf("./styles/beta-ux.css"));
+});
+
+test("Games catalogue uses wider cards and retains preorder countdown logic", async () => {
+  const cover = await readFile(new URL("../src/components/games/GameCoverPanel.jsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(cover.includes("MC_listingF_dsNewsLink"));
+  assert.ok(cover.includes("preorderLocked"));
+  assert.ok(css.includes(".MC_appPage.games-page .games-page__catalogue"));
+  assert.ok(css.includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
+});
+
+test("Game Details and Launcher share the structured Minecraft product hero", async () => {
+  const product = await readFile(new URL("../src/components/games/ProductHero.jsx", import.meta.url), "utf8");
+  const detail = await readFile(new URL("../src/pages/GameDetails.jsx", import.meta.url), "utf8");
+  const launcher = await readFile(new URL("../src/pages/Launcher.jsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(product.includes("MC_productHeroB_dsIdentity"));
+  assert.ok(product.includes("MC_productHeroB_dsActions"));
+  assert.ok(detail.includes("meta={game.genres || []}"));
+  assert.ok(launcher.includes("launcher-page MC_Layout_PDP MC_appPage"));
+  assert.ok(css.includes(".MC_productHeroB.MC_Deadsmile_Product"));
+});
+
+test("Account sidebar remains anchored beneath the header and aligned with account content", async () => {
+  const header = await readFile(new URL("../src/components/layout/Header.jsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(header.includes('location.pathname === "/account"'));
+  assert.ok(css.includes("position:sticky"));
+  assert.ok(css.includes("grid-template-columns:var(--ds-sidebar-width) minmax(0,1fr)"));
+});
+
+test("Support uses compact topic filters and removes duplicate quick-link cards", async () => {
+  const source = await readFile(new URL("../src/pages/Support.jsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(source.includes("support-center__emailLink"));
+  assert.ok(source.includes("support-center__topic-list"));
+  assert.ok(!source.includes("support-center__quick-links"));
+  assert.ok(css.includes(".MC_appPage .support-center__columns"));
+});
+
+test("Home cards and mobile grids have dedicated proportions and breakpoints", async () => {
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(css.includes(".MC_Home_Page .MC_Home_News .news-grid"));
+  assert.ok(css.includes("@media(max-width:600px)"));
+  assert.ok(css.includes("#root{min-width:0;overflow-x:clip}"));
+});
+
+test("Premiere and video drawers retain their existing content flow with Minecraft styling", async () => {
+  const css = await readFile(new URL("../src/styles/beta-ux.css", import.meta.url), "utf8");
+  assert.ok(css.includes(".premiere-banner--fullscreen .premiere-banner__expanded-content"));
+  assert.ok(css.includes(".video-overlay__content"));
+  assert.ok(css.includes(".video-overlay__description-layout--live"));
+});
