@@ -128,7 +128,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
         <div className={`site-header__inner${headerHidden && !searchOpen && !mobileOpen ? " site-header__inner--hidden" : ""}`}>
           <Link to="/" className="site-header__brand" aria-label="Deadsmile Games">
             <img
-              src="/assets/branding/deadsmile-mark-mask.svg"
+              src="https://raw.githubusercontent.com/DeadsmileGames/Gallery/main/kaefbijhkewbjkligfwirebgaaaa.png"
               alt=""
               className="site-header__mark"
             />
