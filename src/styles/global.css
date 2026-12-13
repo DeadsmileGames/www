@@ -7072,3 +7072,93 @@ main:has(.special-thanks-page) {
   color: var(--color-text-secondary);
   font-size: 14px;
 }
+
+
+/* Minecraft-style mobile navigation drawer, ported from Beta.
+   The legacy .mobile-menu rules above are intentionally retained unchanged. */
+.MC_mobileMenuDS { display: none; }
+.MC_mobileMenuDS--open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+}
+.MC_mobileMenuDS_backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000b;
+}
+.MC_mobileMenuDS_panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 420px);
+  height: 100%;
+  padding: 20px 24px;
+  overflow: auto;
+  background: var(--mc-core-grey-6, #292726);
+  box-shadow: 0 0 40px #0008;
+}
+.MC_mobileMenuDS_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--mc-core-grey-4, #514c49);
+}
+.MC_mobileMenuDS_header img {
+  width: 170px;
+  max-height: 60px;
+  object-fit: contain;
+}
+.MC_mobileMenuDS_header button {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--mc-core-grey-4, #514c49);
+  background: transparent;
+  color: var(--mc-core-white, #fff);
+}
+.MC_mobileMenuDS_nav {
+  display: grid;
+  margin-top: 14px;
+}
+.MC_mobileMenuDS_link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--mc-core-grey-5, #403c3a);
+  color: var(--mc-core-grey-1, #ede5e2);
+  font-family: var(--mc-legends-fontlist, "Noto Sans", Arial, sans-serif);
+  font-size: 1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.MC_mobileMenuDS_link.is-active { color: var(--ds-brand-red, #ff302f); }
+.MC_mobileMenuDS_arrow { color: var(--mc-core-grey-3, #a39a95); }
+
+@media (max-width: 520px) {
+  .MC_mobileMenuDS_panel {
+    width: 100%;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-right: max(24px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-left: max(24px, env(safe-area-inset-left));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .MC_mobileMenuDS,
+  .MC_mobileMenuDS * {
+    scroll-behavior: auto;
+    transition: none !important;
+    animation: none !important;
+  }
+}
