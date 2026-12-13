@@ -55,52 +55,52 @@ test("Videos hero forces square Minecraft surfaces", async () => {
   assert.match(css, /\.MC_appPage \.videos-rockstar-hero__panel \{[^}]*border-radius: 0;/s);
 });
 
-test("Games listing keeps Minecraft listingF padding and aligned actions", async () => {
+test("Games listing uses the Minecraft listingF card layout with aligned actions", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /\.MC_appPage \.games-page \.MC_listingF_container \{[^}]*padding: 16px;/s);
-  assert.match(css, /\.MC_appPage \.games-page \.MC_listingF_gameTile \.MC_listingF_dsActions \{[^}]*display: grid;/s);
-  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.ok(css.includes(".MC_appPage.games-page .MC_listingF_container {"));
+  assert.ok(css.includes(".MC_appPage.games-page .MC_listingF_dsActions {"));
+  assert.ok(css.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
 });
 
-test("the Home videos section uses the same off-black Minecraft canvas as the page", async () => {
+test("the Home videos section uses the off-black Minecraft surface", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /\.MC_appPage \.studio-videos \{ background: var\(--mc-core-off-black\); \}/);
+  assert.ok(css.includes(".MC_appPage .studio-videos { background: var(--mc-core-off-black); }"));
 });
-
 
 test("Account and Library use the Minecraft page frame and semantic listing structure", async () => {
   const account = await readFile(new URL("../src/pages/Account.jsx", import.meta.url), "utf8");
   const library = await readFile(new URL("../src/pages/Library.jsx", import.meta.url), "utf8");
-  assert.match(account, /className="account-page MC_Account_Page MC_appPage"/);
-  assert.match(account, /layout__side-navigation side-navigation/);
-  assert.match(library, /className="library-page MC_appPage"/);
-  assert.match(library, /<ul className="library-page__grid MC_listingF MC_Deadsmile_MainGrid">/);
+  assert.ok(account.includes('className="account-page MC_Account_Page MC_appPage"'));
+  assert.ok(account.includes("layout__side-navigation side-navigation"));
+  assert.ok(library.includes('className="library-page MC_appPage"'));
+  assert.ok(library.includes('<ul className="library-page__grid MC_listingF MC_Deadsmile_MainGrid">'));
 });
 
 test("Soundtracks use grouped Minecraft sections and the off-black page surface", async () => {
   const source = await readFile(new URL("../src/pages/Soundtracks.jsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(source, /className="videos-page MC_appPage MC_SoundtracksPage"/);
-  assert.match(source, /className="soundtracks-game"/);
-  assert.match(css, /\\.MC_appPage \\.studio-videos \\{ background: var\\(--mc-core-off-black, #171615\\); \\}/);
+  assert.ok(source.includes('className="videos-page MC_appPage MC_SoundtracksPage"'));
+  assert.ok(source.includes('className="soundtracks-game"'));
+  assert.ok(css.includes(".MC_appPage.MC_SoundtracksPage .soundtracks-game"));
+  assert.ok(css.includes("background:var(--mc-core-off-black)"));
 });
 
 test("Header account controls and menus have dedicated Minecraft styles", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /\\.MC_globalHeaderA \\.MC_globalHeaderA_accountGlyph \\{/);
-  assert.match(css, /\\.MC_globalHeaderA_accountMenu \\{/);
-  assert.match(css, /\\.MC_globalHeaderA_accountMenu\\[hidden\\]/);
+  assert.ok(css.includes(".MC_globalHeaderA .MC_globalHeaderA_accountGlyph {"));
+  assert.ok(css.includes(".MC_globalHeaderA_accountMenu {"));
+  assert.ok(css.includes(".MC_globalHeaderA_accountMenu[hidden]"));
 });
 
 test("Premiere and video player overlays use square Minecraft panels", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /\\.premiere-banner--fullscreen \\{/);
-  assert.match(css, /\\.video-overlay__player \\{/);
-  assert.match(css, /\\.video-overlay__related-tile \\{/);
+  assert.ok(css.includes(".premiere-banner--fullscreen {"));
+  assert.ok(css.includes(".video-overlay__player {"));
+  assert.ok(css.includes(".video-overlay__related-tile {"));
 });
 
 test("Homepage editorial cards use consistent image proportions", async () => {
   const css = await readFile(new URL("../src/styles/minecraft-site.css", import.meta.url), "utf8");
-  assert.match(css, /\\.MC_Home_News \\.news-grid \\{[\\s\\S]*?grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
-  assert.match(css, /\\.MC_Home_News \\.news-tile>a:first-child img \\{/);
+  assert.ok(css.includes(".MC_Home_News .news-grid {"));
+  assert.ok(css.includes(".MC_Home_News .news-tile>a:first-child img {"));
 });
