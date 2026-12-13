@@ -35,12 +35,11 @@ export function Launcher() {
     selected === null || !images.length ? null : Math.min(selected, images.length - 1);
   if (resource.status === "loading") return <SkeletonDetail launcher />;
   return (
-    <div className="game-details launcher-page">
+    <div className="game-details launcher-page MC_Layout_PDP MC_appPage">
       <ProductHero
         title="Deadsmile Games Launcher"
         icon={icon}
         images={heroImages}
-        textOnLeft
         description={t("Keep your Deadsmile games, updates and supported launches together in one place.")}
         enabled={resource.status === "success"}
       >
