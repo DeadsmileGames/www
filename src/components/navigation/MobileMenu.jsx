@@ -17,12 +17,12 @@ export function MobileMenu({ open, onClose }) {
 
   const links = [
     ["/", "nav.home"],
+    ["/about", "nav.about"],
     ["/games", "nav.games"],
     ["/launcher", "nav.launcher"],
     ["/newswire", "nav.news"],
     ["/videos", "nav.videos"],
     ["/soundtracks", "nav.soundtracks"],
-    ["/about", "nav.about"],
     ["/support", "nav.support"],
   ];
 
