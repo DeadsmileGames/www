@@ -1,4 +1,5 @@
 const GAME_RELEASE_TIME_ZONE = "America/Sao_Paulo";
+const RELEASE_HOUR = 12;
 const RELEASE_DATETIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
   timeZone: GAME_RELEASE_TIME_ZONE,
   year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit",
@@ -6,16 +7,16 @@ const RELEASE_DATETIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
 });
 
 function hasCalendarDatePrefix(value) {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}(?:$|[T\s])/.test(value.trim());
+  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}(?:$|[T\\s])/.test(value.trim());
 }
 function calendarDateParts(value) {
   if (typeof value !== "string") return null;
-  const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+  const match = value.trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/);
   if (!match) return null;
   const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
   const check = new Date(0);
   check.setUTCFullYear(year, month - 1, day);
-  check.setUTCHours(12, 0, 0, 0);
+  check.setUTCHours(RELEASE_HOUR, 0, 0, 0);
   if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
   return { year, month, day };
 }
@@ -29,7 +30,7 @@ export function getReleaseTimestamp(value) {
     if (hasCalendarDatePrefix(value)) return Number.NaN;
     return Date.parse(value);
   }
-  const targetAsUtc = Date.UTC(date.year, date.month - 1, date.day);
+  const targetAsUtc = Date.UTC(date.year, date.month - 1, date.day, RELEASE_HOUR);
   let timestamp = targetAsUtc;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const parts = calendarPartsAt(timestamp);
@@ -49,6 +50,6 @@ export function formatReleaseDate(value, language, options = {}) {
     if (!Number.isFinite(timestamp)) return null;
     return new Intl.DateTimeFormat(language, { ...options, timeZone: GAME_RELEASE_TIME_ZONE }).format(new Date(timestamp));
   }
-  const middayUtc = new Date(Date.UTC(date.year, date.month - 1, date.day, 12));
+  const middayUtc = new Date(Date.UTC(date.year, date.month - 1, date.day, RELEASE_HOUR));
   return new Intl.DateTimeFormat(language, { ...options, timeZone: "UTC" }).format(middayUtc);
 }
