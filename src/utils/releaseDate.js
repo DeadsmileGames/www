@@ -1,17 +1,16 @@
 const GAME_RELEASE_TIME_ZONE = "America/Sao_Paulo";
 const RELEASE_HOUR = 12;
 const RELEASE_DATETIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  timeZone: GAME_RELEASE_TIME_ZONE,
-  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit",
-  minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  timeZone: GAME_RELEASE_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 });
 
 function hasCalendarDatePrefix(value) {
-  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}(?:$|[T\\s])/.test(value.trim());
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}(?:$|[T\s])/.test(value.trim());
 }
 function calendarDateParts(value) {
   if (typeof value !== "string") return null;
-  const match = value.trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/);
+  const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
   if (!match) return null;
   const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
   const check = new Date(0);
