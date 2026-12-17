@@ -34,8 +34,8 @@ test("YouTube URLs are converted to the privacy-enhanced embed host", () => {
   assert.equal(safeYoutubeEmbedUrl("https://youtube.com/watch?v=bad"), null);
 });
 
-test("date-only release timestamps use São Paulo midnight", () => {
-  assert.equal(new Date(getReleaseTimestamp("2025-01-15")).toISOString(), "2025-01-15T03:00:00.000Z");
+test("date-only release timestamps use São Paulo noon", () => {
+  assert.equal(new Date(getReleaseTimestamp("2025-01-15")).toISOString(), "2025-01-15T15:00:00.000Z");
 });
 
 test("invalid calendar dates are rejected instead of normalized by Date.parse", () => {
