@@ -4,6 +4,8 @@ import { useAuth } from "../hooks/useAuth";
 import { api, API_BASE_URL } from "./api";
 import { useToast } from "../components/ui/Toast";
 
+const EVENT_POLL_INTERVAL = 60_000;
+
 function emit(event) {
   window.dispatchEvent(new CustomEvent("deadsmile:live", { detail: event }));
 }
@@ -176,7 +178,7 @@ export function RealtimeBridge() {
     connect();
     pollTimer = window.setInterval(() => {
       if (socket?.readyState !== WebSocket.OPEN) poll();
-    }, 15_000);
+    }, EVENT_POLL_INTERVAL);
     window.addEventListener("online", onOnline);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
