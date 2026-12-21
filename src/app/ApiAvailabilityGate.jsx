@@ -5,26 +5,11 @@ import { useLanguage } from "../context/LanguageContext";
 import { API_BASE_URL } from "../services/api";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 
-const HEALTH_CHECK_INTERVAL = 60_000;
+const HEALTH_CHECK_INTERVAL = 5 * 60_000;
 const OFFLINE_RETRY_INTERVAL = 12_000;
 const QUICK_RETRY_DELAY = 1_200;
 const INITIAL_RETRY_INTERVAL = 5_000;
 const HEALTH_TIMEOUT = 8_000;
-const PUBLIC_API_PROBE_TIMEOUT = 12_000;
-const PUBLIC_API_PROBE_INTERVAL = 5 * 60_000;
-const PUBLIC_API_PROBE_PATHS = [
-  "/games?limit=1",
-  "/news?limit=1",
-  "/newswire?limit=1",
-  "/videos?limit=1",
-  "/videos/premiere",
-  "/downloads",
-  "/products",
-  "/soundtracks",
-  "/special-thanks",
-  "/platform/status",
-  "/platform/events?after=0&limit=1",
-];
 
 function MaintenanceScreen() {
   const { t } = useLanguage();
@@ -91,18 +76,27 @@ export function ApiAvailabilityGate({ children }) {
     let active = true;
     let timer = null;
     let failures = 0;
-    let nextPublicApiProbeAt = Date.now();
-    let previousPreordersCapability = null;
+    let probing = false;
 
     const schedule = (delay) => {
-      if (active) timer = window.setTimeout(probe, delay);
+      if (!active) return;
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        void probe();
+      }, delay);
     };
 
     async function probe() {
-      if (!active) return;
+      if (!active || probing) return;
+      if (document.hidden) {
+        schedule(HEALTH_CHECK_INTERVAL);
+        return;
+      }
+
+      probing = true;
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), HEALTH_TIMEOUT);
-
       try {
         const response = await fetch(`${API_BASE_URL}/health`, {
           method: "GET",
@@ -120,54 +114,7 @@ export function ApiAvailabilityGate({ children }) {
           throw new Error("API health contract did not match");
         }
 
-        const supportsPreorders = result?.features?.preorders === true;
-        if (supportsPreorders !== previousPreordersCapability) {
-          previousPreordersCapability = supportsPreorders;
-          nextPublicApiProbeAt = Date.now();
-        }
-        const publicApiProbePaths = supportsPreorders
-          ? [...PUBLIC_API_PROBE_PATHS, "/preorders"]
-          : PUBLIC_API_PROBE_PATHS;
-
-        window.clearTimeout(timeout);
-
-        if (Date.now() >= nextPublicApiProbeAt) {
-          const probeController = new AbortController();
-          const probeTimeout = window.setTimeout(
-            () => probeController.abort(),
-            PUBLIC_API_PROBE_TIMEOUT,
-          );
-          try {
-            await Promise.all(
-              publicApiProbePaths.map(async (path) => {
-                const probeResponse = await fetch(`${API_BASE_URL}${path}`, {
-                  method: "GET",
-                  cache: "no-store",
-                  credentials: "omit",
-                  headers: { Accept: "application/json" },
-                  signal: probeController.signal,
-                });
-                if (!probeResponse.ok) throw new Error("Public API route failed");
-                if (!probeResponse.headers.get("content-type")?.toLowerCase().includes("application/json")) {
-                  throw new Error("Public API route returned a non-JSON response");
-                }
-                const probeResult = await probeResponse.json();
-                if (probeResult?.success !== true || !Object.prototype.hasOwnProperty.call(probeResult, "data")) {
-                  throw new Error("Public API route contract did not match");
-                }
-              }),
-            );
-            nextPublicApiProbeAt = Date.now() + PUBLIC_API_PROBE_INTERVAL;
-          } catch (error) {
-            probeController.abort();
-            throw error;
-          } finally {
-            window.clearTimeout(probeTimeout);
-          }
-        }
-
         if (!active) return;
-
         failures = 0;
         availableOnce.current = true;
         setAvailability("available");
@@ -185,12 +132,24 @@ export function ApiAvailabilityGate({ children }) {
         );
       } finally {
         window.clearTimeout(timeout);
+        probing = false;
       }
     }
 
+    const retryWhenAvailable = () => {
+      if (!active || document.hidden) return;
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+      void probe();
+    };
+
+    window.addEventListener("online", retryWhenAvailable);
+    document.addEventListener("visibilitychange", retryWhenAvailable);
     void probe();
     return () => {
       active = false;
+      window.removeEventListener("online", retryWhenAvailable);
+      document.removeEventListener("visibilitychange", retryWhenAvailable);
       if (timer !== null) window.clearTimeout(timer);
     };
   }, []);
