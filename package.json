@@ -15,16 +15,16 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@phosphor-icons/react": "^2.1.10",
-    "dompurify": "^3.5.1",
+    "dompurify": "^3.5.2",
     "motion": "^14.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-google-recaptcha": "^3.1.0",
-    "react-router-dom": "^7.18.5"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.1.2",
-    "vite": "^8.3.7"
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.5"
   },
   "license": "UNLICENSED",
   "engines": {
