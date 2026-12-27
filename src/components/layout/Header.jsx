@@ -152,7 +152,12 @@ export function Header({ onOpenSearch, searchOpen = false }) {
               type="button"
               className="site-header__search"
               aria-label={t("nav.search")}
-              onClick={onOpenSearch}
+              onClick={() => {
+                setMobileOpen(false);
+                setAccountOpen(false);
+                setLanguageOpen(false);
+                onOpenSearch?.();
+              }}
             >
               <MagnifyingGlass weight="bold" />
               <span>{t("nav.search")}</span>
@@ -167,7 +172,11 @@ export function Header({ onOpenSearch, searchOpen = false }) {
                 <button
                   type="button"
                   className="site-header__account-pill"
-                  onClick={() => setAccountOpen((v) => !v)}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setLanguageOpen(false);
+                    setAccountOpen((v) => !v);
+                  }}
                   aria-expanded={accountOpen}
                   aria-label={t("Account menu")}
                 >
@@ -184,46 +193,50 @@ export function Header({ onOpenSearch, searchOpen = false }) {
                   )}
                   <CaretDown weight="bold" size={13} />
                 </button>
-                {accountOpen && (
-                  <div className="site-header__dropdown">
-                    <Link to="/account#account" onClick={() => setAccountOpen(false)}>
-                      <Gear weight="bold" />
-                      {t("Settings")}
+                <div
+                  className={`site-header__dropdown MC_mobileUtilityMenu${accountOpen ? " MC_mobileUtilityMenu--open" : ""}`}
+                  aria-hidden={!accountOpen}
+                  inert={accountOpen ? undefined : ""}
+                >
+                  <Link to="/account#account" onClick={() => setAccountOpen(false)} tabIndex={accountOpen ? 0 : -1}>
+                    <Gear weight="bold" />
+                    {t("Settings")}
+                  </Link>
+                  {user?.role === "admin" && (
+                    <Link to="/admin" onClick={() => setAccountOpen(false)} tabIndex={accountOpen ? 0 : -1}>
+                      <List weight="bold" />
+                      {t("Admin panel")}
                     </Link>
-                    {user?.role === "admin" && (
-                      <Link to="/admin" onClick={() => setAccountOpen(false)}>
-                        <List weight="bold" />
-                        {t("Admin panel")}
-                      </Link>
-                    )}
-                    <Link
-                      to={`/profile/${encodeURIComponent(user.username)}`}
-                      onClick={() => setAccountOpen(false)}
-                    >
-                      <UserCircle weight="bold" />
-                      {t("My profile")}
-                    </Link>
-                    <Link to="/library" onClick={() => setAccountOpen(false)}>
-                      <GameController weight="bold" />
-                      {t("Your library")}
-                    </Link>
-                    <Link to="/wishlist" onClick={() => setAccountOpen(false)}>
-                      <Heart weight="bold" />
-                      {t("Wishlist")}
-                    </Link>
-                    <hr className="dropdown-divider" />
-                    <button
-                      type="button"
-                      className="btn btn--danger"
-                      onClick={signOut}
-                      disabled={signingOut}
-                      aria-busy={signingOut}
-                    >
-                      <SignOut weight="bold" />
-                      {t("Log out")}
-                    </button>
-                  </div>
-                )}
+                  )}
+                  <Link
+                    to={`/profile/${encodeURIComponent(user.username)}`}
+                    onClick={() => setAccountOpen(false)}
+                    tabIndex={accountOpen ? 0 : -1}
+                  >
+                    <UserCircle weight="bold" />
+                    {t("My profile")}
+                  </Link>
+                  <Link to="/library" onClick={() => setAccountOpen(false)} tabIndex={accountOpen ? 0 : -1}>
+                    <GameController weight="bold" />
+                    {t("Your library")}
+                  </Link>
+                  <Link to="/wishlist" onClick={() => setAccountOpen(false)} tabIndex={accountOpen ? 0 : -1}>
+                    <Heart weight="bold" />
+                    {t("Wishlist")}
+                  </Link>
+                  <hr className="dropdown-divider" />
+                  <button
+                    type="button"
+                    className="btn btn--danger"
+                    onClick={signOut}
+                    disabled={signingOut || !accountOpen}
+                    aria-busy={signingOut}
+                    tabIndex={accountOpen ? 0 : -1}
+                  >
+                    <SignOut weight="bold" />
+                    {t("Log out")}
+                  </button>
+                </div>
               </div>
             ) : (
               <Link to="/login" className="site-header__signin" aria-label={t("Sign in")}>
@@ -235,35 +248,45 @@ export function Header({ onOpenSearch, searchOpen = false }) {
               <button
                 type="button"
                 className="site-header__account-pill"
-                onClick={() => setLanguageOpen((open) => !open)}
+                onClick={() => {
+                  setMobileOpen(false);
+                  setAccountOpen(false);
+                  setLanguageOpen((open) => !open);
+                }}
                 aria-expanded={languageOpen}
                 aria-label={t("Change language")}
               >
                 <Globe size={24} weight="bold" />
               </button>
-              {languageOpen && (
-                <div className="site-header__dropdown" role="menu" aria-label={t("Language")}>
-                  {[
-                    ["en", "English"],
-                    ["es", "Español"],
-                    ["pt-BR", "Português (Brasil)"],
-                  ].map(([value, label]) => (
-                    <button
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={language === value}
-                      key={value}
-                      dir="ltr"
-                      onClick={() => {
-                        setLanguage(value);
-                        setLanguageOpen(false);
-                      }}
-                    >
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div
+                className={`site-header__dropdown MC_mobileUtilityMenu${languageOpen ? " MC_mobileUtilityMenu--open" : ""}`}
+                role="menu"
+                aria-label={t("Language")}
+                aria-hidden={!languageOpen}
+                inert={languageOpen ? undefined : ""}
+              >
+                {[
+                  ["en", "English"],
+                  ["es", "Español"],
+                  ["pt-BR", "Português (Brasil)"],
+                ].map(([value, label], index) => (
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={language === value}
+                    key={value}
+                    dir="ltr"
+                    tabIndex={languageOpen ? 0 : -1}
+                    style={{ "--mobile-menu-index": index }}
+                    onClick={() => {
+                      setLanguage(value);
+                      setLanguageOpen(false);
+                    }}
+                  >
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <button

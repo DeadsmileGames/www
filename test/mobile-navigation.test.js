@@ -75,3 +75,25 @@ test("mobile home hero keeps full-screen artwork with compact game controls", as
   assert.match(styles, /\.home > \.studio-landing\.rs-hero \.game-hero__description\s*\{[^}]*-webkit-line-clamp:\s*2;/s);
   assert.match(styles, /\.home > \.studio-landing\.rs-hero \.support-card \.btn\s*\{[^}]*min-height:\s*38px;/s);
 });
+
+
+test("mobile account, language, and search panels share the navigation menu motion", async () => {
+  const [header, search, styles] = await Promise.all([
+    readFile(new URL("../src/components/layout/Header.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/components/search/SearchOverlay.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/global.css", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(header, /MC_mobileUtilityMenu\$\{accountOpen \?/);
+  assert.match(header, /MC_mobileUtilityMenu\$\{languageOpen \?/);
+  assert.match(header, /aria-hidden=\{!accountOpen\}/);
+  assert.match(header, /aria-hidden=\{!languageOpen\}/);
+  assert.match(header, /inert=\{accountOpen \? undefined : ""\}/);
+  assert.match(header, /inert=\{languageOpen \? undefined : ""\}/);
+  assert.match(search, /search-overlay--closing/);
+  assert.match(search, /setTimeout\(\(\) => setClosing\(false\), 240\)/);
+  assert.match(styles, /\.site-header__account-wrap \.MC_mobileUtilityMenu--open\s*\{[^}]*max-height:\s*min\(560px, calc\(100dvh - 80px\)\);/s);
+  assert.match(styles, /\.site-header__account-wrap \.MC_mobileUtilityMenu--open > a,[\s\S]*?animation:\s*ds-mobile-link-in 220ms both;/);
+  assert.match(styles, /\.search-overlay\.search-overlay--closing\s*\{[^}]*animation:\s*ds-mobile-panel-exit 220ms ease-in both;/s);
+  assert.match(styles, /@media \(min-width: 761px\)\s*\{[^}]*\.MC_mobileUtilityMenu:not\(\.MC_mobileUtilityMenu--open\)\s*\{[^}]*display:\s*none;/s);
+});
