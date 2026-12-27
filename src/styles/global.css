@@ -7711,6 +7711,9 @@ main:has(.special-thanks-page) {
   display: grid;
   justify-items: center;
 }
+.about-editorial__intro .reveal {
+  width: min(100%, 900px);
+}
 .about-editorial__eyebrow {
   margin: 0 0 1.15rem;
   color: #ff7777;
