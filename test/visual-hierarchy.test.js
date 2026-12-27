@@ -65,6 +65,7 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/pages/About.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
 
   assert.match(about, /\.\/About\.css/);
