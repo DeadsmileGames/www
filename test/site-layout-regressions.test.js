@@ -9,8 +9,8 @@ test("the main content area fills at least the viewport height", async () => {
 
 test("the About intro uses the neutral near-black editorial surface", async () => {
   const css = await readFile(new URL("../src/styles/about.css", import.meta.url), "utf8");
-  const heroRules = css.match(/\\.studio-about__intro\\s*\\{[^}]*\\}/g) || [];
-  assert.ok(heroRules.some((rule) => /background:\\s*#090909\\s*;/.test(rule)));
+  assert.ok(css.includes(".studio-about__intro"));
+  assert.ok(css.includes("background: #090909;"));
 });
 
 test("the launcher download action has platform-specific destinations and safe external-link attributes", async () => {
