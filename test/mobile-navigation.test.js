@@ -9,7 +9,7 @@ test("mobile navigation exposes its control relationship and current route", asy
     readFile(new URL("../src/styles/global.css", import.meta.url), "utf8"),
   ]);
 
-  assert.ok(header.includes('aria-label={t("Open menu")}'));
+  assert.ok(header.includes('aria-label={t(mobileOpen ? "Close menu" : "Open menu")}'));
   assert.ok(header.includes('aria-controls="mobile-navigation"'));
   assert.ok(header.includes("aria-expanded={mobileOpen}"));
   assert.ok(header.includes("onClick={() => setMobileOpen((open) => !open)}"));
@@ -33,4 +33,28 @@ test("mobile navigation stays usable at short viewport heights and on narrow scr
   assert.match(styles, /overscroll-behavior: contain;/);
   assert.match(styles, /@media \(max-width: 360px\)[\s\S]*?\.site-header__actions \{\s*gap: 4px;/);
   assert.match(styles, /\.site-header__menu-toggle,[\s\S]*?min-width: 44px/);
+});
+
+test("mobile navigation expands below the header using the same surface and is not a modal drawer", async () => {
+  const [menu, styles, header] = await Promise.all([
+    readFile(new URL("../src/components/navigation/MobileMenu.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/global.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/components/layout/Header.jsx", import.meta.url), "utf8"),
+  ]);
+  assert.ok(menu.includes('id="mobile-navigation"'));
+  assert.ok(menu.includes("aria-hidden={!open}"));
+  assert.ok(!menu.includes('role="dialog"'));
+  assert.ok(!menu.includes("MC_mobileMenuDS_backdrop"));
+  assert.match(styles, /\.MC_mobileMenuDS\s*\{[^}]*top:\s*80px;[^}]*background:\s*#151515;/s);
+  assert.match(styles, /\.MC_mobileMenuDS--open\s*\{[^}]*max-height:\s*calc\(100dvh - 80px\);/s);
+  assert.match(styles, /prefers-reduced-motion:\s*reduce/);
+  assert.ok(header.includes('aria-label={t(mobileOpen ? "Close menu" : "Open menu")}'));
+});
+
+test("mobile layout defines consistent gutters, readable type, and touch-sized controls", async () => {
+  const css = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  assert.match(css, /--mobile-page-gutter:\s*clamp\(16px, 4\.5vw, 24px\)/);
+  assert.match(css, /min-height:\s*var\(--mobile-control-size\)/);
+  assert.match(css, /font-size:\s*16px/);
+  assert.match(css, /width:\s*calc\(100% - \(var\(--mobile-page-gutter\) \* 2\)\)/);
 });

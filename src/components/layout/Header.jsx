@@ -17,6 +17,7 @@ import {
   Heart,
   GameController,
   Globe,
+  X,
 } from "@phosphor-icons/react";
 
 export function Header({ onOpenSearch, searchOpen = false }) {
@@ -268,12 +269,12 @@ export function Header({ onOpenSearch, searchOpen = false }) {
             <button
               type="button"
               className="site-header__menu-toggle"
-              aria-label={t("Open menu")}
+              aria-label={t(mobileOpen ? "Close menu" : "Open menu")}
               aria-controls="mobile-navigation"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((open) => !open)}
             >
-              <List weight="bold" />
+              {mobileOpen ? <X weight="bold" /> : <List weight="bold" />}
             </button>
           </div>
         </div>
