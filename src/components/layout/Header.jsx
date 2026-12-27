@@ -236,7 +236,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
                     <SignOut weight="bold" />
                     {t("Log out")}
                   </button>
-                </div>}
+                </div>
               </div>
             ) : (
               <Link to="/login" className="site-header__signin" aria-label={t("Sign in")}>
@@ -286,7 +286,7 @@ export function Header({ onOpenSearch, searchOpen = false }) {
                     <span>{label}</span>
                   </button>
                 ))}
-              </div>}
+              </div>
             </div>
 
             <button
