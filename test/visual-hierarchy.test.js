@@ -85,3 +85,20 @@ test("About page keeps its original studio story and global brand surfaces stay 
   }
   assert.equal(messages.includes("Text, terminals, traps."), false);
 });
+
+
+test("copyright keeps normal text spacing while editorial micro-labels retain intentional tracking", async () => {
+  const hierarchy = await readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8");
+  const labelRule = hierarchy.match(/:where\(\.eyebrow, \.game-card__meta, \.game-meta dt, \.news-tile small\)\s*\{([^}]*)\}/);
+  const copyrightRule = hierarchy.match(/\.copyright\s*\{([^}]*)\}/);
+
+  assert.ok(labelRule, "editorial micro-label rule should remain explicitly scoped");
+  assert.match(labelRule[1], /letter-spacing:\s*0\.075em/);
+  assert.match(labelRule[1], /text-transform:\s*uppercase/);
+  assert.doesNotMatch(labelRule[1], /copyright/i);
+
+  assert.ok(copyrightRule, "copyright should have its own typography rule");
+  assert.match(copyrightRule[1], /letter-spacing:\s*normal/);
+  assert.match(copyrightRule[1], /text-transform:\s*none/);
+  assert.match(copyrightRule[1], /font-weight:\s*400/);
+});
