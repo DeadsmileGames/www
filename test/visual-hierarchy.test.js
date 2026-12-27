@@ -32,7 +32,6 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(hierarchy, /--ds-section-space:/);
   assert.match(hierarchy, /--ds-tracking-heading:/);
   assert.match(hierarchy, /--ds-tracking-label:\s*0\.075em/);
-  assert.match(hierarchy, /--ds-tracking-label:\s*0\.075em/);
   assert.match(hierarchy, /letter-spacing:\s*var/);
   assert.match(hierarchy, /@media \(max-width: 760px\)/);
   assert.match(hierarchy, /text-wrap: balance/);
