@@ -10,6 +10,8 @@
   --ds-wine: #351719;
   --ds-wine-soft: #281416;
   --ds-red: #e33b3b;
+  --ds-red-action: #c62828;
+  --ds-red-action-hover: #b3262d;
   --ds-red-hover: #ff4b4b;
   --ds-red-muted: #a83236;
   --ds-on-red: #ffffff;
@@ -80,7 +82,7 @@ button[type="submit"],
 .newsletter button,
 .content-state button {
   border-bottom-color: #8f2529;
-  background-color: var(--ds-red);
+  background-color: var(--ds-red-action);
   color: var(--ds-on-red);
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
@@ -90,7 +92,7 @@ button[type="submit"]:hover,
 .newsletter button:hover,
 .content-state button:hover {
   border-bottom-color: #a92d32;
-  background-color: var(--ds-red-hover);
+  background-color: var(--ds-red-action-hover);
   color: var(--ds-on-red);
 }
 
@@ -191,7 +193,7 @@ input[type="checkbox"] {
 }
 
 ::selection {
-  background: rgba(227, 59, 59, 0.72);
+  background: #a83236;
   color: #ffffff;
 }
 
