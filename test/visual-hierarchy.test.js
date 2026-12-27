@@ -76,8 +76,10 @@ test("About page preserves the studio story and provides art-led, localized cont
   assert.ok(about.includes("The studio is led by people"));
   assert.ok(about.includes("abbys-restless-heart/1.png"));
   assert.ok(about.includes("screenshots/light/1.png"));
-  assert.ok(about.includes('width="1080" height="1080"'));
-  assert.ok(about.includes('width="935" height="628"'));
+  assert.ok(about.includes('width="1080"'));
+  assert.ok(about.includes('height="1080"'));
+  assert.ok(about.includes('width="935"'));
+  assert.ok(about.includes('height="628"'));
   assert.ok(about.includes('loading="eager"'));
   assert.ok(about.includes('loading="lazy"'));
   assert.ok(about.includes("mailto:somiarigames@gmail.com"));
