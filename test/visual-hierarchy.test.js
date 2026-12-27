@@ -67,6 +67,8 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
   ]);
 
   assert.match(about, /\.\/About\.css/);
+  assert.match(about, /Text, terminals, traps\\./);
+  assert.doesNotMatch(about, /become part of people.s lives|simple idea|small studio, long memory/i);
   assert.match(about, /Pale Luna/);
   assert.match(about, /LIGHT/);
   assert.match(about, /Averna/);
