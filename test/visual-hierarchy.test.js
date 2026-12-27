@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 test("global visual hierarchy uses shared responsive type and spacing tokens", async () => {
-  const [entry, styles, menuStyles] = await Promise.all([
+  const [entry, styles, menuStyles, brandStyles] = await Promise.all([
     readFile(new URL("../src/main.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/header-utility-width.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
   ]);
 
   assert.match(entry, /\.\/styles\/hierarchy\.css/);
@@ -19,4 +20,8 @@ test("global visual hierarchy uses shared responsive type and spacing tokens", a
   assert.match(styles, /max-width: var\(--ds-reading-width\)/);
   assert.match(menuStyles, /width: 100%/);
   assert.match(menuStyles, /max-width: none/);
+  assert.match(brandStyles, /--ds-color-red:/);
+  assert.match(brandStyles, /--ds-color-wine:/);
+  assert.match(brandStyles, /\.btn--primary/);
+  assert.match(brandStyles, /\.section-heading h2::after/);
 });
