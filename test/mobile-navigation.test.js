@@ -65,3 +65,11 @@ test("mobile layout defines consistent gutters, readable type, and touch-sized c
   assert.doesNotMatch(mobilePass, /\.container\s*\{[^}]*display:\s*block;[^}]*padding:\s*0;/s);
   assert.match(css, /\.studio-section\s*\{\s*padding-block:\s*clamp\(48px, 12vw, 56px\);/);
 });
+
+
+test("mobile home hero stays content-sized instead of filling the viewport", async () => {
+  const styles = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero\s*\{[^}]*min-height:\s*0;[^}]*height:\s*auto;[^}]*padding:\s*104px 0 32px;/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.support-card\.support-contact-panel\s*\{[^}]*min-height:\s*0;[^}]*height:\s*auto;/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.rs-hero__title\s*\{[^}]*min-height:\s*0;/s);
+});
