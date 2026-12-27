@@ -1,115 +1,110 @@
 import { useLanguage } from "../context/LanguageContext";
 import { Reveal } from "../components/ui/Reveal";
 import { Link } from "react-router-dom";
+import "../styles/about.css";
 
 export function About() {
   const { t } = useLanguage();
 
   return (
-    <div className="about-editorial">
-      <header className="about-editorial__intro">
-        <div className="container">
+    <div className="studio-about">
+      <header className="studio-about__intro">
+        <div className="container studio-about__intro-inner">
           <Reveal>
-            <p className="about-editorial__eyebrow">{t("Independent game studio")}</p>
-            <img
-              className="about-editorial__logo"
-              src="/assets/branding/fullLogo.svg"
-              alt="Deadsmile Games"
-              width="420"
-              height="140"
-            />
-            <h1>{t("We make games that leave a mark.")}</h1>
-            <p className="about-editorial__lead">
-              {t("Deadsmile Games is an independent studio creating distinctive worlds, thoughtful challenges and experiences worth remembering.")}
+            <p className="studio-about__eyebrow">{t("Independent game studio")}</p>
+            <h1>{t("Create Worlds. Explore beyond.")}</h1>
+            <p className="studio-about__lead">
+              {t("Deadsmile Games was founded by Lucas Eduardo Duarte Pereira with a simple idea: build games that become part of people's lives, not just something they finish and forget.")}
             </p>
           </Reveal>
+          <div className="studio-about__wordmark" aria-label="Deadsmile Games">
+            <img src="/assets/branding/fullLogo.svg" alt="" width="420" height="140" />
+          </div>
         </div>
       </header>
-
-      <div className="about-editorial__main">
-        <section className="about-editorial__work" aria-labelledby="about-work-title">
-          <div className="container">
-            <Reveal>
-              <div className="about-editorial__section-heading">
-                <p className="about-editorial__eyebrow">{t("A look inside our worlds")}</p>
-                <h2 id="about-work-title">{t("Different worlds. One point of view.")}</h2>
+      <section className="studio-about__work" aria-labelledby="studio-about-work-title">
+        <div className="container">
+          <Reveal>
+            <div className="studio-about__section-head">
+              <p className="studio-about__eyebrow">{t("Our games")}</p>
+              <h2 id="studio-about-work-title">{t("Different worlds. One point of view.")}</h2>
+            </div>
+          </Reveal>
+          <Reveal>
+            <article className="studio-about__project">
+              <Link className="studio-about__project-image studio-about__project-image--primary" to="/games" aria-label={t("Discover Averna")}>
+                <img src="/assets/games/screenshots/abbys-restless-heart/1.png" alt={t("Averna — a scene from the game")} width="1280" height="720" loading="eager" fetchPriority="high" />
+              </Link>
+              <div className="studio-about__project-copy">
+                <p className="studio-about__eyebrow">{t("Our games")}</p>
+                <h3>Averna</h3>
+                <p>{t("A labyrinth of ancient ruins and deadly traps, built around exploration, precision and discovery.")}</p>
+                <Link className="studio-about__link" to="/games">{t("Discover Averna")} <span aria-hidden="true">↗</span></Link>
               </div>
-            </Reveal>
-
-            <Reveal>
-              <article className="about-project about-project--averna">
-                <Link className="about-project__image-link" to="/games" aria-label={t("Discover Averna")}>
-                  <img
-                    src="/assets/games/screenshots/abbys-restless-heart/1.png"
-                    alt={t("Averna — a scene from the game")}
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="about-project__copy">
-                  <p className="about-editorial__eyebrow">{t("Our games")}</p>
-                  <h3>Averna</h3>
-                  <p>{t("A labyrinth of ancient ruins and deadly traps, built around exploration, precision and discovery.")}</p>
-                  <Link className="about-editorial__text-link" to="/games">
-                    {t("Discover Averna")} <span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-
-            <Reveal>
-              <article className="about-project about-project--light">
-                <Link className="about-project__image-link" to="/games" aria-label={t("Discover Light")}>
-                  <img
-                    src="/assets/games/screenshots/light/1.png"
-                    alt={t("Light — a scene from the game")}
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="about-project__copy">
-                  <p className="about-editorial__eyebrow">{t("A different kind of journey")}</p>
-                  <h3>Light</h3>
-                  <p>{t("A compact PICO-8 adventure shaped by atmosphere, experimentation and the feeling of finding your way.")}</p>
-                  <Link className="about-editorial__text-link" to="/games">
-                    {t("Discover Light")} <span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="about-editorial__story">
-          <div className="container about-editorial__story-inner">
-            <Reveal>
-              <p className="about-editorial__eyebrow">{t("Why we create")}</p>
-              <h2>{t("A small studio, driven by curiosity and care.")}</h2>
-            </Reveal>
-            <Reveal>
-              <div className="about-editorial__story-copy">
-                <p>{t("Deadsmile Games began with a personal desire to make games independently and give each project its own identity. We start with a feeling, then shape the mechanics, characters and places around it.")}</p>
-                <p>{t("We believe a game can be more than a moment of distraction. It can challenge you, surprise you and stay in your memory long after you put the controller down.")}</p>
-                <p>{t("As an independent studio, we keep learning with every release. Player feedback and the community around our games help us see what can be better and what deserves to grow.")}</p>
+              <div className="studio-about__project-image studio-about__project-image--secondary">
+                <img src="/assets/games/screenshots/abbys-restless-heart/2.png" alt={t("A second glimpse into Averna")} width="1280" height="720" loading="lazy" />
               </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="about-editorial__contact">
-          <div className="container">
-            <Reveal>
-              <p className="about-editorial__eyebrow">{t("Stay in touch")}</p>
-              <h2>{t("The next story is still being written.")}</h2>
-              <p>{t("Follow our work, explore our games or get in touch. We'd love to hear from you.")}</p>
-              <div className="about-editorial__actions">
-                <Link className="btn btn--primary" to="/games">{t("Explore our games")}</Link>
-                <a className="about-editorial__text-link" href="mailto:deadsmilegames@gmail.com">
-                  {t("Contact the studio")} <span aria-hidden="true">↗</span>
-                </a>
+            </article>
+          </Reveal>
+          <Reveal>
+            <article className="studio-about__project studio-about__project--reverse">
+              <Link className="studio-about__project-image studio-about__project-image--primary" to="/games" aria-label={t("Discover Light")}>
+                <img src="/assets/games/screenshots/light/1.png" alt={t("Light — a scene from the game")} width="1280" height="720" loading="lazy" />
+              </Link>
+              <div className="studio-about__project-copy">
+                <p className="studio-about__eyebrow">{t("A different kind of journey")}</p>
+                <h3>Light</h3>
+                <p>{t("A compact PICO-8 adventure shaped by atmosphere, experimentation and the feeling of finding your way.")}</p>
+                <Link className="studio-about__link" to="/games">{t("Discover Light")} <span aria-hidden="true">↗</span></Link>
               </div>
-            </Reveal>
+              <div className="studio-about__project-image studio-about__project-image--secondary">
+                <img src="/assets/games/screenshots/light/2.png" alt={t("A second glimpse into Light")} width="1280" height="720" loading="lazy" />
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+      <section className="studio-about__story" aria-labelledby="studio-about-story-title">
+        <div className="container studio-about__story-inner">
+          <Reveal>
+            <p className="studio-about__eyebrow">{t("Why we create")}</p>
+            <h2 id="studio-about-story-title">{t("A small studio, driven by curiosity and care.")}</h2>
+          </Reveal>
+          <Reveal>
+            <div className="studio-about__story-copy">
+              <p>{t("What started as a personal vision became a studio focused on worlds with feeling, challenge and memory. Deadsmile exists to create games that players carry with them: stories they talk about, mechanics they learn deeply, and moments that feel personal.")}</p>
+              <p>{t("The studio is led by people: the fans, players and community around each project. Their feedback, patience, theories and love for the games shape what Deadsmile becomes next.")}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="studio-about__contact" aria-labelledby="studio-about-contact-title">
+        <div className="container">
+          <Reveal>
+            <p className="studio-about__eyebrow">{t("Stay in touch")}</p>
+            <h2 id="studio-about-contact-title">{t("The next story is still being written.")}</h2>
+            <p className="studio-about__contact-lead">{t("Follow our work, explore our games or get in touch. We'd love to hear from you.")}</p>
+          </Reveal>
+          <div className="studio-about__contact-grid">
+            <div>
+              <h3>{t("General enquiries")}</h3>
+              <a className="studio-about__link" href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>
+            </div>
+            <div>
+              <h3>{t("Player support")}</h3>
+              <Link className="studio-about__link" to="/support">{t("Visit support")} <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div>
+              <h3>{t("Follow our work")}</h3>
+              <div className="studio-about__socials">
+                <a href="https://instagram.com/deadsmilegames" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+                <a href="https://deadsml.itch.io" target="_blank" rel="noopener noreferrer">itch.io <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/deadsmilegames" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
