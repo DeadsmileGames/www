@@ -1,7 +1,12 @@
 /* About page — editorial layout, built from the site's existing dark/red tokens. */
 .about-page {
+  width: 100%;
   --about-rule: rgba(227, 59, 59, 0.34);
   color: var(--color-text, #f2eeee);
+}
+
+.about-page .container {
+  width: min(88%, 1120px);
 }
 
 .about-page__masthead {
@@ -204,6 +209,10 @@
 }
 
 @media (max-width: 760px) {
+  .about-page .container {
+    width: calc(100% - 40px);
+  }
+
   .about-page__masthead {
     min-height: 0;
     padding: 112px 0 66px;
