@@ -47,7 +47,7 @@ export function About() {
         </div>
       </header>
 
-      <main className="about-page__content">
+      <div className="about-page__content">
         <section className="container about-page__statement">
           <p>
             {t("From Pale Luna's interactive fiction to LIGHT's terminal horror and Averna's PICO-8 platforming, each game starts somewhere different. The common thread is hands-on development: writing the rules, building the systems, shaping the atmosphere and revisiting the details after players get their hands on it.")}
@@ -100,7 +100,7 @@ export function About() {
             </Link>
           </div>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }
