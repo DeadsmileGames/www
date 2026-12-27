@@ -139,18 +139,15 @@
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 119, 119, 0.45);
+  text-underline-offset: 5px;
   transition: color 160ms ease;
 }
 
 .about-page__project > a:hover,
 .about-page__process-copy > a:hover {
   color: #ff7777;
-}
-
-.about-page__project > a span,
-.about-page__process-copy > a span {
-  color: #ff7777;
-  font-size: 18px;
 }
 
 .about-page__process {
