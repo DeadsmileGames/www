@@ -57,4 +57,11 @@ test("mobile layout defines consistent gutters, readable type, and touch-sized c
   assert.match(css, /min-height:\s*var\(--mobile-control-size\)/);
   assert.match(css, /font-size:\s*16px/);
   assert.match(css, /width:\s*calc\(100% - \(var\(--mobile-page-gutter\) \* 2\)\)/);
+  assert.match(css, /\.page-transition > \.container,[\s\S]*?box-sizing:\s*border-box;/);
+  const mobilePassStart = css.indexOf("/* Mobile layout pass — scoped spacing; preserve page-specific layout and rhythm. */");
+  const mobilePassEnd = css.indexOf("/* The mobile navigation is a continuation of the header, not a modal drawer. */", mobilePassStart);
+  assert.ok(mobilePassStart >= 0 && mobilePassEnd > mobilePassStart);
+  const mobilePass = css.slice(mobilePassStart, mobilePassEnd);
+  assert.doesNotMatch(mobilePass, /\.container\s*\{[^}]*display:\s*block;[^}]*padding:\s*0;/s);
+  assert.match(css, /\.studio-section\s*\{\s*padding-block:\s*clamp\(48px, 12vw, 56px\);/);
 });
