@@ -65,31 +65,30 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
 });
 
 
-test("About page uses the editorial studio story and translated copy", async () => {
-  const [about, brandStyles, messages] = await Promise.all([
+test("About page preserves the studio story and provides art-led, localized content", async () => {
+  const [about, aboutStyles, messages] = await Promise.all([
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
-    readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/about.css", import.meta.url), "utf8"),
     readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
-
-  assert.match(about, /about-editorial__intro/);
-  assert.match(about, /about-editorial__work/);
-  assert.match(about, /about-editorial__story/);
-  assert.match(about, /about-editorial__contact/);
-  assert.match(about, /Averna/);
-  assert.match(about, /Light/);
+  assert.match(about, /Deadsmile Games was founded by Lucas Eduardo Duarte Pereira/);
+  assert.match(about, /What started as a personal vision/);
+  assert.match(about, /The studio is led by people/);
+  assert.match(about, /abbys-restless-heart\\/1\\.png/);
+  assert.match(about, /screenshots\\/light\\/1\\.png/);
+  assert.match(about, /loading="eager"/);
   assert.match(about, /loading="lazy"/);
   assert.match(about, /mailto:deadsmilegames@gmail.com/);
-  assert.match(about, /Reveal/);
-  assert.doesNotMatch(about, /studio-page__grid|studio-page__closing|<main/);
-  assert.doesNotMatch(brandStyles, /gradient/i);
-
+  assert.match(about, /to="\\/support"/);
+  assert.match(about, /rel="noopener noreferrer"/);
+  assert.match(aboutStyles, /@media \\(max-width: 760px\\)/);
+  assert.match(aboutStyles, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(about, /<main/);
   const catalogs = JSON.parse(messages);
   for (const locale of ["pt-BR", "es"]) {
-    assert.ok(catalogs[locale]["We make games that leave a mark."]);
-    assert.ok(catalogs[locale]["Different worlds. One point of view."]);
-    assert.ok(catalogs[locale]["A small studio, driven by curiosity and care."]);
-    assert.ok(catalogs[locale]["Contact the studio"]);
+    for (const key of ["General enquiries", "Player support", "Follow our work", "What started as a personal vision became a studio focused on worlds with feeling, challenge and memory. Deadsmile exists to create games that players carry with them: stories they talk about, mechanics they learn deeply, and moments that feel personal."]) {
+      assert.ok(catalogs[locale][key], `missing ${locale} translation: ${key}`);
+    }
   }
 });
 
