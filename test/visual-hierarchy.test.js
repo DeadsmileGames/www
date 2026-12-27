@@ -21,6 +21,7 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
     readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/header-utility-width.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
 
   assert.match(entry, /\.\/styles\/hierarchy\.css/);
@@ -60,7 +61,7 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
 
 
 test("About page uses the studio identity and keeps brand surfaces gradient-free", async () => {
-  const [about, aboutStyles, brandStyles] = await Promise.all([
+  const [about, aboutStyles, brandStyles, messages] = await Promise.all([
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/pages/About.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
@@ -76,4 +77,11 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
   assert.doesNotMatch(about, /<main className=/);
   assert.doesNotMatch(aboutStyles, /gradient/i);
   assert.doesNotMatch(brandStyles, /gradient/i);
+
+  const catalogs = JSON.parse(messages);
+  for (const locale of ["en", "pt-BR", "es"]) {
+    assert.equal(catalogs[locale]["Text, terminals, traps."].length > 0, true);
+    assert.equal(catalogs[locale]["The work between releases."].length > 0, true);
+  }
+  assert.doesNotMatch(messages, /become part of people.s lives|worlds with feeling, challenge and memory|small studio, long memory/i);
 });
