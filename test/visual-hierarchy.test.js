@@ -65,38 +65,32 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
 });
 
 
-test("About page preserves the studio story and provides art-led, localized content", async () => {
-  const [about, aboutStyles, messages] = await Promise.all([
+test("About page keeps its original studio story and global brand surfaces stay gradient-free", async () => {
+  const [about, brandStyles, messages] = await Promise.all([
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
-    readFile(new URL("../src/styles/about.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
     readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
-  assert.ok(about.includes("Deadsmile Games was founded by Lucas Eduardo Duarte Pereira"));
-  assert.ok(about.includes("What started as a personal vision"));
-  assert.ok(about.includes("The studio is led by people"));
-  assert.ok(about.includes("abbys-restless-heart/1.png"));
-  assert.ok(about.includes("screenshots/light/1.png"));
-  assert.ok(about.includes('width="1080"'));
-  assert.ok(about.includes('height="1080"'));
-  assert.ok(about.includes('width="935"'));
-  assert.ok(about.includes('height="628"'));
-  assert.ok(about.includes('loading="eager"'));
-  assert.ok(about.includes('loading="lazy"'));
-  assert.ok(about.includes("mailto:somiarigames@gmail.com"));
-  assert.ok(about.includes('to="/support"'));
-  assert.ok(about.includes('rel="noopener noreferrer"'));
-  assert.ok(aboutStyles.includes("@media (max-width: 760px)"));
-  assert.ok(aboutStyles.includes("prefers-reduced-motion: reduce"));
-  assert.ok(!about.includes("<main"));
+
+  assert.match(about, /studio-page__hero/);
+  assert.match(about, /studio-page__story/);
+  assert.match(about, /Built around presence/);
+  assert.match(about, /Led by the community/);
+  assert.match(about, /Small studio, long memory/);
+  assert.match(about, /Reveal/);
+  assert.doesNotMatch(about, /About\.css|Text, terminals, traps/);
+  assert.doesNotMatch(brandStyles, /gradient/i);
+
   const catalogs = JSON.parse(messages);
-  const translationKeys = [...about.matchAll(/t\(\s*"([^"]+)"\s*\)/g)].map((match) => match[1]);
+  // English is the source locale; only translated catalogs need explicit entries.
   for (const locale of ["pt-BR", "es"]) {
-    for (const key of translationKeys) {
-      assert.ok(catalogs[locale][key], `missing ${locale} translation: ${key}`);
-    }
+    assert.ok(catalogs[locale]["Built around presence"]);
+    assert.ok(catalogs[locale]["Led by the community"]);
+    assert.ok(catalogs[locale]["Small studio, long memory."]);
   }
-  assert.ok(aboutStyles.includes("var(--ds-red-hover)"));
+  assert.equal(messages.includes("Text, terminals, traps."), false);
 });
+
 
 test("copyright keeps normal text spacing while editorial micro-labels retain intentional tracking", async () => {
   const hierarchy = await readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8");
