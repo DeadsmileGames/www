@@ -31,9 +31,9 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(hierarchy, /--ds-type-h2:/);
   assert.match(hierarchy, /--ds-section-space:/);
   assert.match(hierarchy, /--ds-tracking-heading:/);
-  assert.match(hierarchy, /--ds-tracking-label:/);
-  assert.match(hierarchy, /--ds-tracking-label:\\s*0\\.075em/);
-  assert.match(hierarchy, /letter-spacing:\\s*var/);
+  assert.match(hierarchy, /--ds-tracking-label:\s*0\.075em/);
+  assert.match(hierarchy, /--ds-tracking-label:\s*0\.075em/);
+  assert.match(hierarchy, /letter-spacing:\s*var/);
   assert.match(hierarchy, /@media \(max-width: 760px\)/);
   assert.match(hierarchy, /text-wrap: balance/);
   assert.match(hierarchy, /max-width: var\(--ds-reading-width\)/);
@@ -44,6 +44,8 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(brandStyles, /--color-background-alt: var\(--ds-charcoal\)/);
   assert.match(brandStyles, /--color-surface: var\(--ds-surface\)/);
   assert.match(brandStyles, /--color-accent: var\(--ds-red\)/);
+  assert.match(brandStyles, /--color-success:/);
+  assert.doesNotMatch(globalStyles, /^\s*--color-[\w-]+\s*:/m, "semantic color tokens should have one source of truth");
   assert.match(brandStyles, /--ds-wine:/);
   assert.match(brandStyles, /--ds-red-hover:/);
   assert.match(brandStyles, /--ds-red-action: #c62828/);
@@ -97,7 +99,7 @@ test("copyright keeps normal text spacing while editorial micro-labels retain in
   const copyrightRule = hierarchy.match(/\.copyright\s*\{([^}]*)\}/);
 
   assert.ok(labelRule, "editorial micro-label rule should remain explicitly scoped");
-  assert.match(labelRule[1], /letter-spacing:\s*0\.075em/);
+  assert.match(labelRule[1], /letter-spacing:\s*var/);
   assert.match(labelRule[1], /text-transform:\s*uppercase/);
   assert.doesNotMatch(labelRule[1], /copyright/i);
 
