@@ -63,8 +63,6 @@ export function About() {
                     src="/assets/games/screenshots/light/1.png"
                     alt={t("Light — a scene from the game")}
                     loading="lazy"
-                    width="1280"
-                    height="720"
                   />
                 </Link>
                 <div className="about-project__copy">
