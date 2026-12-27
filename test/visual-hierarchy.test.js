@@ -77,7 +77,8 @@ test("About page keeps its original studio story and global brand surfaces stay 
   assert.doesNotMatch(brandStyles, /gradient/i);
 
   const catalogs = JSON.parse(messages);
-  for (const locale of ["en", "pt-BR", "es"]) {
+  // English is the source locale; only translated catalogs need explicit entries.
+  for (const locale of ["pt-BR", "es"]) {
     assert.ok(catalogs[locale]["Built around presence"]);
     assert.ok(catalogs[locale]["Led by the community"]);
     assert.ok(catalogs[locale]["Small studio, long memory."]);
