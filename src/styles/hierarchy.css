@@ -59,12 +59,21 @@ body h4 {
   max-width: var(--ds-reading-width);
 }
 
-:where(.eyebrow, .game-card__meta, .game-meta dt, .news-tile small, .copyright) {
+:where(.eyebrow, .game-card__meta, .game-meta dt, .news-tile small) {
   font-size: 0.75rem;
   line-height: 1.45;
   font-weight: 600;
   letter-spacing: 0.075em;
   text-transform: uppercase;
+}
+
+/* Legal and ownership metadata should read like normal text, not a tracked label. */
+.copyright {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* Page headers share one reading order across the site's editorial and product pages. */
