@@ -1,17 +1,5 @@
 @import "./website.css";
 :root {
-  --color-background: #0f0f0f;
-  --color-background-alt: #181818;
-  --color-surface: #202020;
-  --color-surface-secondary: #292929;
-  --color-text: #f0f0f0;
-  --color-text-secondary: #b8b8b8;
-  --color-text-muted: #a0a0a0;
-  --color-border: #3d3d3d;
-  --color-border-strong: #666;
-  --color-accent: #f0f0f0;
-  --color-danger: #ff9f9f;
-  --color-success: #a8ddb2;
   --font-display: "Berlin Sans FB Demi", Poppins, sans-serif;
   --font-body: Poppins, "Berlin Sans FB Demi", sans-serif;
   --header-height: 76px;
@@ -25,12 +13,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 95px;
-  background: #0f0f0f;
+  background: var(--color-background);
 }
 body {
   margin: 0;
-  background: #0f0f0f;
-  color: #f0f0f0;
+  background: var(--color-background);
+  color: var(--color-text);
   font: 16px/1.6 var(--font-body);
   opacity: 1;
   animation: fadeIn 1s ease-in-out forwards;

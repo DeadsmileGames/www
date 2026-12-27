@@ -31,6 +31,7 @@
   --color-border-strong: #765052;
   --color-accent: var(--ds-red);
   --color-danger: #ff8585;
+  --color-success: #a8ddb2;
 }
 
 /* Shared page chrome and navigation */

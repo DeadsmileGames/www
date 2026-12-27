@@ -16,12 +16,12 @@ function contrastRatio(foreground, background) {
 }
 
 test("global visual hierarchy and brand system use shared responsive tokens", async () => {
-  const [entry, hierarchy, menuStyles, brandStyles] = await Promise.all([
+  const [entry, hierarchy, menuStyles, brandStyles, globalStyles] = await Promise.all([
     readFile(new URL("../src/main.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/header-utility-width.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
-    readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/global.css", import.meta.url), "utf8"),
   ]);
 
   assert.match(entry, /\.\/styles\/hierarchy\.css/);
@@ -30,6 +30,9 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(hierarchy, /--ds-type-h1:/);
   assert.match(hierarchy, /--ds-type-h2:/);
   assert.match(hierarchy, /--ds-section-space:/);
+  assert.match(hierarchy, /--ds-tracking-heading:/);
+  assert.match(hierarchy, /--ds-tracking-label:\s*0\.075em/);
+  assert.match(hierarchy, /letter-spacing:\s*var/);
   assert.match(hierarchy, /@media \(max-width: 760px\)/);
   assert.match(hierarchy, /text-wrap: balance/);
   assert.match(hierarchy, /max-width: var\(--ds-reading-width\)/);
@@ -40,6 +43,8 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(brandStyles, /--color-background-alt: var\(--ds-charcoal\)/);
   assert.match(brandStyles, /--color-surface: var\(--ds-surface\)/);
   assert.match(brandStyles, /--color-accent: var\(--ds-red\)/);
+  assert.match(brandStyles, /--color-success:/);
+  assert.doesNotMatch(globalStyles, /^\s*--color-[\w-]+\s*:/m, "semantic color tokens should have one source of truth");
   assert.match(brandStyles, /--ds-wine:/);
   assert.match(brandStyles, /--ds-red-hover:/);
   assert.match(brandStyles, /--ds-red-action: #c62828/);
@@ -84,4 +89,21 @@ test("About page keeps its original studio story and global brand surfaces stay 
     assert.ok(catalogs[locale]["Small studio, long memory."]);
   }
   assert.equal(messages.includes("Text, terminals, traps."), false);
+});
+
+
+test("copyright keeps normal text spacing while editorial micro-labels retain intentional tracking", async () => {
+  const hierarchy = await readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8");
+  const labelRule = hierarchy.match(/:where\(\.eyebrow, \.game-card__meta, \.game-meta dt, \.news-tile small\)\s*\{([^}]*)\}/);
+  const copyrightRule = hierarchy.match(/\.copyright\s*\{([^}]*)\}/);
+
+  assert.ok(labelRule, "editorial micro-label rule should remain explicitly scoped");
+  assert.match(labelRule[1], /letter-spacing:\s*var/);
+  assert.match(labelRule[1], /text-transform:\s*uppercase/);
+  assert.doesNotMatch(labelRule[1], /copyright/i);
+
+  assert.ok(copyrightRule, "copyright should have its own typography rule");
+  assert.match(copyrightRule[1], /letter-spacing:\s*normal/);
+  assert.match(copyrightRule[1], /text-transform:\s*none/);
+  assert.match(copyrightRule[1], /font-weight:\s*400/);
 });

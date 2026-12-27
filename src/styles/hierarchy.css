@@ -10,12 +10,16 @@
   --ds-leading-display: 0.96;
   --ds-leading-heading: 1.08;
   --ds-leading-body: 1.68;
+  --ds-tracking-heading: -0.025em;
+  --ds-tracking-heading-mobile: -0.02em;
+  --ds-tracking-subheading-mobile: -0.018em;
+  --ds-tracking-card-title: -0.015em;
+  --ds-tracking-label: 0.075em;
   --ds-reading-width: 68ch;
   --ds-copy-width: 58ch;
   --ds-section-space: clamp(4rem, 8vw, 7rem);
   --ds-section-gap: clamp(1.5rem, 3vw, 2.5rem);
   --ds-content-gap: clamp(1rem, 2vw, 1.5rem);
-  --ds-brand-red: #ff4545;
 }
 
 /* A compact, predictable type scale: hierarchy comes from size, weight and spacing. */
@@ -23,7 +27,7 @@
   text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--ds-tracking-heading);
 }
 
 body h1 {
@@ -59,12 +63,21 @@ body h4 {
   max-width: var(--ds-reading-width);
 }
 
-:where(.eyebrow, .game-card__meta, .game-meta dt, .news-tile small, .copyright) {
+:where(.eyebrow, .game-card__meta, .game-meta dt, .news-tile small) {
   font-size: 0.75rem;
   line-height: 1.45;
   font-weight: 600;
-  letter-spacing: 0.075em;
+  letter-spacing: var(--ds-tracking-label);
   text-transform: uppercase;
+}
+
+/* Legal and ownership metadata should read like normal text, not a tracked label. */
+.copyright {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* Page headers share one reading order across the site's editorial and product pages. */
@@ -123,7 +136,7 @@ body h4 {
 :root .game-card__title, :root .video-tile h3, :root .news-tile h3, :root .game-video-card strong {
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--ds-tracking-card-title);
 }
 
 :where(.game-card__meta, .video-tile .eyebrow, .news-tile small) {
@@ -160,8 +173,8 @@ body h4 {
     --ds-reading-width: 100%;
   }
 
-  body h1 { letter-spacing: -0.02em; }
-  body h2 { letter-spacing: -0.018em; }
+  body h1 { letter-spacing: var(--ds-tracking-heading-mobile); }
+  body h2 { letter-spacing: var(--ds-tracking-subheading-mobile); }
   body p { line-height: 1.62; }
 
   :where(
