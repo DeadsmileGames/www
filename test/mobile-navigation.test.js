@@ -68,7 +68,7 @@ test("mobile layout defines consistent gutters, readable type, and touch-sized c
 
 
 test("mobile home hero keeps full-screen artwork with compact game controls", async () => {
-  const styles = await readFile(new URL("../styles/global.css", import.meta.url), "utf8");
+  const styles = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
   assert.match(styles, /\.home > \.studio-landing\.rs-hero\s*\{[^}]*min-height:\s*100svh;[^}]*height:\s*100svh;/s);
   assert.match(styles, /\.home > \.studio-landing\.rs-hero \.support-card\.support-contact-panel\s*\{[^}]*padding:\s*16px 18px;/s);
   assert.match(styles, /\.home > \.studio-landing\.rs-hero \.rs-hero__title\s*\{[^}]*font-size:\s*clamp\(24px, 6\.4vw, 30px\);/s);
