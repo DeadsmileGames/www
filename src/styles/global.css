@@ -7692,8 +7692,10 @@ main:has(.special-thanks-page) {
 
 
 /* Keep utility menus out of the desktop layout until explicitly opened. */
-.MC_mobileUtilityMenu:not(.MC_mobileUtilityMenu--open) {
-  display: none;
+@media (min-width: 761px) {
+  .MC_mobileUtilityMenu:not(.MC_mobileUtilityMenu--open) {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
