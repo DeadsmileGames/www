@@ -3,7 +3,7 @@
 .studio-about__intro { padding: clamp(8rem, 13vw, 11rem) 0 clamp(5rem, 9vw, 7.5rem); background: #090909; }
 .studio-about__intro-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(180px, .7fr); align-items: end; gap: clamp(2rem, 6vw, 6rem); }
 .studio-about__intro .reveal { max-width: 760px; }
-.studio-about__eyebrow { margin: 0 0 1rem; color: #ff7777; font-size: .72rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
+.studio-about__eyebrow { margin: 0 0 1rem; color: var(--ds-red-hover); font-size: .72rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
 .studio-about__intro h1 { max-width: 11ch; margin: 0 0 1.5rem; font-size: clamp(3.25rem, 7.5vw, 6.8rem); line-height: .94; letter-spacing: -.045em; text-wrap: balance; }
 .studio-about__lead { max-width: 54ch; margin: 0; color: var(--color-text-secondary); font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.8; }
 .studio-about__wordmark { display: flex; justify-content: flex-end; align-items: flex-end; }
@@ -26,7 +26,7 @@
 .studio-about__project-copy { grid-column: 2; grid-row: 1; align-self: end; padding-bottom: .75rem; }
 .studio-about__project-copy h3 { margin: 0 0 .8rem; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: .95; letter-spacing: -.04em; }
 .studio-about__project-copy > p:not(.studio-about__eyebrow) { max-width: 38ch; margin: 0 0 1.4rem; color: var(--color-text-secondary); line-height: 1.75; }
-.studio-about__link { display: inline-flex; align-items: center; gap: .55rem; color: #ff7777; font-size: .9rem; font-weight: 700; transition: color 160ms ease, gap 160ms ease; }
+.studio-about__link { display: inline-flex; align-items: center; gap: .55rem; color: var(--ds-red-hover); font-size: .9rem; font-weight: 700; transition: color 160ms ease, gap 160ms ease; }
 .studio-about__link:hover { gap: .8rem; color: #fff; }
 .studio-about__story { padding: clamp(5rem, 10vw, 9rem) 0; background: #171516; }
 .studio-about__story-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); gap: clamp(2rem, 8vw, 8rem); align-items: start; }
