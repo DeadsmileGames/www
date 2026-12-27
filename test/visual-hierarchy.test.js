@@ -80,7 +80,7 @@ test("About page preserves the studio story and provides art-led, localized cont
   assert.ok(about.includes('width="935" height="628"'));
   assert.ok(about.includes('loading="eager"'));
   assert.ok(about.includes('loading="lazy"'));
-  assert.ok(about.includes("mailto:deadsmilegames@gmail.com"));
+  assert.ok(about.includes("mailto:somiarigames@gmail.com"));
   assert.ok(about.includes('to="/support"'));
   assert.ok(about.includes('rel="noopener noreferrer"'));
   assert.ok(aboutStyles.includes("@media (max-width: 760px)"));
