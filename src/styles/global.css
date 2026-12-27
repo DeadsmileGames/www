@@ -7721,7 +7721,7 @@ main:has(.special-thanks-page) {
   text-transform: uppercase;
 }
 .about-editorial__logo {
-  width: min( min(420px, 68vw), 420px );
+  width: min(420px, 68vw);
   height: auto;
   max-height: 112px;
   object-fit: contain;
