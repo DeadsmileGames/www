@@ -33,7 +33,7 @@ export function About() {
           <Reveal>
             <article className="studio-about__project studio-about__project--averna">
               <Link className="studio-about__project-image studio-about__project-image--primary" to="/games" aria-label={t("Discover Averna")}>
-                <img src="/assets/games/screenshots/abbys-restless-heart/1.png" alt={t("Averna — a scene from the game")} width="1080" height="1080" loading="eager" fetchPriority="high" />
+                <img src="/assets/games/screenshots/abbys-restless-heart/1.png" alt={t("Averna — a scene from the game")} width="1080" height="1080" loading="eager" fetchPriority="high" decoding="async" />
               </Link>
               <div className="studio-about__project-copy">
                 <p className="studio-about__eyebrow">{t("Our games")}</p>
@@ -42,14 +42,14 @@ export function About() {
                 <Link className="studio-about__link" to="/games">{t("Discover Averna")} <span aria-hidden="true">↗</span></Link>
               </div>
               <div className="studio-about__project-image studio-about__project-image--secondary">
-                <img src="/assets/games/screenshots/abbys-restless-heart/2.png" alt={t("A second glimpse into Averna")} width="1080" height="1080" loading="lazy" />
+                <img src="/assets/games/screenshots/abbys-restless-heart/2.png" alt={t("A second glimpse into Averna")} width="1080" height="1080" loading="lazy" decoding="async" />
               </div>
             </article>
           </Reveal>
           <Reveal>
             <article className="studio-about__project studio-about__project--reverse studio-about__project--light">
               <Link className="studio-about__project-image studio-about__project-image--primary" to="/games" aria-label={t("Discover Light")}>
-                <img src="/assets/games/screenshots/light/1.png" alt={t("Light — a scene from the game")} width="935" height="628" loading="lazy" />
+                <img src="/assets/games/screenshots/light/1.png" alt={t("Light — a scene from the game")} width="935" height="628" loading="lazy" decoding="async" />
               </Link>
               <div className="studio-about__project-copy">
                 <p className="studio-about__eyebrow">{t("A different kind of journey")}</p>
@@ -58,7 +58,7 @@ export function About() {
                 <Link className="studio-about__link" to="/games">{t("Discover Light")} <span aria-hidden="true">↗</span></Link>
               </div>
               <div className="studio-about__project-image studio-about__project-image--secondary">
-                <img src="/assets/games/screenshots/light/2.png" alt={t("A second glimpse into Light")} width="935" height="628" loading="lazy" />
+                <img src="/assets/games/screenshots/light/2.png" alt={t("A second glimpse into Light")} width="935" height="628" loading="lazy" decoding="async" />
               </div>
             </article>
           </Reveal>
