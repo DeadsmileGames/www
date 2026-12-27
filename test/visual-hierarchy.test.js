@@ -2,6 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+function relativeLuminance(hex) {
+  const channels = hex.match(/[\da-f]{2}/gi).map((channel) => parseInt(channel, 16) / 255);
+  const linear = channels.map((value) =>
+    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
+  );
+  return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+}
+
+function contrastRatio(foreground, background) {
+  const values = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
 test("global visual hierarchy and brand system use shared responsive tokens", async () => {
   const [entry, hierarchy, menuStyles, brandStyles] = await Promise.all([
     readFile(new URL("../src/main.jsx", import.meta.url), "utf8"),
@@ -28,6 +41,10 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(brandStyles, /--color-accent: var\(--ds-red\)/);
   assert.match(brandStyles, /--ds-wine:/);
   assert.match(brandStyles, /--ds-red-hover:/);
+  assert.match(brandStyles, /--ds-red-action: #c62828/);
+  assert.match(brandStyles, /--ds-red-action-hover: #b3262d/);
+  assert.ok(contrastRatio("#ffffff", "#c62828") >= 4.5, "primary action text must meet WCAG AA");
+  assert.ok(contrastRatio("#ffffff", "#b3262d") >= 4.5, "hover action text must meet WCAG AA");
 
   // Global component coverage and explicit component specificity prevent regressions
   // caused by :where() zero-specificity overrides.
