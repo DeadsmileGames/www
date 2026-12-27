@@ -65,32 +65,33 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
 });
 
 
-test("About page keeps its original studio story and global brand surfaces stay gradient-free", async () => {
+test("About page uses the editorial studio story and translated copy", async () => {
   const [about, brandStyles, messages] = await Promise.all([
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
     readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(about, /studio-page__hero/);
-  assert.match(about, /studio-page__story/);
-  assert.match(about, /Built around presence/);
-  assert.match(about, /Led by the community/);
-  assert.match(about, /Small studio, long memory/);
+  assert.match(about, /about-editorial__intro/);
+  assert.match(about, /about-editorial__work/);
+  assert.match(about, /about-editorial__story/);
+  assert.match(about, /about-editorial__contact/);
+  assert.match(about, /Averna/);
+  assert.match(about, /Light/);
+  assert.match(about, /loading="lazy"/);
+  assert.match(about, /mailto:deadsmilegames@gmail.com/);
   assert.match(about, /Reveal/);
-  assert.doesNotMatch(about, /About\.css|Text, terminals, traps/);
+  assert.doesNotMatch(about, /studio-page__grid|studio-page__closing|<main/);
   assert.doesNotMatch(brandStyles, /gradient/i);
 
   const catalogs = JSON.parse(messages);
-  // English is the source locale; only translated catalogs need explicit entries.
   for (const locale of ["pt-BR", "es"]) {
-    assert.ok(catalogs[locale]["Built around presence"]);
-    assert.ok(catalogs[locale]["Led by the community"]);
-    assert.ok(catalogs[locale]["Small studio, long memory."]);
+    assert.ok(catalogs[locale]["We make games that leave a mark."]);
+    assert.ok(catalogs[locale]["Different worlds. One point of view."]);
+    assert.ok(catalogs[locale]["A small studio, driven by curiosity and care."]);
+    assert.ok(catalogs[locale]["Contact the studio"]);
   }
-  assert.equal(messages.includes("Text, terminals, traps."), false);
 });
-
 
 test("copyright keeps normal text spacing while editorial micro-labels retain intentional tracking", async () => {
   const hierarchy = await readFile(new URL("../src/styles/hierarchy.css", import.meta.url), "utf8");
