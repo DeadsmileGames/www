@@ -1,6 +1,7 @@
 import "./styles/fonts.css";
 import "./styles/global.css";
 import "./styles/hierarchy.css";
+import "./styles/header-utility-width.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
