@@ -46,12 +46,20 @@ body {
   background-color: var(--ds-charcoal);
 }
 
+a:hover,
 .site-header__link.is-active,
 .site-header__link:hover,
 .MC_mobileMenuDS_link.is-active,
 .site-header__account-wrap .MC_mobileUtilityMenu > button[aria-checked="true"],
-.site-header__account-wrap .MC_mobileUtilityMenu > a[aria-current="page"] {
+.site-header__account-wrap .MC_mobileUtilityMenu > a[aria-current="page"],
+.mobile-menu__link[aria-current="page"] {
   color: var(--ds-red-hover);
+}
+
+.home-anchors .breadcrumb-link:hover {
+  border-left-color: var(--ds-red);
+  background-color: var(--ds-wine);
+  color: var(--color-text);
 }
 
 .site-header__dropdown {
