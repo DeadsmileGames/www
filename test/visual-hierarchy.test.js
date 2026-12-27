@@ -71,19 +71,21 @@ test("About page preserves the studio story and provides art-led, localized cont
     readFile(new URL("../src/styles/about.css", import.meta.url), "utf8"),
     readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
-  assert.match(about, /Deadsmile Games was founded by Lucas Eduardo Duarte Pereira/);
-  assert.match(about, /What started as a personal vision/);
-  assert.match(about, /The studio is led by people/);
-  assert.match(about, /abbys-restless-heart\\/1\\.png/);
-  assert.match(about, /screenshots\\/light\\/1\\.png/);
-  assert.match(about, /loading="eager"/);
-  assert.match(about, /loading="lazy"/);
-  assert.match(about, /mailto:deadsmilegames@gmail.com/);
-  assert.match(about, /to="\\/support"/);
-  assert.match(about, /rel="noopener noreferrer"/);
-  assert.match(aboutStyles, /@media \\(max-width: 760px\\)/);
-  assert.match(aboutStyles, /prefers-reduced-motion: reduce/);
-  assert.doesNotMatch(about, /<main/);
+  assert.ok(about.includes("Deadsmile Games was founded by Lucas Eduardo Duarte Pereira"));
+  assert.ok(about.includes("What started as a personal vision"));
+  assert.ok(about.includes("The studio is led by people"));
+  assert.ok(about.includes("abbys-restless-heart/1.png"));
+  assert.ok(about.includes("screenshots/light/1.png"));
+  assert.ok(about.includes('width="1080" height="1080"'));
+  assert.ok(about.includes('width="935" height="628"'));
+  assert.ok(about.includes('loading="eager"'));
+  assert.ok(about.includes('loading="lazy"'));
+  assert.ok(about.includes("mailto:deadsmilegames@gmail.com"));
+  assert.ok(about.includes('to="/support"'));
+  assert.ok(about.includes('rel="noopener noreferrer"'));
+  assert.ok(aboutStyles.includes("@media (max-width: 760px)"));
+  assert.ok(aboutStyles.includes("prefers-reduced-motion: reduce"));
+  assert.ok(!about.includes("<main"));
   const catalogs = JSON.parse(messages);
   for (const locale of ["pt-BR", "es"]) {
     for (const key of ["General enquiries", "Player support", "Follow our work", "What started as a personal vision became a studio focused on worlds with feeling, challenge and memory. Deadsmile exists to create games that players carry with them: stories they talk about, mechanics they learn deeply, and moments that feel personal."]) {
