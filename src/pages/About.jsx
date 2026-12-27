@@ -88,7 +88,7 @@ export function About() {
           <div className="studio-about__contact-grid">
             <div>
               <h3>{t("General enquiries")}</h3>
-              <a className="studio-about__link" href="mailto:deadsmilegames@gmail.com">deadsmilegames@gmail.com</a>
+              <a className="studio-about__link" href="mailto:somiarigames@gmail.com">somiarigames@gmail.com</a>
             </div>
             <div>
               <h3>{t("Player support")}</h3>
