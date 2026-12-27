@@ -77,6 +77,9 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
   assert.match(about, /teamdeadsmile/);
   assert.doesNotMatch(about, /aria-hidden="true">↗/);
   assert.doesNotMatch(about, /<main className=/);
+  assert.match(aboutStyles, /var\(--ds-ink\)/);
+  assert.match(aboutStyles, /var\(--ds-charcoal\)/);
+  assert.match(aboutStyles, /var\(--ds-red-border\)/);
   assert.doesNotMatch(aboutStyles, /gradient/i);
   assert.doesNotMatch(brandStyles, /gradient/i);
 
