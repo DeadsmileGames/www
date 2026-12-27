@@ -26,25 +26,25 @@
   letter-spacing: -0.025em;
 }
 
-:where(h1) {
+:root h1 {
   font-size: var(--ds-type-h1);
   line-height: var(--ds-leading-heading);
   margin-block: 0 1rem;
 }
 
-:where(h2) {
+:root h2 {
   font-size: var(--ds-type-h2);
   line-height: var(--ds-leading-heading);
   margin-block: 0 0.85rem;
 }
 
-:where(h3) {
+:root h3 {
   font-size: var(--ds-type-h3);
   line-height: 1.18;
   margin-block: 0 0.65rem;
 }
 
-:where(h4) {
+:root h4 {
   font-size: var(--ds-type-h4);
   line-height: 1.25;
   margin-block: 0 0.5rem;
@@ -110,17 +110,17 @@
   margin-block-end: var(--ds-section-gap);
 }
 
-:where(.section-heading h2, .studio-section__heading h2) {
+:root .section-heading h2, :root .studio-section__heading h2 {
   margin-block-end: 0.65rem;
 }
 
-:where(.section-heading p, .studio-section__heading p) {
+:root .section-heading p, :root .studio-section__heading p {
   max-width: var(--ds-copy-width);
   margin: 0 auto;
   color: var(--color-text-secondary);
 }
 
-:where(.game-card__title, .video-tile h3, .news-tile h3, .game-video-card strong) {
+:root .game-card__title, :root .video-tile h3, :root .news-tile h3, :root .game-video-card strong {
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -131,20 +131,20 @@
 }
 
 /* Keep long-form copy comfortable and make article headlines feel editorial. */
-:where(.media-detail, .media-detail__body, .media-detail__content) {
+:root .media-detail, :root .media-detail__body, :root .media-detail__content {
   max-width: 76ch;
 }
 
-:where(.media-detail__body, .media-detail__content) {
+:root .media-detail__body, :root .media-detail__content {
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.8;
 }
 
-:where(.media-detail__cover) {
+:root .media-detail__cover {
   margin-block-end: clamp(1.75rem, 4vw, 3rem);
 }
 
-:where(.studio-section) {
+.studio-section {
   padding-block: var(--ds-section-space);
 }
 
@@ -160,9 +160,9 @@
     --ds-reading-width: 100%;
   }
 
-  :where(h1) { letter-spacing: -0.02em; }
-  :where(h2) { letter-spacing: -0.018em; }
-  :where(p) { line-height: 1.62; }
+  :root h1 { letter-spacing: -0.02em; }
+  :root h2 { letter-spacing: -0.018em; }
+  :root p { line-height: 1.62; }
 
   :where(
     .games-page__head,
