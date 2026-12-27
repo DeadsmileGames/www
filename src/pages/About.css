@@ -1,8 +1,8 @@
 /* About page — editorial layout, built from the site's existing dark/red tokens. */
 .about-page {
   width: 100%;
-  --about-rule: rgba(227, 59, 59, 0.34);
-  color: var(--color-text, #f2eeee);
+  --about-rule: var(--ds-red-border);
+  color: var(--color-text);
 }
 
 .about-page .container {
@@ -14,8 +14,8 @@
   display: flex;
   align-items: center;
   padding: clamp(118px, 15vh, 170px) 0 clamp(72px, 10vh, 112px);
-  background: #090909;
-  border-bottom: 1px solid #282324;
+  background: var(--ds-ink);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .about-page__masthead-inner {
@@ -34,7 +34,7 @@
 
 .about-page__mark p {
   margin: 0;
-  color: #a99fa0;
+  color: var(--color-text-muted);
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
@@ -53,13 +53,13 @@
 .about-page__lead {
   max-width: 58ch;
   margin: 0;
-  color: #c8c0c1;
+  color: var(--color-text-secondary);
   font-size: clamp(17px, 1.45vw, 20px);
   line-height: 1.75;
 }
 
 .about-page__content {
-  background: #0f0f10;
+  background: var(--color-background);
 }
 
 .about-page__statement {
@@ -70,7 +70,7 @@
 .about-page__statement p {
   max-width: 900px;
   margin: 0;
-  color: #e9e2e2;
+  color: var(--color-text);
   font-size: clamp(24px, 3.25vw, 43px);
   line-height: 1.34;
   letter-spacing: -0.025em;
@@ -79,9 +79,9 @@
 
 .about-page__projects {
   padding: clamp(64px, 8vw, 104px) 0;
-  background: #171516;
-  border-top: 1px solid #2d2526;
-  border-bottom: 1px solid #2d2526;
+  background: var(--ds-charcoal);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .about-page__section-heading {
@@ -117,7 +117,7 @@
 }
 
 .about-page__project-title span {
-  color: #ff7777;
+  color: var(--ds-red-hover);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -125,7 +125,7 @@
 .about-page__project > p {
   max-width: 48ch;
   margin: 0;
-  color: #c2b9ba;
+  color: var(--color-text-secondary);
   font-size: 16px;
   line-height: 1.7;
 }
@@ -135,7 +135,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #f2eeee;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -147,7 +147,7 @@
 
 .about-page__project > a:hover,
 .about-page__process-copy > a:hover {
-  color: #ff7777;
+  color: var(--ds-red-hover);
 }
 
 .about-page__process {
