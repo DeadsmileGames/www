@@ -68,7 +68,6 @@ export function About() {
                   <p>{t(project.description)}</p>
                   <a href={project.href} target="_blank" rel="noreferrer">
                     {t("Visit on itch.io")}
-                    <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               ))}
@@ -86,7 +85,6 @@ export function About() {
             </p>
             <a href="https://www.instagram.com/teamdeadsmile/" target="_blank" rel="noreferrer">
               {t("Follow the work on Instagram")}
-              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
