@@ -1,0 +1,204 @@
+/* Deadsmile visual hierarchy foundation.
+   Editorial influence: strong artwork, clear reading order, deliberate whitespace.
+   This layer standardizes type and rhythm without replacing page-specific layouts. */
+:root {
+  --ds-type-display: clamp(3.25rem, 7.2vw, 6.75rem);
+  --ds-type-h1: clamp(2.35rem, 5vw, 4.25rem);
+  --ds-type-h2: clamp(1.85rem, 3.35vw, 3rem);
+  --ds-type-h3: clamp(1.25rem, 2vw, 1.65rem);
+  --ds-type-h4: clamp(1.05rem, 1.35vw, 1.2rem);
+  --ds-leading-display: 0.96;
+  --ds-leading-heading: 1.08;
+  --ds-leading-body: 1.68;
+  --ds-reading-width: 68ch;
+  --ds-copy-width: 58ch;
+  --ds-section-space: clamp(4rem, 8vw, 7rem);
+  --ds-section-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --ds-content-gap: clamp(1rem, 2vw, 1.5rem);
+  --ds-brand-red: #ff4545;
+}
+
+/* A compact, predictable type scale: hierarchy comes from size, weight and spacing. */
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+:where(h1) {
+  font-size: var(--ds-type-h1);
+  line-height: var(--ds-leading-heading);
+  margin-block: 0 1rem;
+}
+
+:where(h2) {
+  font-size: var(--ds-type-h2);
+  line-height: var(--ds-leading-heading);
+  margin-block: 0 0.85rem;
+}
+
+:where(h3) {
+  font-size: var(--ds-type-h3);
+  line-height: 1.18;
+  margin-block: 0 0.65rem;
+}
+
+:where(h4) {
+  font-size: var(--ds-type-h4);
+  line-height: 1.25;
+  margin-block: 0 0.5rem;
+}
+
+:where(p) {
+  line-height: var(--ds-leading-body);
+  text-wrap: pretty;
+}
+
+:where(main p, article p, .studio-section p, .studio-page p) {
+  max-width: var(--ds-reading-width);
+}
+
+:where(.eyebrow, .game-card__meta, .game-meta dt, .news-tile small, .copyright) {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+/* Page headers share one reading order across the site's editorial and product pages. */
+:where(
+  .games-page__head,
+  .media-page__heading,
+  .news-page__heading,
+  .support-hero,
+  .media-detail__header
+) {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.65rem;
+}
+
+:where(
+  .games-page__head h1,
+  .media-page__heading h1,
+  .news-page__heading h1,
+  .support-hero h1,
+  .media-detail__header h1
+) {
+  max-width: 14ch;
+  margin: 0;
+}
+
+:where(
+  .games-page__head p,
+  .media-page__heading p,
+  .news-page__heading p,
+  .support-hero p,
+  .media-detail__header p
+) {
+  max-width: var(--ds-copy-width);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+}
+
+/* Section titles are visually distinct without turning every block into a card. */
+:where(.section-heading, .studio-section__heading) {
+  margin-block-end: var(--ds-section-gap);
+}
+
+:where(.section-heading h2, .studio-section__heading h2) {
+  margin-block-end: 0.65rem;
+}
+
+:where(.section-heading p, .studio-section__heading p) {
+  max-width: var(--ds-copy-width);
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+}
+
+:where(.game-card__title, .video-tile h3, .news-tile h3, .game-video-card strong) {
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+:where(.game-card__meta, .video-tile .eyebrow, .news-tile small) {
+  color: var(--color-text-muted);
+}
+
+/* Keep long-form copy comfortable and make article headlines feel editorial. */
+:where(.media-detail, .media-detail__body, .media-detail__content) {
+  max-width: 76ch;
+}
+
+:where(.media-detail__body, .media-detail__content) {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+}
+
+:where(.media-detail__cover) {
+  margin-block-end: clamp(1.75rem, 4vw, 3rem);
+}
+
+:where(.studio-section) {
+  padding-block: var(--ds-section-space);
+}
+
+/* Keep the mobile hierarchy, but spend less vertical space on oversized headings. */
+@media (max-width: 760px) {
+  :root {
+    --ds-type-display: clamp(2.75rem, 12vw, 4rem);
+    --ds-type-h1: clamp(2rem, 8.5vw, 3rem);
+    --ds-type-h2: clamp(1.65rem, 7vw, 2.35rem);
+    --ds-type-h3: clamp(1.15rem, 4.8vw, 1.4rem);
+    --ds-section-space: clamp(3.25rem, 12vw, 4.5rem);
+    --ds-section-gap: clamp(1.25rem, 5vw, 1.75rem);
+    --ds-reading-width: 100%;
+  }
+
+  :where(h1) { letter-spacing: -0.02em; }
+  :where(h2) { letter-spacing: -0.018em; }
+  :where(p) { line-height: 1.62; }
+
+  :where(
+    .games-page__head,
+    .media-page__heading,
+    .news-page__heading,
+    .support-hero,
+    .media-detail__header
+  ) {
+    gap: 0.55rem;
+  }
+
+  :where(
+    .games-page__head h1,
+    .media-page__heading h1,
+    .news-page__heading h1,
+    .support-hero h1,
+    .media-detail__header h1
+  ) {
+    max-width: 16ch;
+  }
+
+  :where(.media-detail__body, .media-detail__content) {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --ds-type-h1: clamp(1.85rem, 8vw, 2.2rem);
+    --ds-type-h2: clamp(1.5rem, 6.8vw, 1.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button) {
+    scroll-behavior: auto;
+  }
+}
