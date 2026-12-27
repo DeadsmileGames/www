@@ -1,116 +1,208 @@
-/* Deadsmile brand color system: neutral foundation, oxblood support, signal-red accents.
-   The 60/30/10 guideline is a visual heuristic, not a literal pixel quota. */
+/* Deadsmile global brand system.
+   60/30/10 is a composition heuristic: dark neutrals lead, wine supports,
+   and signal red is reserved for brand emphasis and meaningful interaction. */
 :root {
-  --ds-color-ink: #0b0b0c;
-  --ds-color-charcoal: #171516;
-  --ds-color-surface: #211b1c;
-  --ds-color-wine: #351719;
-  --ds-color-wine-soft: #281416;
-  --ds-color-red: #e33b3b;
-  --ds-color-red-bright: #ff4b4b;
-  --ds-color-red-muted: #a83236;
-  --ds-color-on-red: #fff;
-  --ds-color-red-line: rgba(227, 59, 59, 0.42);
-  --ds-color-red-wash: rgba(153, 30, 38, 0.12);
-  --ds-color-red-glow: rgba(227, 59, 59, 0.16);
+  /* Brand primitives */
+  --ds-ink: #0b0b0c;
+  --ds-charcoal: #171516;
+  --ds-surface: #211b1c;
+  --ds-surface-raised: #292123;
+  --ds-wine: #351719;
+  --ds-wine-soft: #281416;
+  --ds-red: #e33b3b;
+  --ds-red-hover: #ff4b4b;
+  --ds-red-muted: #a83236;
+  --ds-on-red: #ffffff;
+  --ds-red-border: rgba(227, 59, 59, 0.38);
+  --ds-red-wash: rgba(153, 30, 38, 0.12);
+  --ds-red-glow: rgba(227, 59, 59, 0.16);
+
+  /* Semantic roles: keep the existing site-wide token API as the source of truth. */
+  --color-background: #0f0f10;
+  --color-background-alt: var(--ds-charcoal);
+  --color-surface: var(--ds-surface);
+  --color-surface-secondary: var(--ds-surface-raised);
+  --color-text: #f2eeee;
+  --color-text-secondary: #c2b9ba;
+  --color-text-muted: #a99fa0;
+  --color-border: #493638;
+  --color-border-strong: #765052;
+  --color-accent: var(--ds-red);
+  --color-danger: #ff8585;
 }
 
-:where(.btn--primary, button[type="submit"], .newsletter button, .content-state button) {
+/* Shared page chrome and navigation */
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.site-header,
+.site-header__inner,
+.MC_mobileMenuDS,
+.site-header__account-wrap .MC_mobileUtilityMenu,
+.search-overlay {
+  background-color: var(--ds-charcoal);
+}
+
+.site-header__link.is-active,
+.site-header__link:hover,
+.MC_mobileMenuDS_link.is-active,
+.site-header__account-wrap .MC_mobileUtilityMenu > button[aria-checked="true"],
+.site-header__account-wrap .MC_mobileUtilityMenu > a[aria-current="page"] {
+  color: var(--ds-red-hover);
+}
+
+.site-header__dropdown {
+  background-color: var(--ds-surface-raised);
+  border: 1px solid var(--ds-red-border);
+}
+
+.site-header__dropdown a:hover,
+.site-header__dropdown button:hover,
+.site-header__dropdown button[aria-checked="true"] {
+  background-color: var(--ds-wine);
+  color: var(--color-text);
+}
+
+/* Semantic actions: do not recolor neutral, player, ghost, or destructive controls. */
+.btn--primary,
+button[type="submit"],
+.newsletter button,
+.content-state button {
   border-bottom-color: #8f2529;
-  background: var(--ds-color-red);
-  color: var(--ds-color-on-red);
+  background-color: var(--ds-red);
+  color: var(--ds-on-red);
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-:where(.btn--primary, button[type="submit"], .newsletter button, .content-state button):hover {
+.btn--primary:hover,
+button[type="submit"]:hover,
+.newsletter button:hover,
+.content-state button:hover {
   border-bottom-color: #a92d32;
-  background: var(--ds-color-red-bright);
-  color: #fff;
+  background-color: var(--ds-red-hover);
+  color: var(--ds-on-red);
 }
 
-:where(.site-header__link:hover, .site-header__link.is-active, .text-link:hover, .back-link:hover) {
-  color: var(--ds-color-red-bright);
+.btn--secondary {
+  border-color: var(--ds-red-muted);
+  border-bottom-color: #70262a;
 }
 
-:where(.eyebrow, .video-tile .eyebrow, .news-tile small, .games-page__head .eyebrow, .media-page__heading .eyebrow, .news-page__heading .eyebrow) {
-  color: var(--ds-color-red-bright);
+.btn--ghost {
+  border-color: var(--ds-red-border);
 }
 
-:where(.full-page-mh.studio-games, .studio-news, .studio-footer) {
-  background-color: var(--ds-color-charcoal);
+.text-link:hover,
+.back-link:hover,
+.footer-links a:hover,
+.site-header__dropdown a:focus-visible {
+  color: var(--ds-red-hover);
 }
 
-:where(.studio-news, .studio-footer) {
-  background-image: linear-gradient(115deg, var(--ds-color-red-wash), transparent 48%);
+/* Editorial markers create a consistent brand signature across page families. */
+.eyebrow,
+.video-tile .eyebrow,
+.news-tile small,
+.games-page__head .eyebrow,
+.media-page__heading .eyebrow,
+.news-page__heading .eyebrow {
+  color: #ff7777;
 }
 
-:where(.studio-game-strip, .news-tile, .game-meta, .media-featured, .news-featured) {
-  background-color: var(--ds-color-surface);
+.section-heading h2::after,
+.studio-section__heading h2::after,
+.games-page__head::before,
+.media-page__heading::before,
+.news-page__heading::before,
+.support-hero::before,
+.media-detail__header::before {
+  background-color: var(--ds-red);
 }
 
-:where(.studio-game-strip, .news-tile, .game-meta) {
-  border: 1px solid rgba(227, 59, 59, 0.12);
+/* Supporting wine surfaces are used sparingly; hero artwork and page layouts stay intact. */
+.full-page-mh.studio-games,
+.studio-news,
+.studio-footer {
+  background-color: var(--ds-charcoal);
 }
 
-:where(.studio-game-strip, .news-tile, .game-meta, .media-featured, .news-featured) {
-  box-shadow: inset 0 1px 0 rgba(255, 110, 110, 0.035);
+.studio-news,
+.studio-footer {
+  background-image: linear-gradient(115deg, var(--ds-red-wash), transparent 48%);
 }
 
-:where(.section-heading, .studio-section__heading) {
-  position: relative;
+.studio-game-strip,
+.news-tile,
+.game-meta,
+.media-featured,
+.news-featured,
+.studio-page__grid article {
+  background-color: var(--ds-surface);
+  border-color: rgba(227, 59, 59, 0.16);
 }
 
-:where(.section-heading h2, .studio-section__heading h2)::after {
-  display: block;
-  width: clamp(34px, 4vw, 52px);
-  height: 3px;
-  margin: 14px auto 0;
-  border-radius: 2px;
-  background: var(--ds-color-red);
-  content: "";
+.game-meta,
+.media-featured,
+.news-featured {
+  box-shadow: inset 0 1px 0 rgba(255, 110, 110, 0.04);
 }
 
-:where(.games-page__head, .media-page__heading, .news-page__heading, .support-hero, .media-detail__header)::before {
-  width: 42px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--ds-color-red);
-  content: "";
-}
-
-:where(.game-card__image-wrap, .video-visual, .news-tile img, .media-tile img) {
+.game-card__image-wrap,
+.video-visual,
+.news-tile img,
+.media-tile img {
   outline: 1px solid transparent;
   transition: outline-color 180ms ease, box-shadow 180ms ease;
 }
 
-:where(.game-card:hover .game-card__image-wrap, .video-tile:hover .video-visual, .news-tile:hover img, .media-tile:hover img) {
-  outline-color: var(--ds-color-red-line);
-  box-shadow: 0 8px 28px var(--ds-color-red-glow);
+.game-card:hover .game-card__image-wrap,
+.video-tile:hover .video-visual,
+.news-tile:hover img,
+.media-tile:hover img {
+  outline-color: var(--ds-red-border);
+  box-shadow: 0 8px 28px var(--ds-red-glow);
 }
 
-:where(a, button, input, select, textarea):focus-visible {
+/* Form controls and keyboard focus */
+input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+textarea,
+select {
+  border-color: var(--ds-red-border);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--ds-red);
+}
+
+:focus-visible {
   outline-color: #ffb0b0;
   outline-offset: 3px;
 }
 
 ::selection {
   background: rgba(227, 59, 59, 0.72);
-  color: #fff;
+  color: #ffffff;
 }
 
 @media (max-width: 760px) {
-  :where(.section-heading h2, .studio-section__heading h2)::after {
-    width: 36px;
-    margin-top: 10px;
-  }
-
-  :where(.studio-news, .studio-footer) {
+  .studio-news,
+  .studio-footer {
     background-image: linear-gradient(155deg, rgba(153, 30, 38, 0.14), transparent 42%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.btn--primary, button[type="submit"], .newsletter button, .content-state button, .game-card__image-wrap, .video-visual, .news-tile img, .media-tile img) {
+  .btn--primary,
+  button[type="submit"],
+  .newsletter button,
+  .content-state button,
+  .game-card__image-wrap,
+  .video-visual,
+  .news-tile img,
+  .media-tile img {
     transition: none;
   }
 }
