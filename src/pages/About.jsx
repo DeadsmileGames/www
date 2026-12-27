@@ -36,7 +36,6 @@ export function About() {
                 <img src="/assets/games/screenshots/abbys-restless-heart/1.png" alt={t("Averna — a scene from the game")} width="1080" height="1080" loading="eager" fetchPriority="high" decoding="async" />
               </Link>
               <div className="studio-about__project-copy">
-                <p className="studio-about__eyebrow">{t("Our games")}</p>
                 <h3>Averna</h3>
                 <p>{t("A labyrinth of ancient ruins and deadly traps, built around exploration, precision and discovery.")}</p>
                 <Link className="studio-about__link" to="/games">{t("Discover Averna")} <span aria-hidden="true">↗</span></Link>
