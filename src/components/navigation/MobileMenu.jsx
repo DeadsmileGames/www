@@ -6,6 +6,8 @@ import { CaretRight } from "@phosphor-icons/react";
 export function MobileMenu({ open, onClose }) {
   const { t } = useLanguage();
   const panelRef = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -13,14 +15,14 @@ export function MobileMenu({ open, onClose }) {
     const closeOnEscape = (event) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
-      onClose();
+      closeRef.current();
       document.querySelector(".site-header__menu-toggle")?.focus();
     };
 
     document.addEventListener("keydown", closeOnEscape);
     panelRef.current?.querySelector("a")?.focus({ preventScroll: true });
     return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [open, onClose]);
+  }, [open]);
 
   const links = [
     ["/", "nav.home"],
