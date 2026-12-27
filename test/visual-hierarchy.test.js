@@ -87,7 +87,7 @@ test("About page preserves the studio story and provides art-led, localized cont
   assert.ok(aboutStyles.includes("prefers-reduced-motion: reduce"));
   assert.ok(!about.includes("<main"));
   const catalogs = JSON.parse(messages);
-  const translationKeys = [...about.matchAll(/t\\("([^"]+)"\\)/g)].map((match) => match[1]);
+  const translationKeys = [...about.matchAll(/t\("([^"]+)"\)/g)].map((match) => match[1]);
   for (const locale of ["pt-BR", "es"]) {
     for (const key of translationKeys) {
       assert.ok(catalogs[locale][key], `missing ${locale} translation: ${key}`);
