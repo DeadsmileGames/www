@@ -7689,3 +7689,19 @@ main:has(.special-thanks-page) {
     transition: none !important;
   }
 }
+
+
+/* Keep utility menus out of the desktop layout until explicitly opened. */
+.MC_mobileUtilityMenu:not(.MC_mobileUtilityMenu--open) {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(1) { animation-delay: 0ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(2) { animation-delay: 22ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(3) { animation-delay: 44ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(4) { animation-delay: 66ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(5) { animation-delay: 88ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(6) { animation-delay: 110ms; }
+  .site-header__account-wrap .MC_mobileUtilityMenu--open > :nth-child(7) { animation-delay: 132ms; }
+}
