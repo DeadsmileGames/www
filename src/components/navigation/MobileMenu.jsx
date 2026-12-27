@@ -1,19 +1,26 @@
 import { useEffect, useRef } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { CaretRight, X } from "@phosphor-icons/react";
-import { trapFocus } from "../../utils/dom";
+import { CaretRight } from "@phosphor-icons/react";
 
 export function MobileMenu({ open, onClose }) {
   const { t } = useLanguage();
   const panelRef = useRef(null);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
 
   useEffect(() => {
     if (!open) return undefined;
-    return trapFocus(panelRef.current, () => closeRef.current());
-  }, [open]);
+
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      onClose();
+      document.querySelector(".site-header__menu-toggle")?.focus();
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    panelRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open, onClose]);
 
   const links = [
     ["/", "nav.home"],
@@ -28,54 +35,33 @@ export function MobileMenu({ open, onClose }) {
 
   return (
     <div
-      className={`MC_mobileMenuDS ${open ? "MC_mobileMenuDS--open" : ""}`}
+      className={`MC_mobileMenuDS${open ? " MC_mobileMenuDS--open" : ""}`}
       aria-hidden={!open}
       inert={open ? undefined : ""}
     >
-      <button
-        type="button"
-        className="MC_mobileMenuDS_backdrop"
-        onClick={onClose}
-        aria-label={t("Close menu")}
-        tabIndex={open ? 0 : -1}
-      />
-      <aside
-        className="MC_mobileMenuDS_panel"
+      <nav
+        className="MC_mobileMenuDS_nav"
         id="mobile-navigation"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("Navigation")}
-        tabIndex={-1}
+        aria-label={t("Primary")}
         ref={panelRef}
       >
-        <div className="MC_mobileMenuDS_header">
-          <Link to="/" onClick={onClose} aria-label="Deadsmile Games">
-            <img
-              src="https://raw.githubusercontent.com/DeadsmileGames/Gallery/main/kaefbijhkewbjkligfwirebgaaaa.png"
-              alt="Deadsmile Games"
-            />
-          </Link>
-          <button type="button" onClick={onClose} aria-label={t("Close menu")}>
-            <X size={24} />
-          </button>
-        </div>
-        <nav className="MC_mobileMenuDS_nav" aria-label={t("Primary")}>
-          {links.map(([to, key]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `MC_mobileMenuDS_link${isActive ? " is-active" : ""}`
-              }
-            >
-              <span>{t(key)}</span>
-              <CaretRight weight="bold" className="MC_mobileMenuDS_arrow" />
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
+        {links.map(([to, key], index) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/"}
+            onClick={onClose}
+            tabIndex={open ? 0 : -1}
+            className={({ isActive }) =>
+              `MC_mobileMenuDS_link${isActive ? " is-active" : ""}`
+            }
+            style={{ "--mobile-menu-index": index }}
+          >
+            <span>{t(key)}</span>
+            <CaretRight weight="bold" className="MC_mobileMenuDS_arrow" aria-hidden="true" />
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
