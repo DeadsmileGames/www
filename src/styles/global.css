@@ -7354,3 +7354,155 @@ main:has(.special-thanks-page) {
 @keyframes ds-mobile-link-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 761px) { .MC_mobileMenuDS { display: none; } }
 @media (prefers-reduced-motion: reduce) { .MC_mobileMenuDS, .MC_mobileMenuDS * { scroll-behavior: auto; transition: none !important; animation: none !important; } .MC_mobileMenuDS_link { opacity: 1; transform: none; } }
+
+
+/* Home hero: preserve the full-screen artwork and keep mobile controls visually compact. */
+@media (max-width: 760px) {
+  .home > .studio-landing.rs-hero {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 100svh;
+    height: 100svh;
+    padding: 96px 0 max(24px, env(safe-area-inset-bottom));
+    overflow: hidden;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .home > .studio-landing.rs-hero > .container {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    width: min(calc(100% - 32px), 520px);
+    max-width: 520px;
+    min-width: 0;
+    margin: 0 auto 0 16px;
+  }
+
+  .home > .studio-landing.rs-hero .support-card.support-contact-panel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(15, 15, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .home > .studio-landing.rs-hero .rs-hero__title {
+    min-height: 0;
+    max-width: 22ch;
+    margin: 0 0 8px;
+    font-size: clamp(24px, 6.4vw, 30px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .home > .studio-landing.rs-hero .game-hero__description {
+    display: -webkit-box;
+    max-width: 48ch;
+    margin: 0 0 10px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .home > .studio-landing.rs-hero .support-card .studio-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .home > .studio-landing.rs-hero .support-card .studio-actions > * {
+    width: auto !important;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+
+  .home > .studio-landing.rs-hero .support-card .btn {
+    min-height: 38px;
+    padding: 8px 11px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .home > .studio-landing.rs-hero .support-card .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .home > .studio-landing.rs-hero > .container > .studio-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px !important;
+  }
+
+  .home > .studio-landing.rs-hero > .container > .studio-actions > * {
+    width: auto !important;
+    min-width: 36px;
+    min-height: 36px;
+    flex: 0 0 auto;
+  }
+
+  .home > .studio-landing.rs-hero > .container > .studio-actions .btn {
+    min-height: 36px;
+    padding: 7px 9px;
+  }
+
+  .home > .studio-landing.rs-hero > .container > .studio-actions span {
+    font-size: 12px;
+  }
+
+  .home > .studio-landing.rs-hero .game-hero__background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .home > .studio-landing.rs-hero > .game-hero__background iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 177.78svh) !important;
+    height: max(100%, 56.25vw) !important;
+    max-width: none !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .home > .studio-landing.rs-hero > .container {
+    width: calc(100% - 24px);
+    margin-left: 12px;
+  }
+
+  .home > .studio-landing.rs-hero .support-card.support-contact-panel {
+    padding: 14px;
+  }
+
+  .home > .studio-landing.rs-hero .rs-hero__title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home > .studio-landing.rs-hero > .container > div[style*="translateX"] {
+    transition: none !important;
+  }
+}

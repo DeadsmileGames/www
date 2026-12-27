@@ -65,3 +65,13 @@ test("mobile layout defines consistent gutters, readable type, and touch-sized c
   assert.doesNotMatch(mobilePass, /\.container\s*\{[^}]*display:\s*block;[^}]*padding:\s*0;/s);
   assert.match(css, /\.studio-section\s*\{\s*padding-block:\s*clamp\(48px, 12vw, 56px\);/);
 });
+
+
+test("mobile home hero keeps full-screen artwork with compact game controls", async () => {
+  const styles = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero\s*\{[^}]*min-height:\s*100svh;[^}]*height:\s*100svh;/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.support-card\.support-contact-panel\s*\{[^}]*padding:\s*16px 18px;/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.rs-hero__title\s*\{[^}]*font-size:\s*clamp\(24px, 6\.4vw, 30px\);/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.game-hero__description\s*\{[^}]*-webkit-line-clamp:\s*2;/s);
+  assert.match(styles, /\.home > \.studio-landing\.rs-hero \.support-card \.btn\s*\{[^}]*min-height:\s*38px;/s);
+});
