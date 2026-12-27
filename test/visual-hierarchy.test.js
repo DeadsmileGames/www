@@ -60,35 +60,27 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
 });
 
 
-test("About page uses the studio identity and keeps brand surfaces gradient-free", async () => {
-  const [about, aboutStyles, brandStyles, messages] = await Promise.all([
+test("About page keeps its original studio story and global brand surfaces stay gradient-free", async () => {
+  const [about, brandStyles, messages] = await Promise.all([
     readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
-    readFile(new URL("../src/pages/About.css", import.meta.url), "utf8"),
     readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
     readFile(new URL("../src/i18n/messages.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(about, /\.\/About\.css/);
-  assert.ok(about.includes("Text, terminals, traps."));
-  assert.equal(about.includes("become part of people's lives"), false);
-  assert.match(about, /Pale Luna/);
-  assert.match(about, /LIGHT/);
-  assert.match(about, /Averna/);
-  assert.match(about, /teamdeadsmile/);
-  assert.doesNotMatch(about, /aria-hidden="true">↗/);
-  assert.doesNotMatch(about, /<main className=/);
-  assert.match(aboutStyles, /var\(--ds-ink\)/);
-  assert.match(aboutStyles, /var\(--ds-charcoal\)/);
-  assert.match(aboutStyles, /var\(--ds-red-border\)/);
-  assert.doesNotMatch(aboutStyles, /#c2b9ba|#171516|#2d2526/i);
-  assert.doesNotMatch(aboutStyles, /gradient/i);
+  assert.match(about, /studio-page__hero/);
+  assert.match(about, /studio-page__story/);
+  assert.match(about, /Built around presence/);
+  assert.match(about, /Led by the community/);
+  assert.match(about, /Small studio, long memory/);
+  assert.match(about, /Reveal/);
+  assert.doesNotMatch(about, /About\.css|Text, terminals, traps/);
   assert.doesNotMatch(brandStyles, /gradient/i);
 
   const catalogs = JSON.parse(messages);
   for (const locale of ["en", "pt-BR", "es"]) {
-    assert.equal(catalogs[locale]["Text, terminals, traps."].length > 0, true);
-    assert.equal(catalogs[locale]["The work between releases."].length > 0, true);
+    assert.ok(catalogs[locale]["Built around presence"]);
+    assert.ok(catalogs[locale]["Led by the community"]);
+    assert.ok(catalogs[locale]["Small studio, long memory."]);
   }
-  assert.equal(messages.includes("worlds with feeling, challenge and memory"), false);
-  assert.equal(messages.includes("Small studio, long memory."), false);
+  assert.equal(messages.includes("Text, terminals, traps."), false);
 });
