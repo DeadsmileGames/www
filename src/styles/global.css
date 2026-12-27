@@ -7162,3 +7162,91 @@ main:has(.special-thanks-page) {
     animation: none !important;
   }
 }
+
+/* Mobile production pass — shared spacing scale and header-attached navigation. */
+:root {
+  --mobile-page-gutter: clamp(16px, 4.5vw, 24px);
+  --mobile-section-space: clamp(40px, 9vw, 64px);
+  --mobile-control-size: 48px;
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 92px; }
+  body { font-size: 16px; line-height: 1.6; }
+  .container { display: block; width: calc(100% - (var(--mobile-page-gutter) * 2)); max-width: 100%; margin-inline: auto; padding: 0; }
+  main > .container, .studio-page__hero { padding-top: 104px; padding-bottom: 56px; }
+  h1 { margin-bottom: 18px; font-size: clamp(30px, 8vw, 42px); line-height: 1.12; text-wrap: balance; }
+  h2 { margin-bottom: 16px; font-size: clamp(24px, 6vw, 32px); line-height: 1.18; text-wrap: balance; }
+  h3 { margin-bottom: 12px; font-size: 20px; line-height: 1.25; }
+  p { margin-bottom: 16px; }
+  .site-header { height: 80px; background: #151515; }
+  .site-header__inner { top: 0; z-index: 50; height: 80px; min-height: 80px; gap: 14px; padding-inline: max(var(--mobile-page-gutter), env(safe-area-inset-left)) max(var(--mobile-page-gutter), env(safe-area-inset-right)); background: #151515; }
+  .site-header__brand { width: auto; max-width: 112px; }
+  .site-header__mark { max-width: 100%; max-height: 46px; }
+  .site-header__nav { display: none; }
+  .site-header__actions { margin-left: auto; gap: 8px; }
+  .site-header__actions button, .site-header__account-pill, .site-header__account, .site-header__signin { min-width: 44px; min-height: 44px; justify-content: center; }
+  .site-header__menu-toggle { display: inline-flex !important; width: 48px; min-width: 48px; height: 48px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #f0f0f0; }
+  .site-header__menu-toggle:hover, .site-header__menu-toggle[aria-expanded=true] { background: #292929; color: #fff; }
+  .site-header__search, .site-header__account-pill, .site-header__signin { padding: 8px; }
+  .news-page, .support-page, .wishlist-page, .privacy-page, .terms-page, .profile-page, .account-page, .games-page { padding-top: 104px; padding-bottom: 56px; }
+  .games-page__head, .media-page__heading, .news-page__heading, .support-hero { margin-bottom: 30px; }
+  .game-grid, .skeleton-grid, .video-grid, .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .game-details__layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px; }
+  .game-details__screenshots-grid, .game-details__videos > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game-hero { min-height: 440px; }
+  .game-hero__content { padding-top: 92px; padding-bottom: 48px; }
+  .game-hero__actions, .game-details__actions { gap: 10px; }
+  .studio-section { padding-block: var(--mobile-section-space); }
+  .section-heading { margin-bottom: 28px; }
+  .game-spotlight { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 40px; }
+  .game-spotlight h2 { font-size: clamp(30px, 8vw, 44px); }
+  .game-spotlight p:not(.eyebrow) { font-size: 17px; }
+  .studio-game-strip { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-block: 32px; padding: 20px; }
+  .studio-about .sec-about { padding-block: 56px; }
+  .studio-about .heading-3 { font-size: clamp(26px, 7vw, 34px); }
+  .studio-about .paragraph-3 { font-size: 16px; }
+  .studio-footer { padding: 56px 0 24px; }
+  .newsletter { margin-bottom: 42px; }
+  .newsletter h2 { font-size: clamp(26px, 7vw, 34px); }
+  .newsletter-input { flex-direction: column; }
+  .newsletter-input button { width: 100%; }
+  .footer-links { gap: 12px 18px; }
+  .btn, .btn--primary, .btn--secondary, .btn--ghost, button[type=submit], .newsletter button, .content-state button { min-height: var(--mobile-control-size); max-width: 100%; }
+  input:not([type=checkbox]):not([type=range]):not([type=file]), textarea, select { min-height: var(--mobile-control-size); font-size: 16px; }
+  .site-header__dropdown { max-width: calc(100vw - 32px); }
+  .studio-actions { gap: 10px; }
+}
+@media (max-width: 480px) {
+  .game-grid, .skeleton-grid, .video-grid, .news-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .game-card__title { font-size: 22px; }
+  .game-card__image-wrap { margin-bottom: 14px; }
+  .game-hero { min-height: 400px; }
+  .game-hero__content { padding-top: 84px; padding-bottom: 36px; }
+  .game-details__screenshots-grid, .game-details__videos > div { grid-template-columns: minmax(0, 1fr); }
+  .studio-game-strip { padding: 16px; }
+  .studio-actions { flex-direction: column; align-items: stretch; }
+  .studio-actions > * { width: 100% !important; }
+  .studio-actions .btn-steam, .studio-actions .btn-youtube { width: 100%; min-width: 0; }
+  .games-page__pagination { gap: 12px; flex-wrap: wrap; }
+  .footer-links { justify-content: center; }
+}
+@media (max-width: 360px) {
+  .site-header__inner { gap: 6px; }
+  .site-header__brand { max-width: 82px; }
+  .site-header__mark { max-height: 38px; }
+  .site-header__actions { gap: 3px; }
+  .site-header__search, .site-header__account-pill, .site-header__signin { min-width: 40px; width: 40px; padding: 6px; }
+}
+
+/* The mobile navigation is a continuation of the header, not a modal drawer. */
+.MC_mobileMenuDS { position: fixed; z-index: 49; top: 80px; left: 0; right: 0; display: block; max-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transform: translateY(-8px); transform-origin: top; background: #151515; border-top: 1px solid transparent; box-shadow: 0 16px 28px rgba(0,0,0,.22); transition: max-height 320ms cubic-bezier(.22,1,.36,1), opacity 180ms ease, transform 240ms cubic-bezier(.22,1,.36,1), visibility 0s linear 320ms; }
+.MC_mobileMenuDS--open { max-height: calc(100dvh - 80px); overflow-y: auto; visibility: visible; opacity: 1; transform: translateY(0); border-top-color: #292929; transition-delay: 0s; }
+.MC_mobileMenuDS_nav { display: grid; width: min(calc(100% - 32px), 1120px); margin: 0 auto; padding: 8px 0 max(18px, env(safe-area-inset-bottom)); }
+.MC_mobileMenuDS_link { display: flex; min-width: 0; min-height: 52px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #303030; color: #dedede; font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: .035em; text-decoration: none; text-transform: uppercase; opacity: 0; transform: translateY(-5px); transition: color 160ms ease, background-color 160ms ease; }
+.MC_mobileMenuDS--open .MC_mobileMenuDS_link { opacity: 1; transform: translateY(0); animation: ds-mobile-link-in 220ms both; animation-delay: calc(var(--mobile-menu-index, 0) * 22ms); }
+.MC_mobileMenuDS_link.is-active { color: #ff4545; }
+.MC_mobileMenuDS_link:active { background: #202020; }
+.MC_mobileMenuDS_arrow { flex: 0 0 auto; color: #858585; }
+@keyframes ds-mobile-link-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 761px) { .MC_mobileMenuDS { display: none; } }
+@media (prefers-reduced-motion: reduce) { .MC_mobileMenuDS, .MC_mobileMenuDS * { scroll-behavior: auto; transition: none !important; animation: none !important; } .MC_mobileMenuDS_link { opacity: 1; transform: none; } }
