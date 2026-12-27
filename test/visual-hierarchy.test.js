@@ -87,11 +87,13 @@ test("About page preserves the studio story and provides art-led, localized cont
   assert.ok(aboutStyles.includes("prefers-reduced-motion: reduce"));
   assert.ok(!about.includes("<main"));
   const catalogs = JSON.parse(messages);
+  const translationKeys = [...about.matchAll(/t\\("([^"]+)"\\)/g)].map((match) => match[1]);
   for (const locale of ["pt-BR", "es"]) {
-    for (const key of ["General enquiries", "Player support", "Follow our work", "What started as a personal vision became a studio focused on worlds with feeling, challenge and memory. Deadsmile exists to create games that players carry with them: stories they talk about, mechanics they learn deeply, and moments that feel personal."]) {
+    for (const key of translationKeys) {
       assert.ok(catalogs[locale][key], `missing ${locale} translation: ${key}`);
     }
   }
+  assert.ok(aboutStyles.includes("var(--ds-red-hover)"));
 });
 
 test("copyright keeps normal text spacing while editorial micro-labels retain intentional tracking", async () => {
