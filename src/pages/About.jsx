@@ -9,19 +9,19 @@ export function About() {
     {
       name: "Pale Luna",
       kind: "Interactive fiction",
-      description: "A text-led mystery built around choices, atmosphere and a slow reveal.",
+      description: "A text adventure built around choices, strange messages and an unsettling mystery.",
       href: "https://deadsmilegames.itch.io/pale-luna",
     },
     {
       name: "LIGHT",
       kind: "Terminal horror",
-      description: "Keep an isolated relay bunker running. The terminal is your interface; the dark is never far away.",
+      description: "As Operator 07, keep an isolated relay bunker online while The Fade closes in.",
       href: "https://deadsmilegames.itch.io/light",
     },
     {
       name: "Averna",
       kind: "PICO-8 platformer",
-      description: "A compact labyrinth of deadly traps and ancient ruins, built around precise movement.",
+      description: "A PICO-8 platformer through ancient ruins, with wall-jumps, fireballs and deadly traps.",
       href: "https://deadsmilegames.itch.io/averna",
     },
   ];
@@ -36,12 +36,11 @@ export function About() {
               alt="Deadsmile Games"
               width="850"
             />
-            <p>{t("Founded by Lucas Eduardo Duarte Pereira.")}</p>
           </div>
           <div className="about-page__intro">
-            <h1>{t("Independent games, built one project at a time.")}</h1>
+            <h1>{t("Text, terminals, traps.")}</h1>
             <p className="about-page__lead">
-              {t("Deadsmile Games is an independent game studio founded by Lucas Eduardo Duarte Pereira. It began with a small project and grew through releases, player feedback and the work of making each next version better.")}
+              {t("Deadsmile Games is an independent studio founded by Lucas Eduardo Duarte Pereira. Its projects move between interactive fiction, terminal horror and PICO-8 platforming. Each one starts with a different idea, then grows through hands-on development, player feedback and revisions after release.")}
             </p>
           </div>
         </div>
@@ -50,7 +49,7 @@ export function About() {
       <div className="about-page__content">
         <section className="container about-page__statement">
           <p>
-            {t("From Pale Luna's interactive fiction to LIGHT's terminal horror and Averna's PICO-8 platforming, each game starts somewhere different. The common thread is hands-on development: writing the rules, building the systems, shaping the atmosphere and revisiting the details after players get their hands on it.")}
+            {t("A game changes when someone else gets their hands on it. The devlogs track those changes: a new tutorial, a better menu, control fixes, platform support and another pass at the atmosphere. That's the work, and we keep showing it.")}
           </p>
         </section>
 
@@ -79,11 +78,11 @@ export function About() {
 
         <section className="container about-page__process">
           <div className="about-page__process-heading">
-            <h2>{t("Development is part of the release.")}</h2>
+            <h2>{t("The work between releases.")}</h2>
           </div>
           <div className="about-page__process-copy">
             <p>
-              {t("The devlogs show the work between versions: fixes, revised menus, new controls, platform support and the details that only become obvious once people start playing.")}
+              {t("The devlogs record what changes after a build reaches players: control fixes, revised menus, new tutorials, platform support and updates that check their own files before installing. We keep shipping those changes instead of treating a game as finished the moment it goes live.")}
             </p>
             <a href="https://www.instagram.com/teamdeadsmile/" target="_blank" rel="noreferrer">
               {t("Follow the work on Instagram")}
@@ -94,7 +93,7 @@ export function About() {
 
         <footer className="about-page__closing">
           <div className="container">
-            <h2>{t("Start with a game.")}</h2>
+            <h2>{t("Pick a game.")}</h2>
             <Link className="btn btn--primary" to="/games">
               {t("Explore the games")}
             </Link>
