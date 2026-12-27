@@ -1,0 +1,12 @@
+/* Header utility panels match the mobile navigation panel's full viewport width. */
+@media (max-width: 760px) {
+  .site-header__account-wrap .MC_mobileUtilityMenu,
+  .search-overlay {
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+  }
+}
