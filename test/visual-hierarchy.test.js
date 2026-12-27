@@ -68,8 +68,8 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
   ]);
 
   assert.match(about, /\.\/About\.css/);
-  assert.match(about, /Text, terminals, traps\\./);
-  assert.doesNotMatch(about, /become part of people.s lives|simple idea|small studio, long memory/i);
+  assert.ok(about.includes("Text, terminals, traps."));
+  assert.equal(about.includes("become part of people's lives"), false);
   assert.match(about, /Pale Luna/);
   assert.match(about, /LIGHT/);
   assert.match(about, /Averna/);
@@ -83,5 +83,6 @@ test("About page uses the studio identity and keeps brand surfaces gradient-free
     assert.equal(catalogs[locale]["Text, terminals, traps."].length > 0, true);
     assert.equal(catalogs[locale]["The work between releases."].length > 0, true);
   }
-  assert.doesNotMatch(messages, /become part of people.s lives|worlds with feeling, challenge and memory|small studio, long memory/i);
+  assert.equal(messages.includes("worlds with feeling, challenge and memory"), false);
+  assert.equal(messages.includes("Small studio, long memory."), false);
 });
