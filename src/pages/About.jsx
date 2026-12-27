@@ -26,7 +26,7 @@ export function About() {
         </div>
       </header>
 
-      <main className="about-editorial__main">
+      <div className="about-editorial__main">
         <section className="about-editorial__work" aria-labelledby="about-work-title">
           <div className="container">
             <Reveal>
@@ -38,20 +38,18 @@ export function About() {
 
             <Reveal>
               <article className="about-project about-project--averna">
-                <Link className="about-project__image-link" to="/games/averna" aria-label={t("Discover Averna")}>
+                <Link className="about-project__image-link" to="/games" aria-label={t("Discover Averna")}>
                   <img
                     src="/assets/games/screenshots/abbys-restless-heart/1.png"
                     alt={t("Averna — a scene from the game")}
                     loading="lazy"
-                    width="1280"
-                    height="720"
                   />
                 </Link>
                 <div className="about-project__copy">
                   <p className="about-editorial__eyebrow">{t("Our games")}</p>
                   <h3>Averna</h3>
                   <p>{t("A labyrinth of ancient ruins and deadly traps, built around exploration, precision and discovery.")}</p>
-                  <Link className="about-editorial__text-link" to="/games/averna">
+                  <Link className="about-editorial__text-link" to="/games">
                     {t("Discover Averna")} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
@@ -60,7 +58,7 @@ export function About() {
 
             <Reveal>
               <article className="about-project about-project--light">
-                <Link className="about-project__image-link" to="/games/light" aria-label={t("Discover Light")}>
+                <Link className="about-project__image-link" to="/games" aria-label={t("Discover Light")}>
                   <img
                     src="/assets/games/screenshots/light/1.png"
                     alt={t("Light — a scene from the game")}
@@ -73,7 +71,7 @@ export function About() {
                   <p className="about-editorial__eyebrow">{t("A different kind of journey")}</p>
                   <h3>Light</h3>
                   <p>{t("A compact PICO-8 adventure shaped by atmosphere, experimentation and the feeling of finding your way.")}</p>
-                  <Link className="about-editorial__text-link" to="/games/light">
+                  <Link className="about-editorial__text-link" to="/games">
                     {t("Discover Light")} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
@@ -113,7 +111,7 @@ export function About() {
             </Reveal>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
