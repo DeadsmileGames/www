@@ -57,3 +57,21 @@ test("global visual hierarchy and brand system use shared responsive tokens", as
   assert.match(brandStyles, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(brandStyles, /:where\(/);
 });
+
+
+test("About page uses the studio identity and keeps brand surfaces gradient-free", async () => {
+  const [about, aboutStyles, brandStyles] = await Promise.all([
+    readFile(new URL("../src/pages/About.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/About.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/brand-colors.css", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(about, /\.\/About\.css/);
+  assert.match(about, /Pale Luna/);
+  assert.match(about, /LIGHT/);
+  assert.match(about, /Averna/);
+  assert.match(about, /teamdeadsmile/);
+  assert.doesNotMatch(about, /<main className=/);
+  assert.doesNotMatch(aboutStyles, /gradient/i);
+  assert.doesNotMatch(brandStyles, /gradient/i);
+});
