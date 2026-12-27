@@ -26,25 +26,25 @@
   letter-spacing: -0.025em;
 }
 
-:root h1 {
+body h1 {
   font-size: var(--ds-type-h1);
   line-height: var(--ds-leading-heading);
   margin-block: 0 1rem;
 }
 
-:root h2 {
+body h2 {
   font-size: var(--ds-type-h2);
   line-height: var(--ds-leading-heading);
   margin-block: 0 0.85rem;
 }
 
-:root h3 {
+body h3 {
   font-size: var(--ds-type-h3);
   line-height: 1.18;
   margin-block: 0 0.65rem;
 }
 
-:root h4 {
+body h4 {
   font-size: var(--ds-type-h4);
   line-height: 1.25;
   margin-block: 0 0.5rem;
@@ -160,9 +160,9 @@
     --ds-reading-width: 100%;
   }
 
-  :root h1 { letter-spacing: -0.02em; }
-  :root h2 { letter-spacing: -0.018em; }
-  :root p { line-height: 1.62; }
+  body h1 { letter-spacing: -0.02em; }
+  body h2 { letter-spacing: -0.018em; }
+  body p { line-height: 1.62; }
 
   :where(
     .games-page__head,
